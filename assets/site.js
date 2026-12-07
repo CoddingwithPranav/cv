@@ -65,7 +65,7 @@ const WIDE = {
   nodes: [[24, 112], [282, 112], [540, 112], [540, 262]],
   edges: [`M220 144 H282`, `M478 144 H540`, `M638 176 V262`],
   mem: [40, 236, 160], port: [540, 316], repair: 'M200 270 C 340 270, 420 316, 534 316',
-  red: [300, 372], tri: [462, 342],
+  red: [236, 372], tri: [462, 342],
   b: [[236, 222, 200, 238], [410, 226, 380, 176], [470, 404, 486, 344], [730, 214, 736, 176]],
   dim: 'M24 72 V92 M736 72 V92 M24 82 H736', dimT: [380, 86, 180], tick: 'M700 282 l7 9 l14 -20',
 };
@@ -79,15 +79,16 @@ const NARROW = {
   dim: '', dimT: [114, 26, 0], tick: 'M170 386 l7 9 l14 -20',
 };
 const LABELS = [
-  ['n1', 'Schedule', 'every day, 07:00'], ['n2', 'Search the web', 'top AI agent news'],
-  ['n3', 'Summarise', 'free model, 5 bullets'], ['n4', 'Send email', 'to: ?'],
+  ['n1', 'Find the news', 'top AI stories, 7 days'], ['n2', 'Write the script', '75 words, free model'],
+  ['n3', 'Make the video', '30 s, vertical, voice'], ['n4', 'Post to YouTube', 'privacy: ?'],
 ];
 
 function node([id, t, s], [x, y]) {
   const g = el('g', { class: 'node fade', id: `lv-${id}` });
   el('rect', { x, y, width: W, height: H }, g);
-  el('text', { x: x + 14, y: y + 27 }, g, t);
-  el('text', { x: x + 14, y: y + 49, class: 'small' }, g, s);
+  const tx = x + (id === 'n4' && L === WIDE ? 34 : 14);
+  el('text', { x: tx, y: y + 27 }, g, t);
+  el('text', { x: tx, y: y + 49, class: 'small' }, g, s);
   return g;
 }
 
@@ -107,30 +108,30 @@ async function drawTurn() {
     el('path', { d: `M${mx} ${my} v58 a${r} 14 0 0 0 ${mw} 0 v-58` }, mem);
     el('path', { d: `M${mx} ${my} a${r} 14 0 0 1 ${mw} 0 a${r} 14 0 0 1 -${mw} 0` }, mem);
     el('text', { x: mx + r, y: my + 38, 'text-anchor': 'middle' }, mem, 'Memory');
-    el('text', { x: mx + r, y: my + 56, 'text-anchor': 'middle', class: 'small' }, mem, mw > 120 ? 'your saved address' : 'saved address');
+    el('text', { x: mx + r, y: my + 56, 'text-anchor': 'middle', class: 'small' }, mem, mw > 120 ? 'your upload rule' : 'upload rule');
     balloon(1, ...L.b[0]);
-    note(1, 'Recall', 'Searched memory for “email digest” and “schedule”. Found the email tool notes and your saved address.');
+    note(1, 'Recall', 'Searched memory for “YouTube” and “video”. Found your channel and a rule you set once: “upload as private first, I check before it goes public.”');
     await wait(1400, t);
 
     for (let i = 0; i < 4; i++) { node(LABELS[i], L.nodes[i]); await wait(260, t); }
     L.edges.forEach((d) => drawIn(el('path', { class: 'edge', d, 'marker-end': 'url(#ah)' })));
     balloon(2, ...L.b[1]);
-    note(2, 'Propose', 'Picked four tools out of 120+ and drew a workflow: schedule, search, summarise, send. Dashed means proposed, not yet checked.');
+    note(2, 'Propose', 'Picked four tools out of 120+ and drew a workflow: find the news, write a script, make the video, post it. Dashed means proposed, not yet checked.');
     await wait(1700, t);
 
     const [px, py] = L.port;
     el('circle', { class: 'port', cx: px, cy: py, r: 5 }, document.getElementById('lv-n4'));
     const cg = el('g', { transform: `translate(${px - 540} ${py - 316})` });
     drawIn(el('path', { class: 'cloud', d: 'M506 300 q6 -14 18 -10 q8 -12 22 -4 q14 -4 16 10 q12 6 4 18 q4 14 -12 16 q-6 12 -20 6 q-12 8 -20 -4 q-14 0 -12 -14 q-10 -10 4 -18z' }, cg));
-    const rt = el('text', { x: L.red[0], y: L.red[1], class: 'redtxt fade' }, live, '“to” is not connected');
+    const rt = el('text', { x: L.red[0], y: L.red[1], class: 'redtxt fade' }, live, 'privacy is not set');
     el('path', { class: 'cloud fade', d: `M${L.tri[0]} ${L.tri[1]} l10 -18 l10 18z` });
     balloon(3, ...L.b[2], true);
-    note(3, 'Redline', 'The validator caught it: “Send email” needs a “to” address and nothing feeds it. The plan is not allowed to run.', 'err');
+    note(3, 'Redline', 'The validator caught it: “Post to YouTube” has no privacy setting, so the video could go public by default. The plan is not allowed to run.', 'err');
     await wait(1900, t);
 
     drawIn(el('path', { class: 'edge inked', d: L.repair, 'marker-end': 'url(#ah)' }));
-    document.querySelector('#lv-n4 .small').textContent = 'to: your saved address';
-    rt.textContent = 'fixed: bound to memory';
+    document.querySelector('#lv-n4 .small').textContent = L === WIDE ? 'privacy: private (your rule)' : 'privacy: private';
+    rt.textContent = 'fixed: private, from your rule';
     await wait(900, t);
     live.querySelectorAll('.node').forEach((n) => n.classList.add('inked'));
     live.querySelectorAll('.edge').forEach((e) => e.classList.add('inked'));
@@ -140,10 +141,10 @@ async function drawTurn() {
     if (dw) el('rect', { x: dx - dw / 2, y: dy - 16, width: dw, height: 22, fill: '#FCFDFC' }, dim);
     el('text', { x: dx, y: dy, class: 'dimt' }, dim, '4 nodes · 3 edges · no cycles');
     balloon(4, ...L.b[3]);
-    note(4, 'Checked', 'Repaired: bound “to” to your saved address. The graph is valid, so it is inked in.', 'ok');
+    note(4, 'Checked', 'Repaired: privacy comes from your rule, so it uploads as private. The graph is valid, so it is inked in.', 'ok');
     await wait(1100, t);
 
-    note(5, 'Ask first', 'Scheduling is a lasting change, so Nova stops and asks you. Your turn: press Go ahead or No on the drawing.');
+    note(5, 'Ask first', 'Posting to your channel is public-facing and uses the GPU, so Nova stops and asks you first. Your turn: press Go ahead or No on the drawing.');
     approveEl.hidden = false;
   } catch { /* a newer replay took over */ }
 }
@@ -153,7 +154,7 @@ async function afterApproval(yes) {
   approveEl.hidden = true;
   try {
     if (!yes) {
-      note(6, 'Declined', 'Nothing ran and nothing was scheduled. The plan is kept as a draft you can change.');
+      note(6, 'Declined', 'Nothing ran and nothing was posted. The plan is kept as a draft you can change.');
       live.querySelectorAll('.node, .edge').forEach((n) => n.classList.remove('inked'));
       return;
     }
@@ -165,7 +166,7 @@ async function afterApproval(yes) {
       g.classList.add('lit');
     }
     drawIn(el('path', { class: 'tick', d: L.tick }));
-    note(6, 'Approved and ran', 'Saved “Morning AI digest”, ran it once now, and the email went out. Next run tomorrow at 07:00. Highlighted means approved.', 'ok');
+    note(6, 'Approved and ran', 'Made the video and posted it to your channel as private, with a link to watch it. Making it public is your call. Highlighted means approved.', 'ok');
   } catch { /* replaced */ }
 }
 
