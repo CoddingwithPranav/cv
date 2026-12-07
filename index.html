@@ -23,7 +23,7 @@
 <link rel="preload" href="assets/fonts/BarlowCondensed-normal-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Barlow-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Osifont.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20261207b">
+<link rel="stylesheet" href="assets/site.css?v=20261207e">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -98,10 +98,11 @@
     <div class="s1">
       <div class="drawing" aria-label="A live drawing of one Nova turn">
         <p class="request"><span>Request</span> “Turn this week’s top AI news into a 30-second video and post it on my YouTube.”</p>
-        <svg id="live" viewBox="0 52 790 380" role="img" aria-label="Nova recalls your upload rule, drafts a four-step workflow to make and post a video, catches a missing privacy setting, repairs it, asks for approval and runs."></svg>
+        <p class="req-note">One request through my whole agent stack. Each part is tagged with the project it comes from.</p>
+        <svg id="live" viewBox="0 0 800 440" role="img" aria-label="One request through the agent stack: the harness, a model router, RAG memory, a skill, three parallel subagents, a workflow plan caught by the validator and repaired from memory, then an MCP server whose upload tool asks for approval."></svg>
         <div class="approve" id="approve" hidden>
           <p class="approve-t">Approval required</p>
-          <p>Make “AI this week in 30 seconds” and post it to your YouTube channel as private. Uses 8 GB of GPU for about 4 minutes, $0.00.</p>
+          <p>Make “AI this week in 30 seconds” and post it to your YouTube channel as private, through the YouTube MCP server. Free model, about 4 minutes, $0.00.</p>
           <div class="approve-row"><button type="button" class="go" id="go">Go ahead</button><button type="button" class="no" id="no">No</button></div>
         </div>
       </div>
@@ -620,6 +621,6 @@ paid-model     vision ✓  json ✓  paid  → <span class="c">blocked: paid mod
 </section>
 </main>
 
-<script src="assets/site.js?v=20261207d" defer></script>
+<script src="assets/site.js?v=20261207e" defer></script>
 </body>
 </html>

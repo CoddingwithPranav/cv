@@ -59,38 +59,60 @@ function balloon(n, x, y, tx, ty, err) {
   return g;
 }
 
-const W = 196, H = 64;
+/* Positions for each part, wide (desktop) and narrow (phone). [x, y, w, h] */
 const WIDE = {
-  view: '0 52 790 380',
-  nodes: [[24, 112], [282, 112], [540, 112], [540, 262]],
-  edges: [`M220 144 H282`, `M478 144 H540`, `M638 176 V262`],
-  mem: [40, 236, 160], port: [540, 316], repair: 'M200 270 C 340 270, 420 316, 534 316',
-  red: [236, 372], tri: [462, 342],
-  b: [[236, 222, 200, 238], [410, 226, 380, 176], [470, 404, 486, 344], [730, 214, 736, 176]],
-  dim: 'M24 72 V92 M736 72 V92 M24 82 H736', dimT: [380, 86, 180], tick: 'M700 282 l7 9 l14 -20',
+  view: '0 0 800 462',
+  H: [10, 26, 500, 282], model: [30, 62, 210, 60], mem: [30, 150, 210, 96], skill: [280, 62, 210, 60],
+  sa0: [280, 144, 210, 40], sa1: [280, 194, 210, 40], sa2: [280, 244, 210, 40],
+  scr: [10, 352, 160, 60], vid: [196, 352, 160, 60], post: [382, 352, 196, 60],
+  Z: [600, 330, 186, 98], mcp: [614, 352, 154, 60],
+  plan: 'M260 308 C 260 330, 90 326, 90 352', repair: 'M135 246 C 135 300, 470 300, 470 352',
+  red: [382, 454], tick: 'M548 372 l7 9 l15 -20',
 };
 const NARROW = {
-  view: '0 0 360 520',
-  nodes: [[16, 44], [16, 144], [16, 244], [16, 380]],
-  edges: [`M114 108 V144`, `M114 208 V244`, `M114 308 V380`],
-  mem: [236, 250, 104], port: [212, 412], repair: 'M288 314 C 288 380, 260 412, 218 412',
-  red: [16, 478], tri: [250, 470],
-  b: [[344, 220, 326, 242], [250, 176, 212, 176], [290, 498, 262, 470], [250, 76, 212, 76]],
-  dim: '', dimT: [114, 26, 0], tick: 'M170 386 l7 9 l14 -20',
+  view: '0 0 360 822',
+  H: [6, 26, 348, 438], model: [20, 58, 320, 56], mem: [20, 128, 320, 92], skill: [20, 234, 320, 56],
+  sa0: [20, 304, 320, 40], sa1: [20, 350, 320, 40], sa2: [20, 396, 320, 40],
+  scr: [6, 494, 168, 60], vid: [186, 494, 168, 60], post: [6, 588, 230, 60],
+  Z: [6, 716, 348, 96], mcp: [20, 740, 320, 60],
+  plan: 'M180 464 C 180 480, 90 476, 90 494', repair: 'M340 176 C 358 176, 358 618, 242 618',
+  red: [354, 690], tick: 'M206 606 l7 9 l15 -20',
 };
-const LABELS = [
-  ['n1', 'Find the news', 'top AI stories, 7 days'], ['n2', 'Write the script', '75 words, free model'],
-  ['n3', 'Make the video', '30 s, vertical, voice'], ['n4', 'Post to YouTube', 'privacy: ?'],
-];
 
-function node([id, t, s], [x, y]) {
-  const g = el('g', { class: 'node fade', id: `lv-${id}` });
-  el('rect', { x, y, width: W, height: H }, g);
-  const tx = x + (id === 'n4' && L === WIDE ? 34 : 14);
-  el('text', { x: tx, y: y + 27 }, g, t);
-  el('text', { x: tx, y: y + 49, class: 'small' }, g, s);
+const box = (id, title, sub, tag, cls = '') => {
+  const [x, y, w, h] = L[id];
+  const g = el('g', { class: `node fade ${cls}`, id: `lv-${id}` });
+  el('rect', { x, y, width: w, height: h }, g);
+  el('text', { x: x + 12, y: y + (sub ? 25 : h / 2 + 6) }, g, title);
+  if (sub) el('text', { x: x + 12, y: y + 46, class: 'small' }, g, sub);
+  if (tag) el('text', { x: x + w - 8, y: L === WIDE ? y + 17 : y + h - 7, class: 'tag' }, g, tag);
   return g;
-}
+};
+const cylinder = (id, title, sub, tag) => {
+  const [x, y, w, h] = L[id], r = w / 2;
+  const g = el('g', { class: 'node fade', id: `lv-${id}` });
+  el('path', { d: `M${x} ${y + 12} v${h - 24} a${r} 12 0 0 0 ${w} 0 v-${h - 24}` }, g);
+  el('path', { d: `M${x} ${y + 12} a${r} 12 0 0 1 ${w} 0 a${r} 12 0 0 1 -${w} 0` }, g);
+  el('text', { x: x + 12, y: y + 46 }, g, title);
+  el('text', { x: x + 12, y: y + 68, class: 'small' }, g, sub);
+  el('text', { x: x + w - 8, y: L === WIDE ? y + 44 : y + h - 18, class: 'tag' }, g, tag);
+  return g;
+};
+const corner = (id, n, err) => {
+  const [x, y, w] = L[id];
+  const g = el('g', { class: `bl fade${err ? ' err' : ''}` });
+  const cx = x + w + (L === WIDE ? 14 : id === 'sa0' ? -100 : -16), cy = y + (L === WIDE || id === 'H' ? 0 : 24);
+  el('circle', { cx, cy, r: 13 }, g);
+  el('text', { x: cx, y: cy + 5 }, g, n);
+};
+const frame = (id, label, cls) => {
+  const [x, y, w, h] = L[id];
+  const g = el('g', { class: `frame-z fade ${cls}` });
+  el('rect', { x, y, width: w, height: h }, g);
+  el('text', { x: x + 10, y: y - 8, class: 'small' }, g, label);
+  return g;
+};
+const ink = (id, on = true) => document.getElementById(`lv-${id}`)?.classList.toggle('inked', on);
 
 function wait(ms, token) {
   return new Promise((res, rej) => setTimeout(() => (token === run ? res() : rej()), reduceMotion ? 0 : ms));
@@ -103,50 +125,77 @@ async function drawTurn() {
   live.setAttribute('viewBox', L.view);
   live.replaceChildren(); notesEl.replaceChildren(); approveEl.hidden = true;
   try {
-    const [mx, my, mw] = L.mem, r = mw / 2;
-    const mem = el('g', { class: 'mem fade' });
-    el('path', { d: `M${mx} ${my} v58 a${r} 14 0 0 0 ${mw} 0 v-58` }, mem);
-    el('path', { d: `M${mx} ${my} a${r} 14 0 0 1 ${mw} 0 a${r} 14 0 0 1 -${mw} 0` }, mem);
-    el('text', { x: mx + r, y: my + 38, 'text-anchor': 'middle' }, mem, 'Memory');
-    el('text', { x: mx + r, y: my + 56, 'text-anchor': 'middle', class: 'small' }, mem, mw > 120 ? 'your upload rule' : 'upload rule');
-    balloon(1, ...L.b[0]);
-    note(1, 'Recall', 'Searched memory for “YouTube” and “video”. Found your channel and a rule you set once: “upload as private first, I check before it goes public.”');
-    await wait(1400, t);
+    frame('H', 'Harness: the agent loop around the model', 'harness');
+    corner('H', 1);
+    note(1, 'Harness', 'The request enters the harness: the loop around the model that gives it tools, memory and rules, and stops it when it must. Nova has its own loop; super-claude runs Claude Code headless.');
+    await wait(1200, t);
 
-    for (let i = 0; i < 4; i++) { node(LABELS[i], L.nodes[i]); await wait(260, t); }
-    L.edges.forEach((d) => drawIn(el('path', { class: 'edge', d, 'marker-end': 'url(#ah)' })));
-    balloon(2, ...L.b[1]);
-    note(2, 'Propose', 'Picked four tools out of 120+ and drew a workflow: find the news, write a script, make the video, post it. Dashed means proposed, not yet checked.');
-    await wait(1700, t);
+    box('model', 'Model router', 'free model picked, paid blocked', 'Nova');
+    corner('model', 2);
+    note(2, 'LLM models', 'A router picks the model for each step: a free model for planning and writing, paid models only if you allow them. Nova routes across Gemini, Groq, Cloudflare and OpenAI-compatible APIs.');
+    await wait(1300, t);
 
-    const [px, py] = L.port;
-    el('circle', { class: 'port', cx: px, cy: py, r: 5 }, document.getElementById('lv-n4'));
-    const cg = el('g', { transform: `translate(${px - 540} ${py - 316})` });
-    drawIn(el('path', { class: 'cloud', d: 'M506 300 q6 -14 18 -10 q8 -12 22 -4 q14 -4 16 10 q12 6 4 18 q4 14 -12 16 q-6 12 -20 6 q-12 8 -20 -4 q-14 0 -12 -14 q-10 -10 4 -18z' }, cg));
-    const rt = el('text', { x: L.red[0], y: L.red[1], class: 'redtxt fade' }, live, 'privacy is not set');
-    el('path', { class: 'cloud fade', d: `M${L.tri[0]} ${L.tri[1]} l10 -18 l10 18z` });
-    balloon(3, ...L.b[2], true);
-    note(3, 'Redline', 'The validator caught it: “Post to YouTube” has no privacy setting, so the video could go public by default. The plan is not allowed to run.', 'err');
-    await wait(1900, t);
+    cylinder('mem', 'RAG memory', 'found: “upload as private first”', 'Nova');
+    corner('mem', 3);
+    note(3, 'RAG', 'Before planning it searches its memory by meaning (pgvector) and finds a rule you set once: upload as private first, you check before it goes public.');
+    await wait(1300, t);
+
+    box('skill', 'Skill: short-video', 'loaded only when needed', 'super-claude');
+    corner('skill', 4);
+    note(4, 'Skills', 'A skill is a folder of instructions the agent loads only for the job at hand: how to make a short video and check it before calling it done. super-claude has 97.');
+    await wait(1300, t);
+
+    ['news', 'fact-check', 'visuals'].forEach((s, i) => box(`sa${i}`, `Subagent: ${s}`, null, i === 0 ? 'super-claude' : ''));
+    corner('sa0', 5);
+    note(5, 'Subagents', 'Three subagents run at once: find the news, fact-check it, gather visuals. Each has its own context and sends back a short summary, so the main loop stays small.');
+    await wait(900, t);
+    ['sa0', 'sa1', 'sa2'].forEach((id) => ink(id));
+    await wait(700, t);
+
+    drawIn(el('path', { class: 'edge', d: L.plan, 'marker-end': 'url(#ah)' }));
+    box('scr', 'Write script', '75 words', 'Nova');
+    box('vid', 'Make video', '30 s, vertical', 'Nova');
+    box('post', 'Post to YouTube', 'privacy: ?', 'Nova');
+    const e1 = `M${L.scr[0] + L.scr[2]} ${L.scr[1] + 30} H${L.vid[0]}`;
+    const e2 = L === WIDE ? `M${L.vid[0] + L.vid[2]} ${L.vid[1] + 30} H${L.post[0]}` : `M${L.vid[0] + 84} ${L.vid[1] + 60} V${L.post[1] + 30} H${L.post[0] + L.post[2]}`;
+    [e1, e2].forEach((d) => drawIn(el('path', { class: 'edge', d, 'marker-end': 'url(#ah)' })));
+    await wait(900, t);
+    const [px, py, pw, ph] = L.post;
+    drawIn(el('path', { class: 'cloud', d: cloudPath(px - 7, py - 7, pw + 14, ph + 14) }));
+    const rt = el('text', { x: L.red[0], y: L.red[1], class: 'redtxt fade', 'text-anchor': L === WIDE ? 'start' : 'end' }, live, 'no privacy set: could go public');
+    corner('post', 6, true);
+    note(6, 'Plan, then redline', 'It writes the plan as a workflow graph and the validator checks it: “Post to YouTube” has no privacy setting, so the video could go public by default. The plan is refused.', 'err');
+    await wait(1800, t);
 
     drawIn(el('path', { class: 'edge inked', d: L.repair, 'marker-end': 'url(#ah)' }));
-    document.querySelector('#lv-n4 .small').textContent = L === WIDE ? 'privacy: private (your rule)' : 'privacy: private';
-    rt.textContent = 'fixed: private, from your rule';
-    await wait(900, t);
+    document.querySelector('#lv-post .small').textContent = 'privacy: private';
+    rt.textContent = 'fixed: private, from your memory';
+    await wait(700, t);
     live.querySelectorAll('.node').forEach((n) => n.classList.add('inked'));
     live.querySelectorAll('.edge').forEach((e) => e.classList.add('inked'));
-    const dim = el('g', { class: 'fade' });
-    if (L.dim) el('path', { class: 'dim', d: L.dim }, dim);
-    const [dx, dy, dw] = L.dimT;
-    if (dw) el('rect', { x: dx - dw / 2, y: dy - 16, width: dw, height: 22, fill: '#FCFDFC' }, dim);
-    el('text', { x: dx, y: dy, class: 'dimt' }, dim, '4 nodes · 3 edges · no cycles');
-    balloon(4, ...L.b[3]);
-    note(4, 'Checked', 'Repaired: privacy comes from your rule, so it uploads as private. The graph is valid, so it is inked in.', 'ok');
+
+    frame('Z', 'Third party', 'third');
+    box('mcp', 'MCP: YouTube', 'upload tool · policy: ask', 'Nova');
+    const m = L === WIDE ? `M${px + pw} ${py + 30} H${L.mcp[0]}` : `M${px + 110} ${py + ph} V${L.mcp[1]}`;
+    drawIn(el('path', { class: 'edge', d: m, 'marker-end': 'url(#ah)' }));
+    corner('mcp', 7);
+    note(7, 'MCP', 'Posting goes through an MCP server, the standard plug between agents and outside tools. Its upload tool writes in public, so the policy is ask, not auto.');
     await wait(1100, t);
 
-    note(5, 'Ask first', 'Posting to your channel is public-facing and uses the GPU, so Nova stops and asks you first. Your turn: press Go ahead or No on the drawing.');
+    note(8, 'Ask first', 'Nothing has been made or posted yet. Your turn: press Go ahead or No on the drawing.');
     approveEl.hidden = false;
   } catch { /* a newer replay took over */ }
+}
+
+function cloudPath(x, y, w, h) {
+  const side = (x1, y1, x2, y2) => {
+    const len = Math.hypot(x2 - x1, y2 - y1), n = Math.max(2, Math.round(len / 22));
+    const dx = (x2 - x1) / n, dy = (y2 - y1) / n, r = len / n / 2;
+    let s = '';
+    for (let i = 0; i < n; i++) s += ` a${r} ${r} 0 0 1 ${dx} ${dy}`;
+    return s;
+  };
+  return `M${x} ${y}${side(x, y, x + w, y)}${side(x + w, y, x + w, y + h)}${side(x + w, y + h, x, y + h)}${side(x, y + h, x, y)}`;
 }
 
 async function afterApproval(yes) {
@@ -154,11 +203,11 @@ async function afterApproval(yes) {
   approveEl.hidden = true;
   try {
     if (!yes) {
-      note(6, 'Declined', 'Nothing ran and nothing was posted. The plan is kept as a draft you can change.');
+      note(9, 'Declined', 'Nothing was made and nothing was posted. The plan is kept as a draft you can change.');
       live.querySelectorAll('.node, .edge').forEach((n) => n.classList.remove('inked'));
       return;
     }
-    for (const id of ['n1', 'n2', 'n3', 'n4']) {
+    for (const id of ['scr', 'vid', 'post', 'mcp']) {
       const g = document.getElementById(`lv-${id}`);
       g.classList.add('run');
       await wait(650, t);
@@ -166,7 +215,7 @@ async function afterApproval(yes) {
       g.classList.add('lit');
     }
     drawIn(el('path', { class: 'tick', d: L.tick }));
-    note(6, 'Approved and ran', 'Made the video and posted it to your channel as private, with a link to watch it. Making it public is your call. Highlighted means approved.', 'ok');
+    note(9, 'Approved and posted', 'Made the video and posted it to your channel as private, with a link to watch it. Making it public is your call. Highlighted means done.', 'ok');
   } catch { /* replaced */ }
 }
 
