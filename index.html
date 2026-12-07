@@ -16,14 +16,13 @@
 <meta property="profile:first_name" content="Pranav">
 <meta property="profile:last_name" content="Mishra">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#27323B">
+<meta name="theme-color" content="#FBFBF9">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/markdown" href="cv.md" title="CV in Markdown">
 <link rel="alternate" type="application/json" href="resume.json" title="JSON Resume">
-<link rel="preload" href="assets/fonts/BarlowCondensed-normal-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/Barlow-normal-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/Osifont.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20261207e">
+<link rel="preload" href="assets/fonts/HankenGrotesk-normal-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/HankenGrotesk-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=20261207g">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,79 +72,58 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#111A22"/></marker>
-  <marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#0B7EA3"/></marker>
-  <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5"><circle cx="5" cy="5" r="4" fill="#111A22"/></marker>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#0E0E0E"/></marker>
+  <marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#D11F17"/></marker>
 </defs></svg>
 
-<header class="register">
-  <a class="reg-name" href="#sheet-1">Pranav Mishra <span>Drawing set CV-2026</span></a>
-  <nav aria-label="Sheets">
-    <a href="#sheet-1"><b>1</b> Nova, running</a>
-    <a href="#nova"><b>2</b> Nova</a>
-    <a href="#super-claude"><b>3</b> super-claude</a>
-    <a href="#terms"><b>4</b> Terms</a>
-    <a href="#record"><b>5</b> Record</a>
+<header class="bar">
+  <a class="bar-name" href="#top">Pranav Mishra</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a><a href="#terms">Terms</a><a href="#experience">Experience</a><a href="demo/">Agent demo</a><a href="#contact">Contact</a>
   </nav>
-  <a class="stamp-btn" href="pranav-mishra-cv.pdf?v=20261207d" download>Download CV <small>PDF, 1 page</small></a>
+  <a class="btn primary small" href="pranav-mishra-cv.pdf?v=20261207d" download>Download CV</a>
 </header>
 
 <main id="main">
-
-<!-- SHEET 1 -->
-<section class="sheet" id="sheet-1" data-sheet="1" aria-labelledby="t1">
-  <div class="frame">
-    <div class="s1">
-      <div class="drawing" aria-label="A live drawing of one Nova turn">
-        <p class="request"><span>Request</span> “Turn this week’s top AI news into a 30-second video and post it on my YouTube.”</p>
-        <p class="req-note">One request through my whole agent stack. Each part is tagged with the project it comes from.</p>
-        <svg id="live" viewBox="0 0 800 440" role="img" aria-label="One request through the agent stack: the harness, a model router, RAG memory, a skill, three parallel subagents, a workflow plan caught by the validator and repaired from memory, then an MCP server whose upload tool asks for approval."></svg>
-        <div class="approve" id="approve" hidden>
-          <p class="approve-t">Approval required</p>
-          <p>Make “AI this week in 30 seconds” and post it to your YouTube channel as private, through the YouTube MCP server. Free model, about 4 minutes, $0.00.</p>
-          <div class="approve-row"><button type="button" class="go" id="go">Go ahead</button><button type="button" class="no" id="no">No</button></div>
-        </div>
-      </div>
-      <div class="rightcol">
-      <aside class="notes" aria-live="polite">
-        <h2 class="notes-h">Notes</h2>
-        <ol id="notes"></ol>
-        <div class="notes-foot"><button type="button" id="replay">Replay</button><a href="demo/">Open the agent demo: RAG, MCP, subagents</a></div>
-      </aside>
-    <div class="titleblock tb-main">
-      <div class="tb-name">
-        <h1 id="t1">Pranav Mishra</h1>
-        <p class="tb-role">AI Agent Engineer · Full-Stack TypeScript</p>
-      </div>
-      <p class="tb-lede">I build AI agents that do real work on their own, and stop to ask before they spend money, publish or delete anything. The drawing on this sheet is one of them, working.</p>
-      <dl class="tb-cells">
-        <div><dt>Now</dt><dd>Proshore, AI agents</dd></div>
-        <div><dt>Experience</dt><dd>4+ years, TypeScript</dd></div>
-        <div><dt>Based in</dt><dd>Kathmandu, UTC+5:45</dd></div>
-        <div><dt>Open to</dt><dd>Remote roles</dd></div>
-      </dl>
-      <div class="tb-actions">
-        <a class="stamp-btn big" href="pranav-mishra-cv.pdf?v=20261207d" download>Download CV <small>PDF, 1 page</small></a>
-        <a class="line-btn" href="demo/">Try the agent demo</a>
-        <a class="line-btn" href="mailto:pranavmishra632@gmail.com">Email me</a>
-      </div>
-      <dl class="tb-meta"><div><dt>Sheet</dt><dd>1 of 5</dd></div><div><dt>Scale</dt><dd>Not to scale</dd></div><div><dt>Checked</dt><dd>validator</dd></div></dl>
-      </div>
+<section class="hero grid" id="top" aria-labelledby="name">
+  <div class="hero-id">
+    <h1 id="name">Pranav<br>Mishra</h1>
+    <p class="role">AI Agent Engineer<br>Full-Stack TypeScript Developer</p>
+    <p class="lede">I build AI agents that do real work on their own, and stop to ask before they spend money, publish or delete anything.</p>
+    <div class="actions">
+      <a class="btn primary" href="pranav-mishra-cv.pdf?v=20261207d" download>Download CV <span>PDF, one page</span></a>
+      <a class="btn" href="mailto:pranavmishra632@gmail.com">Email me</a>
     </div>
-    </div>
+    <dl class="facts">
+      <div><dt>Now</dt><dd>Proshore, AI agents</dd></div>
+      <div><dt>Experience</dt><dd>4+ years</dd></div>
+      <div><dt>Based in</dt><dd>Kathmandu, UTC+5:45</dd></div>
+      <div><dt>Open to</dt><dd>Remote roles</dd></div>
+    </dl>
   </div>
+
+  <figure class="fig1" aria-labelledby="fig1-cap">
+    <figcaption id="fig1-cap"><b>Figure 1.</b> A production incident, handled by my agent stack. An illustration: each row is tagged with the project where I built that part.</figcaption>
+    <p class="req">“Checkout errors jumped after last night’s deploy. Find the cause and open a fix.”</p>
+    <ol class="board" id="board" aria-live="polite"></ol>
+    <div class="approve" id="approve" hidden>
+      <p><b>Open pull request #418 and ask the team to review it?</b> Nothing is merged or deployed without a person.</p>
+      <div class="approve-row"><button type="button" class="btn primary" id="go">Go ahead</button><button type="button" class="btn" id="no">No</button></div>
+    </div>
+    <div class="fig-foot"><button type="button" class="link-btn" id="replay">Replay</button><a href="demo/">Try the agent demo: RAG, MCP, subagents</a></div>
+  </figure>
 </section>
 
-<!-- SHEET 2 -->
-<section class="sheet" id="nova" data-sheet="2" aria-labelledby="t2">
-  <div class="frame">
-    <div class="sheet-head">
-      <h2 id="t2">Nova <span>Self-hosted AI agent and workflow platform</span></h2>
-      <p>Aug 2026 to now. Self-hosted, running 24/7 on Oracle Cloud. Built with Claude Code as a pair: I designed the architecture and wrote the decision records, and I can walk through every part.</p>
-    </div>
-    <div class="two">
-      <div class="gen-notes">
-        <h3>General notes</h3>
+<section class="sec grid" id="work" aria-labelledby="work-h">
+  <h2 class="hang" id="work-h">Selected work</h2>
+  <div class="body">
+    <article class="project" id="nova" aria-labelledby="nova-h">
+      <header class="p-head">
+        <h3 id="nova-h">Nova</h3>
+        <p class="p-sub">Self-hosted AI agent and workflow platform</p>
+        <p class="p-meta">Aug 2026 to now. Self-hosted, running 24/7 on Oracle Cloud. Built with Claude Code as a pair: I designed the architecture and wrote the decision records, and I can walk through every part.</p>
+      </header>
+      <div class="p-cols">
         <ol class="gnotes">
           <li><b>Plans graphs, not steps.</b> Nova turns a plain-English request into a validated workflow graph and hands it to the orchestrator, so retries, parallel branches and approvals come from the engine, not the model.</li>
           <li><b>Testable agent loop.</b> A pure async generator streams text, reasoning and tool events over SSE. Tests cover runaway tool calls, tools that throw mid-chain, a declined confirmation and an abort between call and result.</li>
@@ -155,10 +133,7 @@
           <li><b>Scheduling against real hardware.</b> One atomic Redis Lua script reserves VRAM, RAM and account slots before a job is queued.</li>
           <li><b>Coding agents in throwaway containers.</b> Claude Code and Codex run in sandboxed Docker, with tokens in an encrypted vault.</li>
         </ol>
-        <p class="parts">TypeScript, Next.js 16, NestJS 11, BullMQ, Redis, PostgreSQL + pgvector, Prisma, Python/FastAPI, React Native, Docker</p>
-      </div>
-      <figure class="arch">
-        <svg viewBox="0 0 520 420" role="img" aria-label="Nova architecture: dashboard and mobile app talk to the API; the API runs the Nova agent and MCP client; the worker runs the orchestrator, resource scheduler and tools; data lives in PostgreSQL with pgvector, Redis and MinIO.">
+        <figure class="arch"><svg viewBox="0 0 520 420" role="img" aria-label="Nova architecture: dashboard and mobile app talk to the API; the API runs the Nova agent and MCP client; the worker runs the orchestrator, resource scheduler and tools; data lives in PostgreSQL with pgvector, Redis and MinIO.">
           <g class="dw">
             <rect x="20" y="20" width="150" height="46"/><text x="95" y="48" class="c">Dashboard (Next.js)</text>
             <rect x="200" y="20" width="150" height="46"/><text x="275" y="48" class="c">Mobile (Expo)</text>
@@ -189,11 +164,10 @@
             <path d="M264 192 L300 228" class="leader"/><circle cx="306" cy="234" r="11"/><text x="306" y="238" class="c">4</text>
             <path d="M440 334 L470 360" class="leader"/><circle cx="476" cy="366" r="11"/><text x="476" y="370" class="c">7</text>
           </g>
-        </svg>
-        <figcaption>Section A–A. Balloons refer to the general notes. Dashed lines are third-party or isolated.</figcaption>
-      </figure>
-    </div>
-    <div class="verify" data-project="nova">
+        </svg><figcaption>Nova’s parts. Numbers match the notes. Dashed lines are third-party or isolated.</figcaption></figure>
+      </div>
+      <p class="stack">TypeScript, Next.js 16, NestJS 11, BullMQ, Redis, PostgreSQL + pgvector, Prisma, Python/FastAPI, React Native, Docker</p>
+      <div class="verify" data-project="nova">
           <div class="tabs" role="tablist" aria-label="Check the Nova work">
             <button role="tab" id="nova-t1" aria-controls="nova-p1" aria-selected="true">Code</button>
             <button role="tab" id="nova-t2" aria-controls="nova-p2" aria-selected="false" tabindex="-1">Design decisions</button>
@@ -283,20 +257,15 @@
             <a class="btn solid" href="mailto:pranavmishra632@gmail.com?subject=Read%20access%20to%20the%20Nova%20repository&amp;body=Hi%20Pranav%2C%0A%0AMy%20GitHub%20username%20is%3A%20%0ACompany%20and%20role%3A%20">Request read access</a>
           </div>
         </div>
-    <div class="titleblock tb-small"><span class="tb-sheet">Nova</span><span>Sheet 2 of 5</span><a href="demo/">Try the demo</a><a href="pranav-mishra-cv.pdf?v=20261207d" download>Download CV</a></div>
-  </div>
-</section>
+    </article>
 
-<!-- SHEET 3 -->
-<section class="sheet" id="super-claude" data-sheet="3" aria-labelledby="t3">
-  <div class="frame">
-    <div class="sheet-head">
-      <h2 id="t3">super-claude <span>Goal-driven agent runtime on Claude Code</span></h2>
-      <p>Nov 2026 to now. Runs unattended on my laptop. You give it a goal; it writes a plan, schedules its own tasks, and each task wakes a fresh Claude Code session that does the work, writes down what it learned, and exits.</p>
-    </div>
-    <div class="two">
-      <div class="gen-notes">
-        <h3>General notes</h3>
+    <article class="project" id="super-claude" aria-labelledby="sc-h">
+      <header class="p-head">
+        <h3 id="sc-h">super-claude</h3>
+        <p class="p-sub">Goal-driven agent runtime on Claude Code</p>
+        <p class="p-meta">Nov 2026 to now. Runs unattended on my laptop. You give it a goal; it writes a plan, schedules its own tasks, and each task wakes a fresh Claude Code session that does the work, writes down what it learned, and exits.</p>
+      </header>
+      <div class="p-cols">
         <ol class="gnotes">
           <li><b>Go daemon and CLI, <code>sc</code>.</b> Fires tasks on cron or when another task finishes, with concurrency lanes, retries for interrupted runs, catch-up for missed slots and a transcript of every run.</li>
           <li><b>Tasks are files the agent writes.</b> To do something every Sunday at 04:30, the agent writes a task file and ends its session. Nothing stays open just to wait.</li>
@@ -305,12 +274,10 @@
           <li><b>Asks instead of blocking.</b> Questions go to an inbox while work continues. Goal-level policy decides what may be uploaded, published or deleted.</li>
           <li><b>Browser-automation gateway.</b> FastAPI and Playwright with OpenAI-compatible endpoints and a client generated from its live OpenAPI spec.</li>
         </ol>
-        <p class="parts">Go, SQLite, Claude Code (headless), Agent Skills, subagents, Python/FastAPI, Playwright</p>
+        <figure class="arch"><svg class="anim proj" viewBox="0 0 520 325" role="img" aria-label="super-claude loop: a goal becomes a plan, the plan becomes task files, the daemon wakes a fresh Claude Code session for each task, and what it learns feeds the next plan."><rect x="30" y="30" width="130" height="50" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.8"/><text x="95.0" y="53.0" text-anchor="middle" fill="#0E0E0E" font-size="14">Goal</text><text x="95.0" y="69.0" text-anchor="middle" fill="#5E5E5E" font-size="11">you write it once</text><rect x="200" y="30" width="130" height="50" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.8"/><text x="265.0" y="53.0" text-anchor="middle" fill="#0E0E0E" font-size="14">Plan</text><text x="265.0" y="69.0" text-anchor="middle" fill="#5E5E5E" font-size="11">PLAN.md</text><rect x="378" y="112" width="110" height="70" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.3"/><rect x="374" y="116" width="110" height="70" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.3"/><rect x="370" y="120" width="110" height="70" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.3"/><text x="425" y="150" text-anchor="middle" font-size="14" fill="#0E0E0E">Task files</text><text x="425" y="166" text-anchor="middle" font-size="11" fill="#5E5E5E">cron: 30 4 * * 0</text><rect x="200" y="230" width="130" height="56" fill="#FFFFFF" stroke="#D11F17" stroke-width="1.4" stroke-dasharray="6 4"/><text x="265.0" y="256.0" text-anchor="middle" fill="#D11F17" font-size="14">Fresh session</text><text x="265.0" y="272.0" text-anchor="middle" fill="#5E5E5E" font-size="11">headless Claude Code</text><rect x="30" y="230" width="130" height="56" fill="#ECECE8" stroke="#0E0E0E" stroke-width="1.8"/><text x="95.0" y="256.0" text-anchor="middle" fill="#0E0E0E" font-size="14">Learnings</text><text x="95.0" y="272.0" text-anchor="middle" fill="#5E5E5E" font-size="11">memory, skills</text><path d="M160 55 H200" fill="none" stroke="#0E0E0E" stroke-width="1.3" marker-end="url(#ah)" /><path d="M330 55 H425 V108" fill="none" stroke="#0E0E0E" stroke-width="1.3" marker-end="url(#ah)" /><path d="M370 160 H300 V230" fill="none" stroke="#D11F17" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#ahc)" /><path d="M200 258 H160" fill="none" stroke="#0E0E0E" stroke-width="1.3" marker-end="url(#ah)" /><path d="M95 230 V160 H265 V80" fill="none" stroke="#0E0E0E" stroke-width="1.3" marker-end="url(#ah)" /><path id="scl" d="M160 55 H200 M330 55 H425 V112 M370 160 H300 V230 M200 258 H160 M95 230 V160 H265 V80" fill="none"/><path id="scp" d="M95 80 V55 H425 V120 L425 160 H265 V258 H95 V160 H265 V80" fill="none"/><circle r="5" fill="#D11F17"><animateMotion dur="7s" begin="0s" repeatCount="indefinite"><mpath href="#scp"/></animateMotion></circle><circle cx="460" cy="250" r="22" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.4"/><path d="M460 236 V250 L470 257" stroke="#0E0E0E" stroke-width="1.6" fill="none"><animateTransform attributeName="transform" type="rotate" from="0 460 250" to="360 460 250" dur="8s" repeatCount="indefinite"/></path><text x="460" y="294" text-anchor="middle" font-size="11" fill="#5E5E5E">sc daemon</text><path d="M438 246 L340 254" fill="none" stroke="#0E0E0E" stroke-width="1.3" stroke-dasharray="3 3" /><path d="M230 80L190 110" stroke="#0E0E0E" stroke-width=".9"/><circle cx="190" cy="110" r="11" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.3"/><text x="190" y="114" text-anchor="middle" font-size="12" fill="#0E0E0E">1</text><path d="M478 112L500 92" stroke="#0E0E0E" stroke-width=".9"/><circle cx="500" cy="92" r="11" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.3"/><text x="500" y="96" text-anchor="middle" font-size="12" fill="#0E0E0E">2</text><path d="M330 286L355 310" stroke="#0E0E0E" stroke-width=".9"/><circle cx="355" cy="310" r="11" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.3"/><text x="355" y="314" text-anchor="middle" font-size="12" fill="#0E0E0E">3</text><path d="M60 286L30 318" stroke="#0E0E0E" stroke-width=".9"/><circle cx="30" cy="318" r="11" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.3"/><text x="30" y="322" text-anchor="middle" font-size="12" fill="#0E0E0E">4</text></svg><figcaption>The loop that runs without a session staying open.</figcaption></figure>
       </div>
-      <figure class="arch"><svg class="anim proj" viewBox="0 0 520 325" role="img" aria-label="super-claude loop: a goal becomes a plan, the plan becomes task files, the daemon wakes a fresh Claude Code session for each task, and what it learns feeds the next plan."><rect x="30" y="30" width="130" height="50" fill="#FCFDFC" stroke="#111A22" stroke-width="1.8"/><text x="95.0" y="53.0" text-anchor="middle" fill="#111A22" font-size="14">Goal</text><text x="95.0" y="69.0" text-anchor="middle" fill="#3C4952" font-size="11">you write it once</text><rect x="200" y="30" width="130" height="50" fill="#FCFDFC" stroke="#111A22" stroke-width="1.8"/><text x="265.0" y="53.0" text-anchor="middle" fill="#111A22" font-size="14">Plan</text><text x="265.0" y="69.0" text-anchor="middle" fill="#3C4952" font-size="11">PLAN.md</text><rect x="378" y="112" width="110" height="70" fill="#FCFDFC" stroke="#111A22" stroke-width="1.3"/><rect x="374" y="116" width="110" height="70" fill="#FCFDFC" stroke="#111A22" stroke-width="1.3"/><rect x="370" y="120" width="110" height="70" fill="#FCFDFC" stroke="#111A22" stroke-width="1.3"/><text x="425" y="150" text-anchor="middle" font-size="14" fill="#111A22">Task files</text><text x="425" y="166" text-anchor="middle" font-size="11" fill="#3C4952">cron: 30 4 * * 0</text><rect x="200" y="230" width="130" height="56" fill="#FCFDFC" stroke="#0B7EA3" stroke-width="1.4" stroke-dasharray="6 4"/><text x="265.0" y="256.0" text-anchor="middle" fill="#0B7EA3" font-size="14">Fresh session</text><text x="265.0" y="272.0" text-anchor="middle" fill="#3C4952" font-size="11">headless Claude Code</text><rect x="30" y="230" width="130" height="56" fill="#FFF1A6" stroke="#111A22" stroke-width="1.8"/><text x="95.0" y="256.0" text-anchor="middle" fill="#111A22" font-size="14">Learnings</text><text x="95.0" y="272.0" text-anchor="middle" fill="#3C4952" font-size="11">memory, skills</text><path d="M160 55 H200" fill="none" stroke="#111A22" stroke-width="1.3" marker-end="url(#ah)" /><path d="M330 55 H425 V108" fill="none" stroke="#111A22" stroke-width="1.3" marker-end="url(#ah)" /><path d="M370 160 H300 V230" fill="none" stroke="#0B7EA3" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#ahc)" /><path d="M200 258 H160" fill="none" stroke="#111A22" stroke-width="1.3" marker-end="url(#ah)" /><path d="M95 230 V160 H265 V80" fill="none" stroke="#111A22" stroke-width="1.3" marker-end="url(#ah)" /><path id="scl" d="M160 55 H200 M330 55 H425 V112 M370 160 H300 V230 M200 258 H160 M95 230 V160 H265 V80" fill="none"/><path id="scp" d="M95 80 V55 H425 V120 L425 160 H265 V258 H95 V160 H265 V80" fill="none"/><circle r="5" fill="#0B7EA3"><animateMotion dur="7s" begin="0s" repeatCount="indefinite"><mpath href="#scp"/></animateMotion></circle><circle cx="460" cy="250" r="22" fill="#FCFDFC" stroke="#111A22" stroke-width="1.4"/><path d="M460 236 V250 L470 257" stroke="#111A22" stroke-width="1.6" fill="none"><animateTransform attributeName="transform" type="rotate" from="0 460 250" to="360 460 250" dur="8s" repeatCount="indefinite"/></path><text x="460" y="294" text-anchor="middle" font-size="11" fill="#3C4952">sc daemon</text><path d="M438 246 L340 254" fill="none" stroke="#111A22" stroke-width="1.3" stroke-dasharray="3 3" /><path d="M230 80L190 110" stroke="#111A22" stroke-width=".9"/><circle cx="190" cy="110" r="11" fill="#FCFDFC" stroke="#111A22" stroke-width="1.3"/><text x="190" y="114" text-anchor="middle" font-size="12" fill="#111A22">1</text><path d="M478 112L500 92" stroke="#111A22" stroke-width=".9"/><circle cx="500" cy="92" r="11" fill="#FCFDFC" stroke="#111A22" stroke-width="1.3"/><text x="500" y="96" text-anchor="middle" font-size="12" fill="#111A22">2</text><path d="M330 286L355 310" stroke="#111A22" stroke-width=".9"/><circle cx="355" cy="310" r="11" fill="#FCFDFC" stroke="#111A22" stroke-width="1.3"/><text x="355" y="314" text-anchor="middle" font-size="12" fill="#111A22">3</text><path d="M60 286L30 318" stroke="#111A22" stroke-width=".9"/><circle cx="30" cy="318" r="11" fill="#FCFDFC" stroke="#111A22" stroke-width="1.3"/><text x="30" y="322" text-anchor="middle" font-size="12" fill="#111A22">4</text></svg>
-<figcaption>Detail B. (1) the plan, (2) task files the agent writes, (3) a fresh session wakes, works and exits, (4) what it learned feeds the next plan.</figcaption></figure>
-    </div>
-    <div class="verify" data-project="super-claude">
+      <p class="stack">Go, SQLite, Claude Code (headless), Agent Skills, subagents, Python/FastAPI, Playwright</p>
+      <div class="verify" data-project="super-claude">
           <div class="tabs" role="tablist" aria-label="Check the super-claude work">
             <button role="tab" id="sc-t1" aria-controls="sc-p1" aria-selected="true">Code</button>
             <button role="tab" id="sc-t2" aria-controls="sc-p2" aria-selected="false" tabindex="-1">Rules the agent follows</button>
@@ -357,17 +324,14 @@ list any skill used in the last 2 weeks that still has no example. Commit.</code
             <a class="btn solid" href="mailto:pranavmishra632@gmail.com?subject=Read%20access%20to%20the%20super-claude%20repository&amp;body=Hi%20Pranav%2C%0A%0AMy%20GitHub%20username%20is%3A%20%0ACompany%20and%20role%3A%20">Request read access</a>
           </div>
         </div>
-    <div class="titleblock tb-small"><span class="tb-sheet">super-claude</span><span>Sheet 3 of 5</span><a href="pranav-mishra-cv.pdf?v=20261207d" download>Download CV</a></div>
+    </article>
   </div>
 </section>
 
-<!-- SHEET 4 -->
-<section class="sheet" id="terms" data-sheet="4" aria-labelledby="t4">
-  <div class="frame">
-    <div class="sheet-head">
-      <h2 id="t4">Details <span>The terms on my CV, explained</span></h2>
-      <p>What each term means in plain words, a small example, and where I used it. Open any detail.</p>
-    </div>
+<section class="sec grid" id="terms" aria-labelledby="terms-h">
+  <h2 class="hang" id="terms-h">The terms on my CV, explained</h2>
+  <div class="body">
+    <p class="intro">What each term means in plain words, a small example, and where I used it.</p>
     <div class="terms">
       <details class="term" id="term-agent" open>
         <summary><h3>AI agent and the agent loop</h3><p class="gist">A model that can act, not only answer</p><span class="plus" aria-hidden="true">+</span></summary>
@@ -377,7 +341,7 @@ list any skill used in the last 2 weeks that still has no example. Commit.</code
             <p class="used"><b>Where I used it:</b> Nova's loop is a pure async generator with a hard iteration cap. When it hits the cap it reports “max_iterations”, never “complete”.</p>
           </div>
           <figure class="fig">
-            <svg class="anim" viewBox="0 0 400 220" role="img" aria-label="The agent loop: the model asks for a tool, the program runs it, the result goes back, and the loop repeats until the model answers or the cap is hit."><rect x="30" y="70" width="110" height="60" fill="#FCFDFC" stroke="#111A22" stroke-width="1.8"/><text x="85.0" y="98.0" text-anchor="middle" fill="#111A22" font-size="14">Model</text><text x="85.0" y="114.0" text-anchor="middle" fill="#3C4952" font-size="11">decides</text><rect x="250" y="70" width="110" height="60" fill="#FCFDFC" stroke="#111A22" stroke-width="1.8"/><text x="305.0" y="98.0" text-anchor="middle" fill="#111A22" font-size="14">Tool</text><text x="305.0" y="114.0" text-anchor="middle" fill="#3C4952" font-size="11">runs</text><path id="al" d="M85 70 C 85 20, 305 20, 305 70 M305 130 C 305 180, 85 180, 85 130" fill="none" stroke="#111A22" stroke-width="1.3"/><path d="M300 62 L305 70" fill="none" stroke="#111A22" stroke-width="1.3" marker-end="url(#ah)" /><path d="M90 138 L85 130" fill="none" stroke="#111A22" stroke-width="1.3" marker-end="url(#ah)" /><path id="alp" d="M85 70 C 85 20, 305 20, 305 70 L305 130 C 305 180, 85 180, 85 130 Z" fill="none"/><circle r="5" fill="#0B7EA3"><animateMotion dur="3.2s" begin="0s" repeatCount="indefinite"><mpath href="#alp"/></animateMotion></circle><text x="195" y="14" text-anchor="middle" font-size="12" fill="#3C4952">call: find_tools(&quot;send email&quot;)</text><text x="195" y="186" text-anchor="middle" font-size="12" fill="#3C4952">result goes back</text><path d="M30 100 H8 V200 H30" fill="none" stroke="#111A22" stroke-width="1.3" /><rect x="30" y="186" width="96" height="28" fill="#FFF1A6" stroke="#111A22" stroke-width="1.2"/><text x="78.0" y="205.0" text-anchor="middle" fill="#111A22" font-size="14">answer</text><text x="140" y="205" font-size="11" fill="#C8261C">stops at 8 passes: max_iterations</text></svg>
+            <svg class="anim" viewBox="0 0 400 220" role="img" aria-label="The agent loop: the model asks for a tool, the program runs it, the result goes back, and the loop repeats until the model answers or the cap is hit."><rect x="30" y="70" width="110" height="60" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.8"/><text x="85.0" y="98.0" text-anchor="middle" fill="#0E0E0E" font-size="14">Model</text><text x="85.0" y="114.0" text-anchor="middle" fill="#5E5E5E" font-size="11">decides</text><rect x="250" y="70" width="110" height="60" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.8"/><text x="305.0" y="98.0" text-anchor="middle" fill="#0E0E0E" font-size="14">Tool</text><text x="305.0" y="114.0" text-anchor="middle" fill="#5E5E5E" font-size="11">runs</text><path id="al" d="M85 70 C 85 20, 305 20, 305 70 M305 130 C 305 180, 85 180, 85 130" fill="none" stroke="#0E0E0E" stroke-width="1.3"/><path d="M300 62 L305 70" fill="none" stroke="#0E0E0E" stroke-width="1.3" marker-end="url(#ah)" /><path d="M90 138 L85 130" fill="none" stroke="#0E0E0E" stroke-width="1.3" marker-end="url(#ah)" /><path id="alp" d="M85 70 C 85 20, 305 20, 305 70 L305 130 C 305 180, 85 180, 85 130 Z" fill="none"/><circle r="5" fill="#D11F17"><animateMotion dur="3.2s" begin="0s" repeatCount="indefinite"><mpath href="#alp"/></animateMotion></circle><text x="195" y="14" text-anchor="middle" font-size="12" fill="#5E5E5E">call: find_tools(&quot;send email&quot;)</text><text x="195" y="186" text-anchor="middle" font-size="12" fill="#5E5E5E">result goes back</text><path d="M30 100 H8 V200 H30" fill="none" stroke="#0E0E0E" stroke-width="1.3" /><rect x="30" y="186" width="96" height="28" fill="#ECECE8" stroke="#0E0E0E" stroke-width="1.2"/><text x="78.0" y="205.0" text-anchor="middle" fill="#0E0E0E" font-size="14">answer</text><text x="140" y="205" font-size="11" fill="#D11F17">stops at 8 passes: max_iterations</text></svg>
             <figcaption>One loop. Each pass is one tool call or the final answer.</figcaption>
           </figure>
         </div>
@@ -407,7 +371,7 @@ list any skill used in the last 2 weeks that still has no example. Commit.</code
             <p class="used"><b>Where I used it:</b> in super-claude, research-heavy skills hand sourcing and fact-checking to parallel subagents. The main session keeps the writing and the decisions.</p>
           </div>
           <figure class="fig">
-            <svg class="anim" viewBox="0 0 400 220" role="img" aria-label="A main agent sends three subagents off in parallel; each works in its own context and returns a short summary."><rect x="20" y="80" width="110" height="60" fill="#FCFDFC" stroke="#111A22" stroke-width="1.8"/><text x="75.0" y="108.0" text-anchor="middle" fill="#111A22" font-size="14">Main agent</text><text x="75.0" y="124.0" text-anchor="middle" fill="#3C4952" font-size="11">keeps writing</text><rect x="270" y="14" width="110" height="56" fill="#FCFDFC" stroke="#0B7EA3" stroke-width="1.4" stroke-dasharray="6 4"/><text x="325.0" y="40.0" text-anchor="middle" fill="#0B7EA3" font-size="14">Research</text><text x="325.0" y="56.0" text-anchor="middle" fill="#3C4952" font-size="11">own context</text><path id="sa0" d="M130 110 C 200 110, 200 42, 270 42" fill="none" stroke="#0B7EA3" stroke-width="1.3" stroke-dasharray="5 4"/><circle r="5" fill="#0B7EA3"><animateMotion dur="2.6s" begin="0.0s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#sa0"/></animateMotion></circle><rect x="270" y="80" width="110" height="56" fill="#FCFDFC" stroke="#0B7EA3" stroke-width="1.4" stroke-dasharray="6 4"/><text x="325.0" y="106.0" text-anchor="middle" fill="#0B7EA3" font-size="14">Fact-check</text><text x="325.0" y="122.0" text-anchor="middle" fill="#3C4952" font-size="11">own context</text><path id="sa1" d="M130 110 C 200 110, 200 108, 270 108" fill="none" stroke="#0B7EA3" stroke-width="1.3" stroke-dasharray="5 4"/><circle r="5" fill="#0B7EA3"><animateMotion dur="2.6s" begin="0.35s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#sa1"/></animateMotion></circle><rect x="270" y="146" width="110" height="56" fill="#FCFDFC" stroke="#0B7EA3" stroke-width="1.4" stroke-dasharray="6 4"/><text x="325.0" y="172.0" text-anchor="middle" fill="#0B7EA3" font-size="14">Sources</text><text x="325.0" y="188.0" text-anchor="middle" fill="#3C4952" font-size="11">own context</text><path id="sa2" d="M130 110 C 200 110, 200 174, 270 174" fill="none" stroke="#0B7EA3" stroke-width="1.3" stroke-dasharray="5 4"/><circle r="5" fill="#0B7EA3"><animateMotion dur="2.6s" begin="0.7s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#sa2"/></animateMotion></circle><text x="200" y="212" text-anchor="middle" font-size="11" fill="#3C4952">sent out together, each returns a short summary</text></svg>
+            <svg class="anim" viewBox="0 0 400 220" role="img" aria-label="A main agent sends three subagents off in parallel; each works in its own context and returns a short summary."><rect x="20" y="80" width="110" height="60" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.8"/><text x="75.0" y="108.0" text-anchor="middle" fill="#0E0E0E" font-size="14">Main agent</text><text x="75.0" y="124.0" text-anchor="middle" fill="#5E5E5E" font-size="11">keeps writing</text><rect x="270" y="14" width="110" height="56" fill="#FFFFFF" stroke="#D11F17" stroke-width="1.4" stroke-dasharray="6 4"/><text x="325.0" y="40.0" text-anchor="middle" fill="#D11F17" font-size="14">Research</text><text x="325.0" y="56.0" text-anchor="middle" fill="#5E5E5E" font-size="11">own context</text><path id="sa0" d="M130 110 C 200 110, 200 42, 270 42" fill="none" stroke="#D11F17" stroke-width="1.3" stroke-dasharray="5 4"/><circle r="5" fill="#D11F17"><animateMotion dur="2.6s" begin="0.0s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#sa0"/></animateMotion></circle><rect x="270" y="80" width="110" height="56" fill="#FFFFFF" stroke="#D11F17" stroke-width="1.4" stroke-dasharray="6 4"/><text x="325.0" y="106.0" text-anchor="middle" fill="#D11F17" font-size="14">Fact-check</text><text x="325.0" y="122.0" text-anchor="middle" fill="#5E5E5E" font-size="11">own context</text><path id="sa1" d="M130 110 C 200 110, 200 108, 270 108" fill="none" stroke="#D11F17" stroke-width="1.3" stroke-dasharray="5 4"/><circle r="5" fill="#D11F17"><animateMotion dur="2.6s" begin="0.35s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#sa1"/></animateMotion></circle><rect x="270" y="146" width="110" height="56" fill="#FFFFFF" stroke="#D11F17" stroke-width="1.4" stroke-dasharray="6 4"/><text x="325.0" y="172.0" text-anchor="middle" fill="#D11F17" font-size="14">Sources</text><text x="325.0" y="188.0" text-anchor="middle" fill="#5E5E5E" font-size="11">own context</text><path id="sa2" d="M130 110 C 200 110, 200 174, 270 174" fill="none" stroke="#D11F17" stroke-width="1.3" stroke-dasharray="5 4"/><circle r="5" fill="#D11F17"><animateMotion dur="2.6s" begin="0.7s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#sa2"/></animateMotion></circle><text x="200" y="212" text-anchor="middle" font-size="11" fill="#5E5E5E">sent out together, each returns a short summary</text></svg>
             <figcaption>Each subagent reads widely. Only its summary comes back.</figcaption>
           </figure>
         </div>
@@ -437,7 +401,7 @@ readOnlyHint → <span class="s">auto</span>     anything else → <span class="
             <p class="used"><b>Where I used it:</b> Nova recalls its own docs, decision records, tool manuals and saved facts before answering. The tool documents re-embed themselves whenever a new tool is deployed.</p>
           </div>
           <figure class="fig">
-            <svg class="anim" viewBox="0 0 400 220" role="img" aria-label="RAG: the question is turned into a vector, pgvector finds the nearest passages, anything past the distance cut-off is dropped, and the rest goes into the prompt."><rect x="10" y="20" width="110" height="46" fill="#FCFDFC" stroke="#111A22" stroke-width="1.8"/><text x="65.0" y="41.0" text-anchor="middle" fill="#111A22" font-size="14">Question</text><text x="65.0" y="57.0" text-anchor="middle" fill="#3C4952" font-size="11">“send email?”</text><path d="M150 70 v70 a45 12 0 0 0 90 0 v-70" fill="#FCFDFC" stroke="#111A22" stroke-width="1.5"/><path d="M150 70 a45 12 0 0 1 90 0 a45 12 0 0 1 -90 0" fill="#FCFDFC" stroke="#111A22" stroke-width="1.5"/><text x="195" y="112" text-anchor="middle" font-size="13" fill="#111A22">pgvector</text><text x="195" y="128" text-anchor="middle" font-size="11" fill="#3C4952">HNSW index</text><path d="M120 43 H195 V58" fill="none" stroke="#111A22" stroke-width="1.3" marker-end="url(#ah)" /><rect x="270" y="40" width="120" height="30" fill="#FFF1A6" stroke="#111A22" stroke-width="1.2"/><text x="278" y="59" font-size="11.5" fill="#111A22" text-decoration="">email.send manual</text><text x="384" y="59" text-anchor="end" font-size="11" fill="#111A22">0.21</text><rect x="270" y="82" width="120" height="30" fill="#FFF1A6" stroke="#111A22" stroke-width="1.2"/><text x="278" y="101" font-size="11.5" fill="#111A22" text-decoration="">saved address</text><text x="384" y="101" text-anchor="end" font-size="11" fill="#111A22">0.34</text><rect x="270" y="124" width="120" height="30" fill="#FCFDFC" stroke="#C8261C" stroke-width="1.2"/><text x="278" y="143" font-size="11.5" fill="#C8261C" text-decoration="line-through">weather tool</text><text x="384" y="143" text-anchor="end" font-size="11" fill="#C8261C">0.71</text><path d="M240 100 H262" fill="none" stroke="#111A22" stroke-width="1.3" marker-end="url(#ah)" /><path d="M262 160 H398" stroke="#C8261C" stroke-width="1.2" stroke-dasharray="4 3"/><text x="398" y="182" text-anchor="end" font-size="11" fill="#C8261C">cut-off 0.55: dropped</text><path id="rg" d="M120 43 H195 V100 H262" fill="none"/><circle r="5" fill="#0B7EA3"><animateMotion dur="2.8s" begin="0s" repeatCount="indefinite"><mpath href="#rg"/></animateMotion></circle><path d="M330 160 V196 H150" fill="none" stroke="#111A22" stroke-width="1.3" marker-end="url(#ah)" /><text x="10" y="200" font-size="12" fill="#111A22">into the prompt →</text></svg>
+            <svg class="anim" viewBox="0 0 400 220" role="img" aria-label="RAG: the question is turned into a vector, pgvector finds the nearest passages, anything past the distance cut-off is dropped, and the rest goes into the prompt."><rect x="10" y="20" width="110" height="46" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.8"/><text x="65.0" y="41.0" text-anchor="middle" fill="#0E0E0E" font-size="14">Question</text><text x="65.0" y="57.0" text-anchor="middle" fill="#5E5E5E" font-size="11">“send email?”</text><path d="M150 70 v70 a45 12 0 0 0 90 0 v-70" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.5"/><path d="M150 70 a45 12 0 0 1 90 0 a45 12 0 0 1 -90 0" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.5"/><text x="195" y="112" text-anchor="middle" font-size="13" fill="#0E0E0E">pgvector</text><text x="195" y="128" text-anchor="middle" font-size="11" fill="#5E5E5E">HNSW index</text><path d="M120 43 H195 V58" fill="none" stroke="#0E0E0E" stroke-width="1.3" marker-end="url(#ah)" /><rect x="270" y="40" width="120" height="30" fill="#ECECE8" stroke="#0E0E0E" stroke-width="1.2"/><text x="278" y="59" font-size="11.5" fill="#0E0E0E" text-decoration="">email.send manual</text><text x="384" y="59" text-anchor="end" font-size="11" fill="#0E0E0E">0.21</text><rect x="270" y="82" width="120" height="30" fill="#ECECE8" stroke="#0E0E0E" stroke-width="1.2"/><text x="278" y="101" font-size="11.5" fill="#0E0E0E" text-decoration="">saved address</text><text x="384" y="101" text-anchor="end" font-size="11" fill="#0E0E0E">0.34</text><rect x="270" y="124" width="120" height="30" fill="#FFFFFF" stroke="#D11F17" stroke-width="1.2"/><text x="278" y="143" font-size="11.5" fill="#D11F17" text-decoration="line-through">weather tool</text><text x="384" y="143" text-anchor="end" font-size="11" fill="#D11F17">0.71</text><path d="M240 100 H262" fill="none" stroke="#0E0E0E" stroke-width="1.3" marker-end="url(#ah)" /><path d="M262 160 H398" stroke="#D11F17" stroke-width="1.2" stroke-dasharray="4 3"/><text x="398" y="182" text-anchor="end" font-size="11" fill="#D11F17">cut-off 0.55: dropped</text><path id="rg" d="M120 43 H195 V100 H262" fill="none"/><circle r="5" fill="#D11F17"><animateMotion dur="2.8s" begin="0s" repeatCount="indefinite"><mpath href="#rg"/></animateMotion></circle><path d="M330 160 V196 H150" fill="none" stroke="#0E0E0E" stroke-width="1.3" marker-end="url(#ah)" /><text x="10" y="200" font-size="12" fill="#0E0E0E">into the prompt →</text></svg>
             <figcaption>“How do I send email?” recalls the tool manual and the saved address. The weak match is dropped, not padded in.</figcaption>
           </figure>
         </div>
@@ -465,7 +429,7 @@ embed(<span class="s">"weather in Pokhara"</span>) → distance 0.81   <span cla
             <p class="used"><b>Where I used it:</b> in Nova the gate lives in the loop code, not in the prompt, so the model can't talk its way past it. The hero at the top of this page replays that confirm card.</p>
           </div>
           <figure class="fig">
-            <svg class="anim" viewBox="0 0 400 175" role="img" aria-label="Reading and planning pass freely; the upload step stops at an approval gate until a person presses Go ahead or No."><rect x="10" y="60" width="80" height="40" fill="#FCFDFC" stroke="#111A22" stroke-width="1.8"/><text x="50.0" y="85.0" text-anchor="middle" fill="#111A22" font-size="14">plan</text><rect x="110" y="60" width="80" height="40" fill="#FCFDFC" stroke="#111A22" stroke-width="1.8"/><text x="150.0" y="85.0" text-anchor="middle" fill="#111A22" font-size="14">read</text><rect x="210" y="60" width="80" height="40" fill="#FFF1A6" stroke="#111A22" stroke-width="1.8"/><text x="250.0" y="85.0" text-anchor="middle" fill="#111A22" font-size="14">upload</text><rect x="310" y="60" width="80" height="40" fill="#FCFDFC" stroke="#111A22" stroke-width="1.8"/><text x="350.0" y="85.0" text-anchor="middle" fill="#111A22" font-size="14">done</text><path d="M90 80 H110" fill="none" stroke="#111A22" stroke-width="1.3" marker-end="url(#ah)" /><path d="M190 80 H210" fill="none" stroke="#111A22" stroke-width="1.3" marker-end="url(#ah)" /><path d="M290 80 H310" fill="none" stroke="#111A22" stroke-width="1.3" marker-end="url(#ah)" /><path id="hl" d="M50 80 H350" fill="none"/><circle r="5" fill="#0B7EA3"><animateMotion dur="5s" begin="0s" repeatCount="indefinite" keyPoints="0;.55;.55;1" keyTimes="0;.35;.75;1" calcMode="linear"><mpath href="#hl"/></animateMotion></circle><g transform="translate(176 118) rotate(-4)"><rect width="148" height="40" fill="#FFF1A6" stroke="#111A22" stroke-width="1.8"/><text x="74" y="17" text-anchor="middle" font-size="11" fill="#3C4952">waits for you</text><text x="74" y="32" text-anchor="middle" font-size="13" fill="#111A22">GO AHEAD / NO</text></g><path d="M250 100 V118" fill="none" stroke="#111A22" stroke-width="1.3" /><text x="10" y="40" font-size="11.5" fill="#3C4952">planning passes freely; spending, publishing or deleting waits</text></svg>
+            <svg class="anim" viewBox="0 0 400 175" role="img" aria-label="Reading and planning pass freely; the upload step stops at an approval gate until a person presses Go ahead or No."><rect x="10" y="60" width="80" height="40" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.8"/><text x="50.0" y="85.0" text-anchor="middle" fill="#0E0E0E" font-size="14">plan</text><rect x="110" y="60" width="80" height="40" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.8"/><text x="150.0" y="85.0" text-anchor="middle" fill="#0E0E0E" font-size="14">read</text><rect x="210" y="60" width="80" height="40" fill="#ECECE8" stroke="#0E0E0E" stroke-width="1.8"/><text x="250.0" y="85.0" text-anchor="middle" fill="#0E0E0E" font-size="14">upload</text><rect x="310" y="60" width="80" height="40" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.8"/><text x="350.0" y="85.0" text-anchor="middle" fill="#0E0E0E" font-size="14">done</text><path d="M90 80 H110" fill="none" stroke="#0E0E0E" stroke-width="1.3" marker-end="url(#ah)" /><path d="M190 80 H210" fill="none" stroke="#0E0E0E" stroke-width="1.3" marker-end="url(#ah)" /><path d="M290 80 H310" fill="none" stroke="#0E0E0E" stroke-width="1.3" marker-end="url(#ah)" /><path id="hl" d="M50 80 H350" fill="none"/><circle r="5" fill="#D11F17"><animateMotion dur="5s" begin="0s" repeatCount="indefinite" keyPoints="0;.55;.55;1" keyTimes="0;.35;.75;1" calcMode="linear"><mpath href="#hl"/></animateMotion></circle><g transform="translate(176 118) rotate(-4)"><rect width="148" height="40" fill="#ECECE8" stroke="#0E0E0E" stroke-width="1.8"/><text x="74" y="17" text-anchor="middle" font-size="11" fill="#5E5E5E">waits for you</text><text x="74" y="32" text-anchor="middle" font-size="13" fill="#0E0E0E">GO AHEAD / NO</text></g><path d="M250 100 V118" fill="none" stroke="#0E0E0E" stroke-width="1.3" /><text x="10" y="40" font-size="11.5" fill="#5E5E5E">planning passes freely; spending, publishing or deleting waits</text></svg>
           </figure>
         </div>
       </details>
@@ -493,7 +457,7 @@ embed(<span class="s">"weather in Pokhara"</span>) → distance 0.81   <span cla
             <p>A coding agent writes and runs code, which is powerful and risky. A sandbox is a throwaway container with only the files and network access the job needs. The agent works inside it, the system keeps what it produced, and the container is deleted.</p>
             <p class="used"><b>Where I used it:</b> Nova runs Claude Code and Codex in disposable Docker containers. Tools never see the tokens: the worker opens the vault, and Codex's rotated token is sealed back after every run.</p>
           </div>
-          <figure class="fig"><svg class="anim" viewBox="0 0 400 190" role="img" aria-label="A fresh container is created; the agent writes and runs code against a copy of the repo inside it; it cannot reach host files or secrets, and the container is deleted afterwards."><rect x="20" y="30" width="230" height="130" fill="#FCFDFC" stroke="#111A22" stroke-width="3"/><rect x="26" y="36" width="218" height="118" fill="none" stroke="#111A22" stroke-width="1" stroke-dasharray="2 3"/><text x="30" y="24" font-size="12" fill="#3C4952">throwaway container</text><rect x="40" y="60" width="90" height="44" fill="#FCFDFC" stroke="#0B7EA3" stroke-width="1.4" stroke-dasharray="6 4"/><text x="85.0" y="80.0" text-anchor="middle" fill="#0B7EA3" font-size="14">agent</text><text x="85.0" y="96.0" text-anchor="middle" fill="#3C4952" font-size="11">Claude Code</text><rect x="150" y="60" width="84" height="44" fill="#FCFDFC" stroke="#111A22" stroke-width="1.8"/><text x="192.0" y="87.0" text-anchor="middle" fill="#111A22" font-size="14">repo copy</text><path d="M130 82 H150" fill="none" stroke="#111A22" stroke-width="1.3" marker-end="url(#ah)" /><path id="sb" d="M60 130 H220" fill="none"/><circle r="4" fill="#0B7EA3"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#sb"/></animateMotion></circle><text x="40" y="146" font-size="11" fill="#3C4952">writes, runs, tests</text><rect x="300" y="40" width="90" height="40" fill="#FCFDFC" stroke="#111A22" stroke-width="1.2"/><text x="345.0" y="65.0" text-anchor="middle" fill="#111A22" font-size="14">host files</text><rect x="300" y="110" width="90" height="40" fill="#FCFDFC" stroke="#111A22" stroke-width="1.2"/><text x="345.0" y="135.0" text-anchor="middle" fill="#111A22" font-size="14">secrets</text><path d="M250 70 H300 M250 130 H300" stroke="#C8261C" stroke-width="1.6"/><path d="M268 60 l14 20 M282 60 l-14 20 M268 120 l14 20 M282 120 l-14 20" stroke="#C8261C" stroke-width="2"/><text x="20" y="182" font-size="11" fill="#3C4952">deleted after the run; tokens come from an encrypted vault</text></svg></figure>
+          <figure class="fig"><svg class="anim" viewBox="0 0 400 190" role="img" aria-label="A fresh container is created; the agent writes and runs code against a copy of the repo inside it; it cannot reach host files or secrets, and the container is deleted afterwards."><rect x="20" y="30" width="230" height="130" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="3"/><rect x="26" y="36" width="218" height="118" fill="none" stroke="#0E0E0E" stroke-width="1" stroke-dasharray="2 3"/><text x="30" y="24" font-size="12" fill="#5E5E5E">throwaway container</text><rect x="40" y="60" width="90" height="44" fill="#FFFFFF" stroke="#D11F17" stroke-width="1.4" stroke-dasharray="6 4"/><text x="85.0" y="80.0" text-anchor="middle" fill="#D11F17" font-size="14">agent</text><text x="85.0" y="96.0" text-anchor="middle" fill="#5E5E5E" font-size="11">Claude Code</text><rect x="150" y="60" width="84" height="44" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.8"/><text x="192.0" y="87.0" text-anchor="middle" fill="#0E0E0E" font-size="14">repo copy</text><path d="M130 82 H150" fill="none" stroke="#0E0E0E" stroke-width="1.3" marker-end="url(#ah)" /><path id="sb" d="M60 130 H220" fill="none"/><circle r="4" fill="#D11F17"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#sb"/></animateMotion></circle><text x="40" y="146" font-size="11" fill="#5E5E5E">writes, runs, tests</text><rect x="300" y="40" width="90" height="40" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.2"/><text x="345.0" y="65.0" text-anchor="middle" fill="#0E0E0E" font-size="14">host files</text><rect x="300" y="110" width="90" height="40" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.2"/><text x="345.0" y="135.0" text-anchor="middle" fill="#0E0E0E" font-size="14">secrets</text><path d="M250 70 H300 M250 130 H300" stroke="#D11F17" stroke-width="1.6"/><path d="M268 60 l14 20 M282 60 l-14 20 M268 120 l14 20 M282 120 l-14 20" stroke="#D11F17" stroke-width="2"/><text x="20" y="182" font-size="11" fill="#5E5E5E">deleted after the run; tokens come from an encrypted vault</text></svg></figure>
         </div>
       </details>
 
@@ -504,7 +468,7 @@ embed(<span class="s">"weather in Pokhara"</span>) → distance 0.81   <span cla
             <p>A DAG (directed acyclic graph) is a set of steps where some depend on others and nothing loops back. The orchestrator starts every step whose inputs are ready, runs independent branches at the same time, and waits at merges.</p>
             <p class="used"><b>Where I used it:</b> Nova's planner is a pure function, tested without a database. A failed branch doesn't cancel its siblings, and approval steps can route the graph.</p>
           </div>
-          <figure class="fig"><svg class="anim" viewBox="0 0 400 190" role="img" aria-label="A workflow graph: web search and weather run in parallel after the trigger, and email.send waits for both."><rect x="10" y="65" width="90" height="40" fill="#FCFDFC" stroke="#111A22" stroke-width="1.8"/><text x="55.0" y="90.0" text-anchor="middle" fill="#111A22" font-size="14">trigger</text><rect x="150" y="15" width="100" height="40" fill="#FCFDFC" stroke="#111A22" stroke-width="1.8"/><text x="200.0" y="40.0" text-anchor="middle" fill="#111A22" font-size="14">web.search</text><rect x="150" y="115" width="100" height="40" fill="#FCFDFC" stroke="#111A22" stroke-width="1.8"/><text x="200.0" y="140.0" text-anchor="middle" fill="#111A22" font-size="14">weather</text><rect x="300" y="65" width="90" height="40" fill="#FCFDFC" stroke="#111A22" stroke-width="1.8"/><text x="345.0" y="90.0" text-anchor="middle" fill="#111A22" font-size="14">email.send</text><path d="M100 85 C125 85,125 35,150 35" fill="none" stroke="#111A22" stroke-width="1.3" marker-end="url(#ah)" /><path d="M100 85 C125 85,125 135,150 135" fill="none" stroke="#111A22" stroke-width="1.3" marker-end="url(#ah)" /><path d="M250 35 C275 35,275 85,300 85" fill="none" stroke="#111A22" stroke-width="1.3" marker-end="url(#ah)" /><path d="M250 135 C275 135,275 85,300 85" fill="none" stroke="#111A22" stroke-width="1.3" marker-end="url(#ah)" /><path id="dg1" d="M100 85 C125 85,125 35,150 35 H250 C275 35,275 85,300 85" fill="none"/><path id="dg2" d="M100 85 C125 85,125 135,150 135 H250 C275 135,275 85,300 85" fill="none"/><circle r="5" fill="#0B7EA3"><animateMotion dur="3s" begin="0s" repeatCount="indefinite"><mpath href="#dg1"/></animateMotion></circle><circle r="5" fill="#0B7EA3"><animateMotion dur="3s" begin="0s" repeatCount="indefinite"><mpath href="#dg2"/></animateMotion></circle><text x="200" y="88" text-anchor="middle" font-size="11" fill="#3C4952">in parallel</text><text x="10" y="178" font-size="11" fill="#3C4952">email.send waits until both inputs arrive; a failed step retries on its own</text></svg><figcaption>Search and weather run in parallel. The email waits for both.</figcaption></figure>
+          <figure class="fig"><svg class="anim" viewBox="0 0 400 190" role="img" aria-label="A workflow graph: web search and weather run in parallel after the trigger, and email.send waits for both."><rect x="10" y="65" width="90" height="40" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.8"/><text x="55.0" y="90.0" text-anchor="middle" fill="#0E0E0E" font-size="14">trigger</text><rect x="150" y="15" width="100" height="40" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.8"/><text x="200.0" y="40.0" text-anchor="middle" fill="#0E0E0E" font-size="14">web.search</text><rect x="150" y="115" width="100" height="40" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.8"/><text x="200.0" y="140.0" text-anchor="middle" fill="#0E0E0E" font-size="14">weather</text><rect x="300" y="65" width="90" height="40" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.8"/><text x="345.0" y="90.0" text-anchor="middle" fill="#0E0E0E" font-size="14">email.send</text><path d="M100 85 C125 85,125 35,150 35" fill="none" stroke="#0E0E0E" stroke-width="1.3" marker-end="url(#ah)" /><path d="M100 85 C125 85,125 135,150 135" fill="none" stroke="#0E0E0E" stroke-width="1.3" marker-end="url(#ah)" /><path d="M250 35 C275 35,275 85,300 85" fill="none" stroke="#0E0E0E" stroke-width="1.3" marker-end="url(#ah)" /><path d="M250 135 C275 135,275 85,300 85" fill="none" stroke="#0E0E0E" stroke-width="1.3" marker-end="url(#ah)" /><path id="dg1" d="M100 85 C125 85,125 35,150 35 H250 C275 35,275 85,300 85" fill="none"/><path id="dg2" d="M100 85 C125 85,125 135,150 135 H250 C275 135,275 85,300 85" fill="none"/><circle r="5" fill="#D11F17"><animateMotion dur="3s" begin="0s" repeatCount="indefinite"><mpath href="#dg1"/></animateMotion></circle><circle r="5" fill="#D11F17"><animateMotion dur="3s" begin="0s" repeatCount="indefinite"><mpath href="#dg2"/></animateMotion></circle><text x="200" y="88" text-anchor="middle" font-size="11" fill="#5E5E5E">in parallel</text><text x="10" y="178" font-size="11" fill="#5E5E5E">email.send waits until both inputs arrive; a failed step retries on its own</text></svg><figcaption>Search and weather run in parallel. The email waits for both.</figcaption></figure>
         </div>
       </details>
 
@@ -552,75 +516,71 @@ paid-model     vision ✓  json ✓  paid  → <span class="c">blocked: paid mod
         </div>
       </details>
     </div>
-    <div class="titleblock tb-small"><span class="tb-sheet">Details</span><span>Sheet 4 of 5</span><a href="pranav-mishra-cv.pdf?v=20261207d" download>Download CV</a></div>
   </div>
 </section>
 
-<!-- SHEET 5 -->
-<section class="sheet" id="record" data-sheet="5" aria-labelledby="t5">
-  <div class="frame">
-    <div class="sheet-head">
-      <h2 id="t5">Record <span>Experience, parts list and education</span></h2>
+<section class="sec grid" id="experience" aria-labelledby="exp-h">
+  <h2 class="hang" id="exp-h">Experience</h2>
+  <div class="body">
+    <div class="job">
+      <p class="when">Aug 2024 to now</p>
+      <div><h3>Software Developer, AI agents <span>Proshore, Kathmandu</span></h3>
+      <ul><li>Designed an agentic AI framework of reusable skills and instructions for task execution and configurable agent behaviour, used across the team's AI tooling.</li>
+      <li>Built Upfront Designer, an AI browser extension for Chrome and Firefox: select part of a live page and generate an improved component in real time (GitHub OAuth Device Flow, Copilot HTTP API, prompt engineering).</li>
+      <li>Built an AI mockup generator that turns a selected UI component into improved HTML, with several variations and live DOM replacement.</li>
+      <li>Set up the Chrome and Azure MCP servers for our agents. Built NgRx state management and WebSocket real-time notifications in Angular.</li></ul></div>
     </div>
-    <h3 class="tbl-h" id="experience">Revision history</h3>
-    <div class="tbl-wrap">
-    <table class="rev">
-      <thead><tr><th scope="col">Rev</th><th scope="col">Dates</th><th scope="col">Description</th></tr></thead>
-      <tbody>
-        <tr><td class="revl">C</td><td>Aug 2024 to now</td><td><b>Software Developer (AI agents), Proshore, Kathmandu.</b>
-          <ul><li>Designed an agentic AI framework of reusable skills and instructions for task execution and configurable agent behaviour, used across the team's AI tooling.</li>
-          <li>Built Upfront Designer, an AI browser extension for Chrome and Firefox: select part of a live page and generate an improved component in real time (GitHub OAuth Device Flow, Copilot HTTP API, prompt engineering).</li>
-          <li>Built an AI mockup generator that turns a selected UI component into improved HTML, with several variations and live DOM replacement.</li>
-          <li>Set up the Chrome and Azure MCP servers for our agents. Built NgRx state management and WebSocket real-time notifications in Angular.</li></ul></td></tr>
-        <tr><td class="revl">B</td><td>Feb 2022 to Aug 2024</td><td><b>Full-Stack Developer, Logiclync, Kathmandu.</b>
-          <ul><li>Built and tested production web apps in Angular, React and Next.js from Figma designs, working closely with UI/UX.</li>
-          <li>Built REST APIs and CRUD services with Node.js, Express, Prisma and PostgreSQL, and WebSocket-powered real-time analytics dashboards.</li></ul></td></tr>
-        <tr><td class="revl">A</td><td>Side projects</td><td><b>Earlier builds.</b>
-          <ul><li>CodeXVibe: agents turn a description into a complete Next.js app, in E2B sandboxes with Inngest and tRPC.</li>
-          <li>2D Pixel Metaverse: real-time multiplayer world (WebSockets, React, Express, Prisma, PostgreSQL, Docker).</li>
-          <li>WebRTC video calling with a custom signalling server and SFU. Home lab on Docker Swarm, Cloudflare Tunnels and Grafana. Bulk email platform with CSV import, scheduling and payments.</li></ul></td></tr>
-      </tbody>
-    </table>
+    <div class="job">
+      <p class="when">Feb 2022 to Aug 2024</p>
+      <div><h3>Full-Stack Developer <span>Logiclync, Kathmandu</span></h3>
+      <ul><li>Built and tested production web apps in Angular, React and Next.js from Figma designs, working closely with UI/UX.</li>
+      <li>Built REST APIs and CRUD services with Node.js, Express, Prisma and PostgreSQL, and WebSocket-powered real-time analytics dashboards.</li></ul></div>
     </div>
+    <div class="job">
+      <p class="when">Side projects</p>
+      <div><h3>Earlier builds</h3>
+      <ul><li>CodeXVibe: agents turn a description into a complete Next.js app, in E2B sandboxes with Inngest and tRPC.</li>
+      <li>2D Pixel Metaverse: real-time multiplayer world (WebSockets, React, Express, Prisma, PostgreSQL, Docker).</li>
+      <li>WebRTC video calling with a custom signalling server and SFU. Home lab on Docker Swarm, Cloudflare Tunnels and Grafana.</li></ul></div>
+    </div>
+  </div>
+</section>
 
-    <h3 class="tbl-h" id="skills">Parts list</h3>
-    <div class="tbl-wrap">
-    <table class="bom">
-      <thead><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Used in</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td><b>Agentic AI</b> agent loops, tool calling, subagents, multi-agent systems, MCP (servers and clients), Claude Code, Agent Skills, Codex, human-in-the-loop, agent memory, prompt engineering, structured outputs</td><td>Nova, super-claude, Proshore</td></tr>
-        <tr><td>2</td><td><b>LLMs and RAG</b> chunking, embeddings (ONNX, bge), pgvector, HNSW, semantic search; Anthropic, OpenAI, Gemini, Groq, Cloudflare Workers AI; model routing and cost control</td><td>Nova</td></tr>
-        <tr><td>3</td><td><b>Languages</b> TypeScript, JavaScript, Python, Go, SQL, Bash</td><td>All</td></tr>
-        <tr><td>4</td><td><b>Frontend</b> React 19, Next.js 16, Angular, React Native and Expo, Tailwind, NgRx, TanStack Query, React Flow</td><td>Nova, Proshore, Logiclync</td></tr>
-        <tr><td>5</td><td><b>Backend</b> Node.js, NestJS, Express, tRPC, FastAPI, BullMQ, SSE, WebSockets, WebRTC</td><td>Nova, super-claude, Logiclync</td></tr>
-        <tr><td>6</td><td><b>Data</b> PostgreSQL, pgvector, Prisma, Redis, MongoDB, SQLite, S3 and MinIO</td><td>Nova, super-claude, Logiclync</td></tr>
-        <tr><td>7</td><td><b>Testing and ops</b> Vitest, pytest, ADRs, Docker, Docker Swarm, Nginx, Oracle Cloud, DigitalOcean, Cloudflare Tunnels, GitHub Actions, Prometheus and Grafana</td><td>Nova, home lab</td></tr>
-      </tbody>
-    </table>
-    </div>
+<section class="sec grid" id="skills" aria-labelledby="skills-h">
+  <h2 class="hang" id="skills-h">Skills</h2>
+  <div class="body">
+    <dl class="skills">
+      <div><dt>Agentic AI</dt><dd>Agent loops, tool calling, subagents, multi-agent systems, MCP (servers and clients), Claude Code, Agent Skills, Codex, human-in-the-loop, agent memory, prompt engineering, structured outputs</dd></div>
+      <div><dt>LLMs and RAG</dt><dd>Chunking, embeddings (ONNX, bge), pgvector, HNSW, semantic search; Anthropic, OpenAI, Gemini, Groq, Cloudflare Workers AI; model routing and cost control</dd></div>
+      <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, Go, SQL, Bash</dd></div>
+      <div><dt>Frontend</dt><dd>React 19, Next.js 16, Angular, React Native and Expo, Tailwind, NgRx, TanStack Query, React Flow</dd></div>
+      <div><dt>Backend</dt><dd>Node.js, NestJS, Express, tRPC, FastAPI, BullMQ, SSE, WebSockets, WebRTC</dd></div>
+      <div><dt>Data</dt><dd>PostgreSQL, pgvector, Prisma, Redis, MongoDB, SQLite, S3 and MinIO</dd></div>
+      <div><dt>Testing and ops</dt><dd>Vitest, pytest, ADRs, Docker, Docker Swarm, Nginx, Oracle Cloud, DigitalOcean, Cloudflare Tunnels, GitHub Actions, Prometheus and Grafana</dd></div>
+      <div><dt>Certificates</dt><dd>Anthropic: Building with the Claude API (Aug 2026, credential 8oaoqg2svdiy) and Claude 101 (Aug 2026, credential 47svpf4dqa42). HackerRank Angular (Intermediate). 100xDevs Full-Stack Development</dd></div>
+      <div><dt>Education</dt><dd>BCA, Yeti International College (2023 to now). +2 Science, Baylor International Academy (2021–2022)</dd></div>
+    </dl>
+  </div>
+</section>
 
-    <div class="close" id="contact">
-      <div class="close-l">
-        <h3>Issued for hire</h3>
-        <p>I'm looking for AI engineer, AI agent engineer and full-stack TypeScript roles, remote or in Kathmandu. I'm happy to walk you through Nova or super-claude live.</p>
-        <div class="tb-actions">
-          <a class="stamp-btn big" href="pranav-mishra-cv.pdf?v=20261207d" download>Download CV <small>PDF, 1 page</small></a>
-          <a class="line-btn" href="mailto:pranavmishra632@gmail.com">pranavmishra632@gmail.com</a>
-        </div>
-      </div>
-      <dl class="tb-cells close-r">
-        <div><dt>Phone</dt><dd><a href="tel:+9779813393593">+977 981 339 3593</a></dd></div>
-        <div><dt>GitHub</dt><dd><a href="https://github.com/CoddingwithPranav" rel="me">CoddingwithPranav</a></dd></div>
-        <div class="wide"><dt>Education</dt><dd>BCA, Yeti International College (2023 to now). +2 Science, Baylor International Academy (2021–2022)</dd></div>
-        <div class="wide"><dt>Certificates</dt><dd>Anthropic: Building with the Claude API (Aug 2026, credential 8oaoqg2svdiy) and Claude 101 (Aug 2026, credential 47svpf4dqa42). HackerRank Angular (Intermediate). 100xDevs Full-Stack Development</dd></div>
-        <div class="wide"><dt>Machine-readable</dt><dd>For recruiters' tools and AI assistants: <a href="cv.md">Markdown</a>, <a href="resume.json">JSON Resume</a>, <a href="llms.txt">llms.txt</a></dd></div>
-      </dl>
+<section class="sec grid contact" id="contact" aria-labelledby="contact-h">
+  <h2 class="hang" id="contact-h">Contact</h2>
+  <div class="body">
+    <p class="big">I’m looking for AI engineer, AI agent engineer and full-stack TypeScript roles, remote or in Kathmandu. I’m happy to walk you through Nova or super-claude live.</p>
+    <div class="actions">
+      <a class="btn primary" href="pranav-mishra-cv.pdf?v=20261207d" download>Download CV <span>PDF, one page</span></a>
+      <a class="btn" href="mailto:pranavmishra632@gmail.com">pranavmishra632@gmail.com</a>
     </div>
-    <div class="titleblock tb-small"><span class="tb-sheet">Record</span><span>Sheet 5 of 5</span><span>Drawn by Pranav Mishra, Kathmandu</span></div>
+    <dl class="facts wide">
+      <div><dt>Phone</dt><dd><a href="tel:+9779813393593">+977 981 339 3593</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/CoddingwithPranav" rel="me">CoddingwithPranav</a></dd></div>
+      <div><dt>For AI tools</dt><dd><a href="cv.md">Markdown</a>, <a href="resume.json">JSON Resume</a>, <a href="llms.txt">llms.txt</a></dd></div>
+    </dl>
   </div>
 </section>
 </main>
+<footer class="foot grid"><p>Pranav Mishra, Kathmandu. Built by hand; the agent run in Figure 1 is a simulated illustration.</p></footer>
 
-<script src="assets/site.js?v=20261207f" defer></script>
+<script src="assets/site.js?v=20261207g" defer></script>
 </body>
 </html>

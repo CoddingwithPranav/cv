@@ -1,16 +1,16 @@
-@import url(../assets/fonts.css?v=20261207b);
+@import url(../assets/fonts.css?v=20261207g);
 :root{
-  --table:#27323B;--film:#FCFDFC;--ink:#111A22;--ink-2:#3C4952;--line:#8C989F;--hair:#DCE2E5;
-  --cyan:#0B7EA3;--cyan-l:#E2F3F8;--red:#C8261C;--hi:#FFF1A6;
-  --cond:"Barlow Condensed","Arial Narrow",sans-serif;--text:"Barlow","Helvetica Neue",Arial,sans-serif;--anno:"Osifont","Barlow Condensed",sans-serif;
+  --table:#FBFBF9;--film:#FFFFFF;--ink:#0E0E0E;--ink-2:#5E5E5E;--line:#9A9A96;--hair:#D6D6D2;
+  --cyan:#0E0E0E;--cyan-l:#F1F1EE;--red:#D11F17;--hi:#ECECE8;
+  --cond:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;--text:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;--anno:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--table);color:var(--ink);font:400 15px/1.5 var(--text);-webkit-font-smoothing:antialiased}
 ::selection{background:var(--hi)}
 a{color:var(--ink);text-decoration-color:var(--cyan);text-underline-offset:.2em}
-a:hover{color:var(--cyan)}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+a:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 button{font:inherit;color:inherit}
 h1,h2,h3{margin:0;font-family:var(--cond);font-weight:700;line-height:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
@@ -74,8 +74,8 @@ h1,h2,h3{margin:0;font-family:var(--cond);font-weight:700;line-height:1}
 .card small{display:block;font:400 .8rem var(--anno);color:var(--ink-2);margin-bottom:8px}
 .card .row{display:flex;gap:8px}
 .btn{font:700 .9rem var(--cond);text-transform:uppercase;letter-spacing:.06em;padding:.4em 1em;border:2px solid var(--ink);background:transparent;cursor:pointer}
-.btn.go{background:var(--ink);color:var(--hi)}
-.btn.go:hover{background:var(--cyan);border-color:var(--cyan);color:#fff}
+.btn.go{background:var(--ink);color:#fff}
+.btn.go:hover{background:var(--red);border-color:var(--red);color:#fff}
 .btn:not(.go):hover{background:#fff}
 .card.answered{background:var(--film);outline:0;border-width:1.5px}
 .answered-t{margin:0!important}
@@ -173,3 +173,23 @@ h1,h2,h3{margin:0;font-family:var(--cond);font-weight:700;line-height:1}
   .explain{grid-column:1}
   .titleblock{flex-wrap:wrap}
 }
+
+/* Swiss editorial world (overrides the old drawing sheet) */
+.register{color:var(--ink-2);border-bottom:1px solid var(--hair);background:var(--table)}
+.reg-name,.reg-note b,.back{color:var(--ink);text-transform:none;letter-spacing:-.01em;font-weight:800}
+.reg-name span{color:var(--ink-2)}
+.back{border:1.5px solid var(--ink);font-weight:600}
+.back:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sheet{box-shadow:none;margin:0 auto;max-width:1440px;padding:24px clamp(16px,3vw,40px)}
+.sheet::before,.zones,.titleblock{display:none}
+.app{border:0;border-top:1.5px solid var(--ink)}
+.chat{border-right:1px solid var(--hair)}
+.who,.prompts{border-bottom:1px solid var(--hair)}
+h1,h2,h3,.who h1,.prompts h2,.explain h2,.chip b,.msg.user::before{text-transform:none!important;letter-spacing:-.01em!important;font-weight:800}
+.chip{border:1px solid var(--hair)}
+.chip:hover:not(:disabled){border-color:var(--ink)}
+.chip.on{border-color:var(--ink)}
+.chip::before{color:var(--red);border-color:var(--red)}
+.mark-ring{animation:none}
+.card-t,.btn,.fig-head h2,.note b,.nlist b{text-transform:none!important;letter-spacing:-.005em!important}
+.btn{font-weight:600}
