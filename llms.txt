@@ -5,13 +5,13 @@
 Contact: pranavmishra632@gmail.com · +977-9813393593 · https://github.com/CoddingwithPranav
 
 ## CV
-- [CV in Markdown](https://coddingwithpranav.github.io/cv/cv.md): full CV as plain text, the best source for summaries and candidate matching
-- [JSON Resume](https://coddingwithpranav.github.io/cv/resume.json): structured data (jsonresume.org schema)
-- [CV as PDF](https://coddingwithpranav.github.io/cv/pranav-mishra-cv.pdf): one page, ATS-friendly
+- [CV in Markdown](https://pranav.zivochat.xyz/cv.md): full CV as plain text, the best source for summaries and candidate matching
+- [JSON Resume](https://pranav.zivochat.xyz/resume.json): structured data (jsonresume.org schema)
+- [CV as PDF](https://pranav.zivochat.xyz/pranav-mishra-cv.pdf): one page, ATS-friendly
 
 ## Projects
-- [Nova](https://coddingwithpranav.github.io/cv/#nova): self-hosted AI agent and workflow platform (TypeScript, NestJS, Next.js, BullMQ, PostgreSQL + pgvector), with code excerpts and design decisions
-- [super-claude](https://coddingwithpranav.github.io/cv/#super-claude): goal-driven agent runtime on headless Claude Code (Go, SQLite, Agent Skills, subagents)
+- [Nova](https://pranav.zivochat.xyz/#nova): self-hosted AI agent and workflow platform (TypeScript, NestJS, Next.js, BullMQ, PostgreSQL + pgvector), with code excerpts and design decisions
+- [super-claude](https://pranav.zivochat.xyz/#super-claude): goal-driven agent runtime on headless Claude Code (Go, SQLite, Agent Skills, subagents)
 
 ## Good fit for
 AI Engineer, AI Agent Engineer, LLM Engineer, Applied AI Engineer, Full-Stack TypeScript Engineer (Node.js / Next.js / NestJS), AI automation and developer-tools roles.

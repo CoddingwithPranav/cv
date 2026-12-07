@@ -5,7 +5,7 @@
     "label": "AI Agent Engineer | Full-Stack TypeScript Developer",
     "email": "pranavmishra632@gmail.com",
     "phone": "+977-9813393593",
-    "url": "https://coddingwithpranav.github.io/cv/",
+    "url": "https://pranav.zivochat.xyz/",
     "summary": "AI Engineer and Full-Stack TypeScript Developer with 4+ years of experience building agentic AI systems that run unattended: LLM agents with tool calling, subagents, RAG on pgvector, MCP clients and servers, sandboxed Claude Code and Codex agents, and human-in-the-loop guardrails.",
     "location": {
       "city": "Kathmandu",
@@ -49,7 +49,7 @@
       "name": "Nova",
       "description": "Self-hosted AI agent and workflow automation platform",
       "startDate": "2026-08",
-      "url": "https://coddingwithpranav.github.io/cv/#nova",
+      "url": "https://pranav.zivochat.xyz/#nova",
       "keywords": [
         "AI agents",
         "tool calling",
@@ -77,7 +77,7 @@
       "name": "super-claude",
       "description": "Goal-driven autonomous agent runtime on headless Claude Code",
       "startDate": "2026-11",
-      "url": "https://coddingwithpranav.github.io/cv/#super-claude",
+      "url": "https://pranav.zivochat.xyz/#super-claude",
       "keywords": [
         "Claude Code",
         "Agent Skills",
@@ -206,7 +206,7 @@
     }
   ],
   "meta": {
-    "canonical": "https://coddingwithpranav.github.io/cv/resume.json",
+    "canonical": "https://pranav.zivochat.xyz/resume.json",
     "lastModified": "2026-12-07"
   }
 }

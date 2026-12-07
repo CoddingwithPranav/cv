@@ -1,6 +1,6 @@
 # Pranav Mishra
 **AI Agent Engineer | Full-Stack TypeScript Developer**
-Kathmandu, Nepal (UTC+5:45), open to remote · +977-9813393593 · pranavmishra632@gmail.com · github.com/CoddingwithPranav · https://coddingwithpranav.github.io/cv/
+Kathmandu, Nepal (UTC+5:45), open to remote · +977-9813393593 · pranavmishra632@gmail.com · github.com/CoddingwithPranav · https://pranav.zivochat.xyz/
 
 ## Summary
 AI Engineer and Full-Stack TypeScript Developer with 4+ years of experience, building agentic AI systems that run unattended, 24/7: LLM agents with tool calling, multi-agent and subagent orchestration, RAG with vector memory, MCP servers and clients, sandboxed coding agents (Claude Code, Codex) and human-in-the-loop guardrails. Ships the whole stack: agent loop, queues and scheduler, Next.js dashboard, React Native app and Docker deployment, with tests and written architecture decisions (ADRs).
@@ -18,7 +18,7 @@ AI Engineer and Full-Stack TypeScript Developer with 4+ years of experience, bui
 
 ## Agentic AI Projects
 ### Nova — Self-Hosted AI Agent & Workflow Automation Platform · Aug 2026 – Present
-Stack: TypeScript, Next.js 16, NestJS 11, BullMQ, Redis, PostgreSQL + pgvector, Prisma, Python/FastAPI, React Native, Docker. Code and design decisions: https://coddingwithpranav.github.io/cv/#nova
+Stack: TypeScript, Next.js 16, NestJS 11, BullMQ, Redis, PostgreSQL + pgvector, Prisma, Python/FastAPI, React Native, Docker. Code and design decisions: https://pranav.zivochat.xyz/#nova
 - Planning agent turns a plain-English request into a validated workflow graph (DAG): reads a live tool manifest, validates with the visual editor's validator, repairs its own errors, hands off to the orchestrator.
 - Streaming tool-calling agent loop as a pure async generator (SSE), tested for runaway calls, mid-chain tool errors, declined confirmations and aborts.
 - RAG and long-term memory: structure-aware chunking, on-device embeddings (bge-small, ONNX, 384-dim), pgvector HNSW cosine search with a distance cut-off; auto re-embeds when tools change.
@@ -28,7 +28,7 @@ Stack: TypeScript, Next.js 16, NestJS 11, BullMQ, Redis, PostgreSQL + pgvector, 
 - Self-hosted, running 24/7 on Oracle Cloud (Nginx, metrics, structured logs); Vitest unit + integration tests; an ADR for each major design decision.
 
 ### super-claude — Goal-Driven Autonomous Agent Runtime on Claude Code · Nov 2026 – Present
-Stack: Go, SQLite, Claude Code (headless), Agent Skills, subagents, Python/FastAPI, Playwright. Details: https://coddingwithpranav.github.io/cv/#super-claude
+Stack: Go, SQLite, Claude Code (headless), Agent Skills, subagents, Python/FastAPI, Playwright. Details: https://pranav.zivochat.xyz/#super-claude
 - Go daemon and CLI ("sc") turn a goal into a plan and scheduled tasks; each task wakes a fresh headless Claude Code session (cron, dependencies, concurrency lanes, retries, catch-up, full transcripts).
 - Self-improving store of 97 Agent Skills: a skill is proven only with evidence (output, contact sheet, score.json); agents log LEARNINGS, rewrite memory and create skills; parallel subagents for sourcing and fact-checks.
 - Browser-automation gateway (FastAPI + Playwright) with OpenAI-compatible endpoints; async inbox for questions; goal-level policy gates every public action.

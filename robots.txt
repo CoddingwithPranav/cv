@@ -23,4 +23,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://coddingwithpranav.github.io/cv/sitemap.xml
+Sitemap: https://pranav.zivochat.xyz/sitemap.xml
