@@ -8,82 +8,184 @@ const DEMOS = {
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ── The hero trace: the visitor plays the operator ───────── */
-const BEFORE = [
-  ['read', 'recall', 'Searched memory: “email digest”, “schedule”. Found the email tool notes and your saved address.'],
-  ['read', 'find_tools', 'news, summarise, email.send, trigger.schedule'],
-  ['agent', 'propose_workflow', 'schedule 07:00 → web.search → ai.summarize → email.send'],
-  ['fail', 'validator', 'email.send needs “to”. It is not bound to anything.'],
-  ['agent', 'propose_workflow', 'Repaired: bound “to” to your saved address.'],
-  ['pass', 'validator', 'Graph valid: 4 nodes, 3 edges, no cycles.'],
-];
-const AFTER_YES = [
-  ['agent', 'run_workflow', 'Saved “Morning AI digest”. Next run tomorrow at 07:00.'],
-  ['pass', 'done', 'Saved. You can open it on the canvas, pause it or change the time.'],
-];
-const AFTER_NO = [
-  ['read', 'declined', 'Nothing ran and nothing was scheduled.'],
-  ['pass', 'done', 'The plan is kept as a draft. Ask me to change anything and I will check it again.'],
-];
-
-const log = document.getElementById('trace-log');
-const replay = document.getElementById('trace-replay');
-let timer = null;
-
-function row(kind, label, text) {
-  const li = document.createElement('li');
-  const k = document.createElement('span');
-  k.className = `k ${kind}`;
-  k.textContent = label;
-  const t = document.createElement('span');
-  t.textContent = text;
-  li.append(k, t);
-  log.append(li);
-}
-
-function play(lines, then) {
-  let i = 0;
-  const step = () => {
-    if (i >= lines.length) { then?.(); return; }
-    row(...lines[i++]);
-    timer = setTimeout(step, reduceMotion ? 0 : 620);
+/* ── Drawing frames: zone letters and numbers round every sheet ── */
+document.querySelectorAll('.sheet').forEach((sheet) => {
+  const make = (cls, labels) => {
+    const z = document.createElement('div');
+    z.className = `zones ${cls}`;
+    z.setAttribute('aria-hidden', 'true');
+    labels.forEach((l) => z.append(Object.assign(document.createElement('span'), { textContent: l })));
+    sheet.append(z);
   };
-  step();
-}
+  const cols = ['8', '7', '6', '5', '4', '3', '2', '1'];
+  const rows = ['F', 'E', 'D', 'C', 'B', 'A'];
+  make('h top', cols); make('h bot', cols); make('v l', rows); make('v r', rows);
+});
 
-function confirmCard() {
+/* ── Sheet 1: Nova's turn drawn live ──────────────────────── */
+const NS = 'http://www.w3.org/2000/svg';
+const live = document.getElementById('live');
+const notesEl = document.getElementById('notes');
+const approveEl = document.getElementById('approve');
+let run = 0;
+
+function el(tag, attrs, parent = live, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  parent.append(e);
+  return e;
+}
+function drawIn(path) {
+  if (reduceMotion) return path;
+  const l = Math.ceil(path.getTotalLength?.() || 400);
+  path.style.setProperty('--l', l);
+  path.classList.add('draw');
+  return path;
+}
+function note(n, title, text, kind = '') {
   const li = document.createElement('li');
-  li.innerHTML = `
-    <div class="confirm" role="group" aria-labelledby="cf-title">
-      <strong id="cf-title">Nova wants to schedule a workflow</strong>
-      <p>Runs every day at 07:00. Uses free-tier search and a free model. Estimated cost: $0.00 a day.</p>
-      <div class="row">
-        <button type="button" data-a="yes">Approve and schedule</button>
-        <button type="button" class="no" data-a="no">Decline</button>
-      </div>
-    </div>`;
-  log.append(li);
-  li.addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    const yes = b.dataset.a === 'yes';
-    li.querySelector('.row').replaceWith(Object.assign(document.createElement('p'), {
-      textContent: yes ? 'You approved.' : 'You declined.',
-    }));
-    li.querySelector('.confirm').style.background = yes ? 'var(--pass-soft)' : '#eceeed';
-    play(yes ? AFTER_YES : AFTER_NO);
-  });
+  if (kind) li.className = kind;
+  li.innerHTML = `<span class="bal">${n}</span><span><b></b></span>`;
+  li.querySelector('b').textContent = title;
+  li.lastChild.append(text);
+  notesEl.append(li);
+}
+function balloon(n, x, y, tx, ty, err) {
+  const g = el('g', { class: `bl fade${err ? ' err' : ''}` });
+  el('path', { class: 'leader', d: `M${tx} ${ty} L${x} ${y}` }, g);
+  el('circle', { cx: x, cy: y, r: 14 }, g);
+  el('text', { x, y: y + 5 }, g, n);
+  return g;
 }
 
-function start() {
-  clearTimeout(timer);
-  log.replaceChildren();
-  play(BEFORE, confirmCard);
+const W = 196, H = 64;
+const WIDE = {
+  view: '0 52 790 380',
+  nodes: [[24, 112], [282, 112], [540, 112], [540, 262]],
+  edges: [`M220 144 H282`, `M478 144 H540`, `M638 176 V262`],
+  mem: [40, 236, 160], port: [540, 316], repair: 'M200 270 C 340 270, 420 316, 534 316',
+  red: [300, 372], tri: [462, 342],
+  b: [[236, 222, 200, 238], [410, 226, 380, 176], [470, 404, 486, 344], [730, 214, 736, 176]],
+  dim: 'M24 72 V92 M736 72 V92 M24 82 H736', dimT: [380, 86, 180], tick: 'M700 282 l7 9 l14 -20',
+};
+const NARROW = {
+  view: '0 0 360 520',
+  nodes: [[16, 44], [16, 144], [16, 244], [16, 380]],
+  edges: [`M114 108 V144`, `M114 208 V244`, `M114 308 V380`],
+  mem: [236, 250, 104], port: [212, 412], repair: 'M288 314 C 288 380, 260 412, 218 412',
+  red: [16, 478], tri: [250, 470],
+  b: [[344, 220, 326, 242], [250, 176, 212, 176], [290, 498, 262, 470], [250, 76, 212, 76]],
+  dim: '', dimT: [114, 26, 0], tick: 'M170 386 l7 9 l14 -20',
+};
+const LABELS = [
+  ['n1', 'Schedule', 'every day, 07:00'], ['n2', 'Search the web', 'top AI agent news'],
+  ['n3', 'Summarise', 'free model, 5 bullets'], ['n4', 'Send email', 'to: ?'],
+];
+
+function node([id, t, s], [x, y]) {
+  const g = el('g', { class: 'node fade', id: `lv-${id}` });
+  el('rect', { x, y, width: W, height: H }, g);
+  el('text', { x: x + 14, y: y + 27 }, g, t);
+  el('text', { x: x + 14, y: y + 49, class: 'small' }, g, s);
+  return g;
 }
 
-if (log) {
-  replay.addEventListener('click', start);
-  start();
+function wait(ms, token) {
+  return new Promise((res, rej) => setTimeout(() => (token === run ? res() : rej()), reduceMotion ? 0 : ms));
+}
+
+let L = WIDE;
+async function drawTurn() {
+  const t = ++run;
+  L = matchMedia('(max-width: 720px)').matches ? NARROW : WIDE;
+  live.setAttribute('viewBox', L.view);
+  live.replaceChildren(); notesEl.replaceChildren(); approveEl.hidden = true;
+  try {
+    const [mx, my, mw] = L.mem, r = mw / 2;
+    const mem = el('g', { class: 'mem fade' });
+    el('path', { d: `M${mx} ${my} v58 a${r} 14 0 0 0 ${mw} 0 v-58` }, mem);
+    el('path', { d: `M${mx} ${my} a${r} 14 0 0 1 ${mw} 0 a${r} 14 0 0 1 -${mw} 0` }, mem);
+    el('text', { x: mx + r, y: my + 38, 'text-anchor': 'middle' }, mem, 'Memory');
+    el('text', { x: mx + r, y: my + 56, 'text-anchor': 'middle', class: 'small' }, mem, mw > 120 ? 'your saved address' : 'saved address');
+    balloon(1, ...L.b[0]);
+    note(1, 'Recall', 'Searched memory for “email digest” and “schedule”. Found the email tool notes and your saved address.');
+    await wait(1400, t);
+
+    for (let i = 0; i < 4; i++) { node(LABELS[i], L.nodes[i]); await wait(260, t); }
+    L.edges.forEach((d) => drawIn(el('path', { class: 'edge', d, 'marker-end': 'url(#ah)' })));
+    balloon(2, ...L.b[1]);
+    note(2, 'Propose', 'Picked four tools out of 120+ and drew a workflow: schedule, search, summarise, send. Dashed means proposed, not yet checked.');
+    await wait(1700, t);
+
+    const [px, py] = L.port;
+    el('circle', { class: 'port', cx: px, cy: py, r: 5 }, document.getElementById('lv-n4'));
+    const cg = el('g', { transform: `translate(${px - 540} ${py - 316})` });
+    drawIn(el('path', { class: 'cloud', d: 'M506 300 q6 -14 18 -10 q8 -12 22 -4 q14 -4 16 10 q12 6 4 18 q4 14 -12 16 q-6 12 -20 6 q-12 8 -20 -4 q-14 0 -12 -14 q-10 -10 4 -18z' }, cg));
+    const rt = el('text', { x: L.red[0], y: L.red[1], class: 'redtxt fade' }, live, '“to” is not connected');
+    el('path', { class: 'cloud fade', d: `M${L.tri[0]} ${L.tri[1]} l10 -18 l10 18z` });
+    balloon(3, ...L.b[2], true);
+    note(3, 'Redline', 'The validator caught it: “Send email” needs a “to” address and nothing feeds it. The plan is not allowed to run.', 'err');
+    await wait(1900, t);
+
+    drawIn(el('path', { class: 'edge inked', d: L.repair, 'marker-end': 'url(#ah)' }));
+    document.querySelector('#lv-n4 .small').textContent = 'to: your saved address';
+    rt.textContent = 'fixed: bound to memory';
+    await wait(900, t);
+    live.querySelectorAll('.node').forEach((n) => n.classList.add('inked'));
+    live.querySelectorAll('.edge').forEach((e) => e.classList.add('inked'));
+    const dim = el('g', { class: 'fade' });
+    if (L.dim) el('path', { class: 'dim', d: L.dim }, dim);
+    const [dx, dy, dw] = L.dimT;
+    if (dw) el('rect', { x: dx - dw / 2, y: dy - 16, width: dw, height: 22, fill: '#FCFDFC' }, dim);
+    el('text', { x: dx, y: dy, class: 'dimt' }, dim, '4 nodes · 3 edges · no cycles');
+    balloon(4, ...L.b[3]);
+    note(4, 'Checked', 'Repaired: bound “to” to your saved address. The graph is valid, so it is inked in.', 'ok');
+    await wait(1100, t);
+
+    note(5, 'Ask first', 'Scheduling is a lasting change, so Nova stops and asks you. Your turn: press Go ahead or No on the drawing.');
+    approveEl.hidden = false;
+  } catch { /* a newer replay took over */ }
+}
+
+async function afterApproval(yes) {
+  const t = run;
+  approveEl.hidden = true;
+  try {
+    if (!yes) {
+      note(6, 'Declined', 'Nothing ran and nothing was scheduled. The plan is kept as a draft you can change.');
+      live.querySelectorAll('.node, .edge').forEach((n) => n.classList.remove('inked'));
+      return;
+    }
+    for (const id of ['n1', 'n2', 'n3', 'n4']) {
+      const g = document.getElementById(`lv-${id}`);
+      g.classList.add('run');
+      await wait(650, t);
+      g.classList.remove('run');
+      g.classList.add('lit');
+    }
+    drawIn(el('path', { class: 'tick', d: L.tick }));
+    note(6, 'Approved and ran', 'Saved “Morning AI digest”, ran it once now, and the email went out. Next run tomorrow at 07:00. Highlighted means approved.', 'ok');
+  } catch { /* replaced */ }
+}
+
+if (live) {
+  document.getElementById('go').addEventListener('click', () => afterApproval(true));
+  document.getElementById('no').addEventListener('click', () => afterApproval(false));
+  document.getElementById('replay').addEventListener('click', drawTurn);
+  drawTurn();
+}
+
+/* ── Register: mark the sheet in view ─────────────────────── */
+const regLinks = [...document.querySelectorAll('.register nav a')];
+if ('IntersectionObserver' in window && regLinks.length) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      regLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#${e.target.id}`));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.sheet').forEach((s) => io.observe(s));
 }
 
 /* ── Tabs in the "check the work" panels ──────────────────── */
@@ -140,7 +242,7 @@ addEventListener('hashchange', openFromHash);
 openFromHash();
 
 /* ── Animated SVGs: honour reduced motion, pause when off screen ── */
-const svgs = document.querySelectorAll('svg.anim, svg.backdrop');
+const svgs = document.querySelectorAll('svg.anim');
 if (reduceMotion) {
   svgs.forEach((s) => s.pauseAnimations?.());
 } else if ('IntersectionObserver' in window) {
