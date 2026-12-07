@@ -52,5 +52,7 @@ Stack: Go, SQLite, Claude Code (headless), Agent Skills, subagents, Python/FastA
 - +2 Science — Baylor International Academy, Banepa · 2021 – 2022
 
 ## Certifications
+- Building with the Claude API — Anthropic · Aug 2026 · Credential ID 8oaoqg2svdiy (skills: agents, Model Context Protocol)
+- Claude 101, certificate of completion — Anthropic · Aug 2026 · Credential ID 47svpf4dqa42
 - HackerRank Angular (Intermediate)
 - 100xDevs Full-Stack Development

@@ -124,6 +124,16 @@
   ],
   "certificates": [
     {
+      "name": "Building with the Claude API",
+      "issuer": "Anthropic",
+      "date": "2026-08"
+    },
+    {
+      "name": "Claude 101 (certificate of completion)",
+      "issuer": "Anthropic",
+      "date": "2026-08"
+    },
+    {
       "name": "HackerRank Angular (Intermediate)",
       "issuer": "HackerRank"
     },
