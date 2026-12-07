@@ -1,0 +1,212 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Pranav Mishra",
+    "label": "AI Agent Engineer | Full-Stack TypeScript Developer",
+    "email": "pranavmishra632@gmail.com",
+    "phone": "+977-9813393593",
+    "url": "https://coddingwithpranav.github.io/cv/",
+    "summary": "AI Engineer and Full-Stack TypeScript Developer with 4+ years of experience building agentic AI systems that run unattended: LLM agents with tool calling, subagents, RAG on pgvector, MCP clients and servers, sandboxed Claude Code and Codex agents, and human-in-the-loop guardrails.",
+    "location": {
+      "city": "Kathmandu",
+      "countryCode": "NP"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "CoddingwithPranav",
+        "url": "https://github.com/CoddingwithPranav"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Proshore",
+      "position": "Software Developer (AI Agents)",
+      "location": "Kathmandu",
+      "startDate": "2024-08",
+      "highlights": [
+        "Designed an agentic AI skill-and-instruction framework used across the team's AI tooling",
+        "Built Upfront Designer, an AI Chrome/Firefox extension for live DOM selection and real-time AI component generation (GitHub OAuth Device Flow, Copilot HTTP API)",
+        "Built an AI mockup generator turning UI components into improved HTML with multiple variations",
+        "Configured Chrome and Azure MCP servers; NgRx state and WebSocket notifications in Angular"
+      ]
+    },
+    {
+      "name": "Logiclync",
+      "position": "Full-Stack Developer",
+      "location": "Kathmandu",
+      "startDate": "2022-02",
+      "endDate": "2024-08",
+      "highlights": [
+        "Built production web apps in Angular, React and Next.js from Figma designs",
+        "REST APIs with Node.js, Express, Prisma and PostgreSQL; WebSocket real-time dashboards"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Nova",
+      "description": "Self-hosted AI agent and workflow automation platform",
+      "startDate": "2026-08",
+      "url": "https://coddingwithpranav.github.io/cv/#nova",
+      "keywords": [
+        "AI agents",
+        "tool calling",
+        "RAG",
+        "pgvector",
+        "HNSW",
+        "MCP",
+        "human-in-the-loop",
+        "DAG orchestration",
+        "BullMQ",
+        "NestJS",
+        "Next.js",
+        "TypeScript"
+      ],
+      "highlights": [
+        "Planning agent that turns plain-English requests into validated workflow graphs and repairs its own errors",
+        "Streaming tool-calling agent loop as a pure async generator, tested for runaway calls, tool errors and aborts",
+        "RAG memory with on-device embeddings and pgvector HNSW search",
+        "MCP client with OAuth and per-tool permission policies",
+        "120+ tools from one Zod-typed definition; atomic Redis reservation of GPU memory",
+        "Claude Code and Codex in sandboxed Docker containers; self-hosted 24/7 on Oracle Cloud"
+      ]
+    },
+    {
+      "name": "super-claude",
+      "description": "Goal-driven autonomous agent runtime on headless Claude Code",
+      "startDate": "2026-11",
+      "url": "https://coddingwithpranav.github.io/cv/#super-claude",
+      "keywords": [
+        "Claude Code",
+        "Agent Skills",
+        "subagents",
+        "Go",
+        "SQLite",
+        "scheduler",
+        "FastAPI",
+        "Playwright"
+      ],
+      "highlights": [
+        "Go daemon and CLI turn goals into plans and scheduled tasks, each run as a fresh headless Claude Code session",
+        "Self-improving store of 97 Agent Skills with evidence-based proof and LEARNINGS",
+        "Parallel subagents for research; async inbox; goal-level policy gates public actions"
+      ]
+    },
+    {
+      "name": "CodeXVibe",
+      "description": "AI app builder: agents turn natural language into full Next.js apps (E2B, Inngest, tRPC)"
+    },
+    {
+      "name": "2D Pixel Metaverse",
+      "description": "Real-time multiplayer world (WebSockets, React, Express, Prisma, PostgreSQL, Docker)"
+    },
+    {
+      "name": "WebRTC video calling",
+      "description": "Multi-user calls with a custom signalling server and SFU"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Yeti International College",
+      "area": "Computer Applications",
+      "studyType": "Bachelor (BCA)",
+      "startDate": "2023-01"
+    },
+    {
+      "institution": "Baylor International Academy",
+      "area": "Science",
+      "studyType": "+2",
+      "startDate": "2021-01",
+      "endDate": "2022-12"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "HackerRank Angular (Intermediate)",
+      "issuer": "HackerRank"
+    },
+    {
+      "name": "Full-Stack Development",
+      "issuer": "100xDevs"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Agentic AI",
+      "keywords": [
+        "AI agents",
+        "tool calling",
+        "subagents",
+        "multi-agent systems",
+        "MCP",
+        "Claude Code",
+        "Agent Skills",
+        "Codex",
+        "human-in-the-loop",
+        "prompt engineering",
+        "structured outputs"
+      ]
+    },
+    {
+      "name": "LLMs & RAG",
+      "keywords": [
+        "RAG",
+        "embeddings",
+        "pgvector",
+        "HNSW",
+        "semantic search",
+        "Anthropic",
+        "OpenAI",
+        "Gemini",
+        "Groq",
+        "model routing"
+      ]
+    },
+    {
+      "name": "Languages",
+      "keywords": [
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "Go",
+        "SQL",
+        "Bash"
+      ]
+    },
+    {
+      "name": "Frameworks",
+      "keywords": [
+        "React",
+        "Next.js",
+        "Angular",
+        "React Native",
+        "Node.js",
+        "NestJS",
+        "Express",
+        "tRPC",
+        "FastAPI"
+      ]
+    },
+    {
+      "name": "Data & DevOps",
+      "keywords": [
+        "PostgreSQL",
+        "Prisma",
+        "Redis",
+        "BullMQ",
+        "MongoDB",
+        "SQLite",
+        "Docker",
+        "Nginx",
+        "GitHub Actions",
+        "Vitest"
+      ]
+    }
+  ],
+  "meta": {
+    "canonical": "https://coddingwithpranav.github.io/cv/resume.json",
+    "lastModified": "2026-12-07"
+  }
+}
