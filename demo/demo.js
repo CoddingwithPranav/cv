@@ -1,20 +1,21 @@
-/* Nova demo — a scripted, client-side replay. No network calls, no model.
-   Tool names, states and rules mirror the real system (apps/api/src/nova, ADR 0005/0014/0037/0039). */
+/* Agent demo: a scripted, client-side replay. No network calls, no model.
+   Tool names, states and rules mirror the real systems (Nova: apps/api/src/nova, packages/mcp;
+   super-claude: research skills with parallel subagents). */
 
 const $ = (s) => document.querySelector(s);
-const SVGNS = 'http://www.w3.org/2000/svg';
+const NS = 'http://www.w3.org/2000/svg';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CV = '../';
-
-let token = 0;
 const PLAY = new URLSearchParams(location.search).get('play');
 const AUTO = PLAY !== null;
+
+let token = 0;
 class Stale extends Error {}
-const wait = (ms, t) => new Promise((res, rej) => setTimeout(() => (t === token ? res() : rej(new Stale())), reduce ? ms * 0.15 : ms));
+const wait = (ms, t) => new Promise((res, rej) => setTimeout(() => (t === token ? res() : rej(new Stale())), reduce ? 0 : ms));
 
 function el(tag, attrs = {}, parent) {
-  const isSvg = ['svg','g','rect','circle','path','text','line','title','animateMotion','ellipse','defs','radialGradient','stop'].includes(tag);
-  const e = isSvg ? document.createElementNS(SVGNS, tag) : document.createElement(tag);
+  const svg = !['div', 'span', 'p', 'b', 'small', 'button', 'li', 'ol', 'ul', 'a', 'em', 'strong', 'table', 'tr', 'td', 'th', 'thead', 'tbody'].includes(tag);
+  const e = svg ? document.createElementNS(NS, tag) : document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (k === 'text') e.textContent = v; else if (k === 'cls') e.setAttribute('class', v); else e.setAttribute(k, v);
   }
@@ -22,27 +23,17 @@ function el(tag, attrs = {}, parent) {
   return e;
 }
 
-/* ── chat ─────────────────────────────────────────────── */
+/* ── conversation ─────────────────────────────────────── */
 const log = $('#log');
 const scroll = () => { log.scrollTop = log.scrollHeight; };
-function status(text, thinking) { $('#status').textContent = text; $('#orb').classList.toggle('thinking', !!thinking); }
+function status(text, busy) { $('#status').textContent = text; $('#orb').classList.toggle('busy', !!busy); }
 function user(text) { el('div', { cls: 'msg user', text }, log); scroll(); }
-function say(text) { el('div', { cls: 'msg nova', text }, log); scroll(); }
-function step(kind, name, detail, free) {
+function say(text) { el('div', { cls: 'msg agent', text }, log); scroll(); }
+function step(kind, name, detail) {
   const d = el('div', { cls: `step ${kind}` }, log);
   el('span', { cls: 'n', text: name }, d);
-  const t = el('span', { text: detail }, d);
-  if (free) el('span', { cls: 'free', text: ' · free' }, t);
+  el('span', { text: detail }, d);
   scroll();
-}
-function note(title, text, anchor) {
-  const box = $('#notes');
-  box.querySelectorAll('.note').forEach((n) => n.classList.add('old'));
-  const n = el('div', { cls: 'note' });
-  el('b', { text: title }, n);
-  el('p', { text }, n);
-  if (anchor) el('a', { href: `${CV}#${anchor}`, text: 'The term, explained on my CV', target: '_blank', rel: 'noopener' }, n);
-  box.prepend(n);
 }
 function result(head, build) {
   const r = el('div', { cls: 'result' }, log);
@@ -50,21 +41,22 @@ function result(head, build) {
   build(el('div', { cls: 'bd' }, r));
   scroll();
 }
-function confirmCard(summary, cost, t) {
+function confirmCard(summary, detail, t) {
   return new Promise((resolve, reject) => {
-    const c = el('div', { cls: 'card', role: 'group', 'aria-label': 'Nova is asking for approval' }, log);
+    const c = el('div', { cls: 'card', role: 'group', 'aria-label': 'The agent is asking for approval' }, log);
+    el('b', { cls: 'card-t', text: 'Approval required' }, c);
     el('p', { text: summary }, c);
-    el('small', { text: cost }, c);
+    el('small', { text: detail }, c);
     const row = el('div', { cls: 'row' }, c);
-    const no = el('button', { cls: 'btn', type: 'button', text: 'No' }, row);
     const go = el('button', { cls: 'btn go', type: 'button', text: 'Go ahead' }, row);
+    const no = el('button', { cls: 'btn', type: 'button', text: 'No' }, row);
     status('Waiting for you', false);
     scroll();
     go.focus({ preventScroll: true });
     if (AUTO) setTimeout(() => go.click(), 1600);
     const answer = (yes) => {
       if (t !== token) return reject(new Stale());
-      row.replaceWith(el('small', { text: yes ? 'You said go ahead.' : 'You said no.' }));
+      row.replaceWith(el('small', { cls: 'answered-t', text: yes ? 'You said go ahead.' : 'You said no.' }));
       c.classList.add('answered');
       resolve(yes);
     };
@@ -72,359 +64,388 @@ function confirmCard(summary, cost, t) {
     no.onclick = () => answer(false);
   });
 }
-function chooseCard(question, options, t) {
-  return new Promise((resolve, reject) => {
-    const c = el('div', { cls: 'card' }, log);
-    el('p', { text: question }, c);
-    el('small', { text: 'Several tools can do this. Pick one: it is authorised once.' }, c);
-    const list = el('div', { cls: 'opts' }, c);
-    options.forEach((o, i) => {
-      const b = el('button', { cls: 'opt', type: 'button' }, list);
-      el('b', { text: o.name }, b); el('span', { text: o.info }, b); el('em', { text: o.health }, b);
-      b.onclick = () => {
-        if (t !== token) return reject(new Stale());
-        list.replaceWith(el('small', { text: `You chose ${o.name}.` }));
-        c.classList.add('answered');
-        resolve(i);
-      };
-    });
-    status('Waiting for you', false);
-    scroll();
-    if (AUTO) setTimeout(() => list.querySelector('button').click(), 1800);
-  });
+
+/* ── notes (numbered to match the balloons) ───────────── */
+const notesBox = $('#notes');
+function resetNotes() { notesBox.replaceChildren(el('ol', { cls: 'nlist' })); }
+function note(n, title, text, anchor, kind = '') {
+  const ol = notesBox.querySelector('ol');
+  ol.querySelectorAll('li').forEach((x) => x.classList.add('old'));
+  const li = el('li', { cls: kind }, ol);
+  el('span', { cls: 'bal', text: n }, li);
+  const body = el('div', {}, li);
+  el('b', { text: title }, body);
+  el('p', { text }, body);
+  if (anchor) el('a', { href: `${CV}#${anchor}`, text: 'The term, explained on my CV', target: '_blank', rel: 'noopener' }, body);
+  li.scrollIntoView?.({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
 }
 
-/* ── tabs ─────────────────────────────────────────────── */
-const tabs = [...document.querySelectorAll('[role=tab]')];
-function show(p) {
-  tabs.forEach((b) => {
-    const on = b.dataset.p === p;
-    b.setAttribute('aria-selected', on);
-    $(`#p-${b.dataset.p}`).hidden = !on;
-  });
+/* ── drawing kit ──────────────────────────────────────── */
+const V = $('#view');
+let L = {}, N = {}, E = {};
+function clearView() {
+  V.replaceChildren();
+  L = { e: el('g', {}, V), n: el('g', {}, V), m: el('g', {}, V), p: el('g', {}, V) };
+  N = {}; E = {};
+  $('#empty').hidden = false;
 }
-tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.p)));
-function pulse(p) {
-  const d = document.querySelector(`.pulse[data-for=${p}]`);
-  d.classList.remove('on'); void d.offsetWidth; d.classList.add('on');
-}
+function figure(title, sub) { $('#figt').textContent = title; $('#figs').textContent = sub; $('#empty').hidden = true; }
 
-/* ── workflow graph ───────────────────────────────────── */
-const G = $('#graph');
-G.setAttribute('viewBox', '0 0 1000 520');
-const W = 196, H = 68;
-let nodes = {}, edges = {};
-const edgeLayer = el('g', {}, G), packetLayer = el('g', {}, G), nodeLayer = el('g', {}, G);
-function clearGraph() {
-  nodes = {}; edges = {};
-  edgeLayer.replaceChildren(); packetLayer.replaceChildren(); nodeLayer.replaceChildren();
-  $('#graph-empty').hidden = false;
+function drawIn(p) {
+  if (reduce) return p;
+  const l = Math.ceil(p.getTotalLength());
+  p.style.setProperty('--l', l);
+  p.classList.add('draw');
+  return p;
 }
-function addNode(id, x, y, label, sub) {
-  $('#graph-empty').hidden = true;
-  const g = el('g', { cls: 'node', transform: `translate(${x} ${y})` }, nodeLayer);
-  el('rect', { cls: 'box', width: W, height: H, rx: 9 }, g);
-  el('circle', { cls: 'dot', cx: 17, cy: 23, r: 5.5 }, g);
-  el('text', { x: 31, y: 28, text: label }, g);
-  el('text', { cls: 'sub', x: 17, y: 52, text: sub }, g);
-  nodes[id] = { x, y, g };
-  pulse('graph');
+function box(id, x, y, w, h, title, sub, st = 'prop') {
+  const g = el('g', { cls: `nd ${st} fade` }, L.n);
+  el('rect', { cls: 'sh', x, y, width: w, height: h }, g);
+  el('text', { cls: 'tt', x: x + 14, y: y + (sub ? 27 : h / 2 + 6) , text: title }, g);
+  const s = sub ? el('text', { cls: 'st', x: x + 14, y: y + 48, text: sub }, g) : null;
+  N[id] = { x, y, w, h, g, s };
+  return g;
 }
-function path(a, b) {
-  const A = nodes[a], B = nodes[b];
-  const x1 = A.x + W, y1 = A.y + H / 2, x2 = B.x, y2 = B.y + H / 2, m = (x1 + x2) / 2;
-  return `M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}`;
+function cyl(id, x, y, w, h, title, sub, st = 'ink') {
+  const g = el('g', { cls: `nd ${st} fade` }, L.n);
+  const r = w / 2;
+  el('path', { cls: 'sh', d: `M${x} ${y + 12} v${h - 24} a${r} 12 0 0 0 ${w} 0 v-${h - 24}` }, g);
+  el('path', { cls: 'sh', d: `M${x} ${y + 12} a${r} 12 0 0 1 ${w} 0 a${r} 12 0 0 1 -${w} 0` }, g);
+  el('text', { cls: 'tt', x: x + r, y: y + h / 2 + 8, 'text-anchor': 'middle', text: title }, g);
+  const s = sub ? el('text', { cls: 'st', x: x + r, y: y + h / 2 + 28, 'text-anchor': 'middle', text: sub }, g) : null;
+  N[id] = { x, y, w, h, g, s };
+  return g;
 }
-function addEdge(a, b) {
-  const p = el('path', { cls: 'edge new', d: path(a, b) }, edgeLayer);
-  const len = p.getTotalLength();
-  p.style.setProperty('--len', len);
-  edges[`${a}>${b}`] = p;
-  setTimeout(() => p.classList.remove('new'), 700);
+function state(id, st) { const g = N[id].g; g.setAttribute('class', `nd ${st}`); }
+function setSub(id, text) { if (N[id].s) N[id].s.textContent = text; }
+function anchor(id, side) {
+  const { x, y, w, h } = N[id];
+  return { r: [x + w, y + h / 2], l: [x, y + h / 2], t: [x + w / 2, y], b: [x + w / 2, y + h] }[side];
 }
-function nodeState(id, st, badge) {
-  const g = nodes[id].g;
-  g.setAttribute('class', `node st-${st}`);
-  g.querySelector('.badge')?.remove();
-  if (badge) el('text', { cls: 'badge', x: W - 10, y: -8, 'text-anchor': 'end', text: badge }, g);
+function route(a, as, b, bs) {
+  const p = anchor(a, as), q = anchor(b, bs);
+  const c1 = as === 'r' || as === 'l' ? [(p[0] + q[0]) / 2, p[1]] : [p[0], (p[1] + q[1]) / 2];
+  const c2 = bs === 'r' || bs === 'l' ? [(p[0] + q[0]) / 2, q[1]] : [q[0], (p[1] + q[1]) / 2];
+  return `M${p} C${c1} ${c2} ${q}`;
 }
-function edgeState(a, b, cls) { const e = edges[`${a}>${b}`]; if (e) e.setAttribute('class', `edge ${cls}`); }
-function packet(a, b) {
-  const c = el('circle', { cls: 'packet', r: 5 }, packetLayer);
-  const m = el('animateMotion', { dur: reduce ? '0.1s' : '0.8s', path: path(a, b), fill: 'freeze', begin: 'indefinite' }, c);
+function link(key, d, st = 'prop', label, lx, ly) {
+  const p = el('path', { cls: `ed ${st}`, d, 'marker-end': `url(#${st === 'prop' ? 'ahc' : st === 'err' ? 'ahr' : 'ah'})` }, L.e);
+  if (st === 'prop') p.classList.add('fade'); else drawIn(p);
+  E[key] = p;
+  if (label) el('text', { cls: 'el fade', x: lx, y: ly, 'text-anchor': 'middle', text: label }, L.m);
+  return p;
+}
+function edge(key, st) {
+  const p = E[key];
+  p.classList.remove('prop', 'ink', 'err', 'draw');
+  p.classList.add(st);
+  p.style.strokeDasharray = 'none';
+  p.setAttribute('marker-end', `url(#${st === 'prop' || st === 'live' ? 'ahc' : st === 'err' ? 'ahr' : 'ah'})`);
+}
+function packet(d, back = false, cls = 'pk') {
+  const c = el('circle', { cls, r: 6 }, L.p);
+  const m = el('animateMotion', { dur: reduce ? '0.05s' : '0.9s', path: d, fill: 'freeze', begin: 'indefinite' }, c);
+  if (back) { m.setAttribute('keyPoints', '1;0'); m.setAttribute('keyTimes', '0;1'); m.setAttribute('calcMode', 'linear'); }
   m.beginElement();
-  setTimeout(() => c.remove(), 900);
+  setTimeout(() => c.remove(), reduce ? 60 : 950);
 }
-
-/* ── resources ────────────────────────────────────────── */
-const CAP = { vram: 16000, ram: 12000 };
-let jobs = {};
-const COLORS = { gpu: '#c6589c', cpu: '#3f90dd', mem: '#4ea954', other: '#58657c' };
-let drawn = new Set();
-function drawBars() {
-  const seen = new Set();
-  for (const kind of ['vram', 'ram']) {
-    const bar = $(`#${kind}`);
-    bar.replaceChildren();
-    let used = 0;
-    for (const [id, j] of Object.entries(jobs)) {
-      if (!j[kind]) continue;
-      used += j[kind];
-      const s = el('div', { cls: drawn.has(`${kind}:${id}`) ? 'seg' : 'seg new', title: `${j.label}: ${j[kind].toLocaleString()} MB` }, bar);
-      s.style.width = `${(j[kind] / CAP[kind]) * 100}%`;
-      s.style.background = j.color;
-      s.textContent = `${j.label} · ${j[kind].toLocaleString()} MB`;
-      seen.add(`${kind}:${id}`);
-    }
-    $(`#${kind}-l`).textContent = `${used.toLocaleString()} / ${CAP[kind].toLocaleString()} MB`;
-  }
-  drawn = seen;
+function cloud(id, pad = 9) {
+  const { x: x0, y: y0, w: w0, h: h0 } = N[id];
+  const x = x0 - pad, y = y0 - pad, w = w0 + pad * 2, h = h0 + pad * 2;
+  const side = (x1, y1, x2, y2) => {
+    const len = Math.hypot(x2 - x1, y2 - y1), n = Math.max(2, Math.round(len / 22));
+    const dx = (x2 - x1) / n, dy = (y2 - y1) / n, r = len / n / 2;
+    let s = '';
+    for (let i = 0; i < n; i++) s += ` a${r} ${r} 0 0 1 ${dx} ${dy}`;
+    return s;
+  };
+  const d = `M${x} ${y}${side(x, y, x + w, y)}${side(x + w, y, x + w, y + h)}${side(x + w, y + h, x, y + h)}${side(x, y + h, x, y)}`;
+  return drawIn(el('path', { cls: 'cloud', d }, L.m));
 }
-function reserve(id, label, vram, ram, color) { jobs[id] = { label, vram, ram, color }; drawBars(); pulse('res'); }
-function release(id) { delete jobs[id]; drawBars(); }
-function queue(items) {
-  const q = $('#queue');
-  q.replaceChildren();
-  if (!items.length) { el('li', { text: 'Nothing waiting.' }, q); return; }
-  for (const it of items) {
-    const li = el('li', { cls: it.ok ? 'ok' : '' }, q);
-    el('b', { text: it.state }, li);
-    li.append(` ${it.text}`);
-  }
-  pulse('res');
+function balloon(n, x, y, tx, ty, err) {
+  const g = el('g', { cls: `bl fade${err ? ' err' : ''}` }, L.m);
+  el('path', { cls: 'leader', d: `M${tx} ${ty} L${x} ${y}` }, g);
+  el('circle', { cx: x, cy: y, r: 14 }, g);
+  el('text', { x, y: y + 5, 'text-anchor': 'middle', text: n }, g);
 }
-function clearRes() { jobs = {}; drawBars(); queue([]); }
-
-/* ── memory brain ─────────────────────────────────────── */
-const B = $('#brain');
-B.setAttribute('viewBox', '0 0 980 560');
-let seed = 7;
-const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-const neurons = [];
-const named = {
-  'cap:search': 'Tool: Web Search', 'cap:summarize': 'Tool: AI Summarize', 'cap:email': 'Tool: Send Email', 'cap:schedule': 'Tool: Schedule trigger',
-  'cap:tts': 'Tool: Text to speech', 'cap:scene': 'Tool: Scene video', 'cap:render': 'Tool: Editor render', 'cap:upload': 'Tool: YouTube upload',
-  'doc:email': 'Doc: email tool manual', 'doc:adr14': 'ADR 14: schedules', 'doc:adr5': 'ADR 5: a node is a job', 'doc:upload': 'Doc: publishing switches',
-  'doc:scheduler': 'Doc: resource scheduler', 'mem:email': 'Memory: your email address', 'mem:quiet': 'Memory: no uploads 00:00–06:00',
-};
-function buildBrain() {
-  const syn = el('g', {}, B), neu = el('g', {}, B), lab = el('g', {}, B);
-  B.prepend(el('ellipse', { cx: 490, cy: 285, rx: 430, ry: 235, fill: 'none', stroke: '#1a2a3a', 'stroke-dasharray': '2 6' }));
-  el('text', { cls: 'blabel', x: 120, y: 60, text: 'Capabilities · one per tool' }, lab);
-  el('text', { cls: 'blabel', x: 640, y: 60, text: 'Knowledge · one per doc page' }, lab);
-  el('text', { cls: 'blabel', x: 400, y: 520, text: 'Memories · what you told it' }, lab);
-  const add = (id, kind, x, y) => { neurons.push({ id, kind, x, y }); };
-  const capIds = Object.keys(named).filter((k) => k.startsWith('cap:'));
-  const docIds = Object.keys(named).filter((k) => k.startsWith('doc:'));
-  for (let i = 0; i < 34; i++) add(capIds[i] || `cap:${i}`, 'cap', 90 + rnd() * 330, 80 + rnd() * 390);
-  for (let i = 0; i < 34; i++) add(docIds[i] || `doc:${i}`, 'doc', 560 + rnd() * 330, 80 + rnd() * 390);
-  add('mem:email', 'mem', 470, 270); add('mem:quiet', 'mem', 515, 320);
-  for (const n of neurons) {
-    const near = neurons.filter((m) => m !== n).sort((a, b) => Math.hypot(a.x - n.x, a.y - n.y) - Math.hypot(b.x - n.x, b.y - n.y)).slice(0, n.kind === 'mem' ? 4 : 2);
-    for (const m of near) el('line', { cls: 'syn', x1: n.x, y1: n.y, x2: m.x, y2: m.y }, syn);
-  }
-  for (const n of neurons) {
-    n.el = el('circle', { cls: `neu ${n.kind}`, cx: n.x, cy: n.y, r: n.kind === 'mem' ? 9 : 6 }, neu);
-    el('title', { text: named[n.id] || (n.kind === 'cap' ? 'A tool' : 'A documentation page') }, n.el);
-  }
-  B.synLayer = syn; B.neuLayer = neu; B.labLayer = lab;
+function label(x, y, text, cls = 'el', anchorPos = 'start') { return el('text', { cls: `${cls} fade`, x, y, 'text-anchor': anchorPos, text }, L.m); }
+function tick(x, y) { drawIn(el('path', { cls: 'tick', d: `M${x} ${y} l7 9 l15 -20` }, L.m)); }
+function doc(x, y) {
+  const g = el('g', { cls: 'doc fade' }, L.m);
+  el('path', { d: `M${x} ${y} h11 l5 5 v15 h-16z M${x + 11} ${y} v5 h5` }, g);
+  return g;
 }
-buildBrain();
-function ambient() {
-  if (document.hidden || $('#p-brain').hidden) return;
-  const lines = B.synLayer.querySelectorAll('line');
-  const l = lines[Math.floor(Math.random() * lines.length)];
-  const c = el('circle', { r: 2.6, fill: '#bff0ff' }, B.labLayer);
-  const m = el('animateMotion', { dur: '1.1s', path: `M${l.getAttribute('x1')} ${l.getAttribute('y1')} L${l.getAttribute('x2')} ${l.getAttribute('y2')}`, fill: 'freeze', begin: 'indefinite' }, c);
-  m.beginElement();
-  setTimeout(() => c.remove(), 1150);
+function meter(id, x, y, w, lab) {
+  const g = el('g', { cls: 'meter fade' }, L.m);
+  el('rect', { cls: 'm-o', x, y, width: w, height: 12 }, g);
+  const f = el('rect', { cls: 'm-f', x, y, width: 0, height: 12 }, g);
+  const t = el('text', { cls: 'el', x, y: y + 28, text: lab }, g);
+  N[id] = { f, w, t };
 }
-if (!reduce) setInterval(ambient, 260);
-function fire(ids) {
-  pulse('brain');
-  for (const id of ids) {
-    const n = neurons.find((x) => x.id === id);
-    if (!n) continue;
-    n.el.classList.remove('fire'); void n.el.getBBox(); n.el.classList.add('fire');
-    const cap = el('text', { cls: 'bcap', x: n.x + 10, y: n.y - 8, text: named[id] || id }, B.labLayer);
-    setTimeout(() => cap.remove(), reduce ? 600 : 3200);
-  }
-}
-function grow(id, label, linkTo) {
-  named[id] = label;
-  const x = 440 + rnd() * 110, y = 230 + rnd() * 110;
-  const n = { id, kind: 'mem', x, y };
-  neurons.push(n);
-  for (const t of linkTo) {
-    const m = neurons.find((q) => q.id === t);
-    const l = el('line', { cls: 'syn fresh', x1: x, y1: y, x2: m.x, y2: m.y }, B.synLayer);
-    l.style.setProperty('--len', Math.hypot(m.x - x, m.y - y));
-  }
-  n.el = el('circle', { cls: 'neu mem grow', cx: x, cy: y, r: 9 }, B.neuLayer);
-  el('title', { text: label }, n.el);
-  fire([id]);
+function fill(id, frac) {
+  const m = N[id], to = Math.round(m.w * frac), from = m.cur || 0;
+  m.cur = to;
+  m.f.setAttribute('width', to);
+  if (reduce) return;
+  const an = el('animate', { attributeName: 'width', from, to, dur: '0.4s', fill: 'freeze', begin: 'indefinite' }, m.f);
+  an.beginElement();
 }
 
 /* ── scenarios ────────────────────────────────────────── */
 const S = [
   {
     ask: 'Every morning at 7, summarise the top AI agent news and email it to me.',
+    tag: 'Agent loop and tool calling',
     async run(t) {
+      figure('The agent loop and tool calling', 'Nova: recall, find tools, draft a workflow, get checked, repair, ask, run.');
       status('Thinking…', true);
-      await wait(700, t);
-      step('read', 'recall', '“email digest”, “schedule” → 3 passages', true); fire(['mem:email', 'doc:email', 'doc:adr14']);
-      note('It looks things up first (RAG)', 'Before planning, Nova searches its own memory by meaning: its docs, decision records, tool manuals and facts you told it. It found your saved email address and how schedules work.', 'term-rag');
-      await wait(1400, t);
-      step('read', 'find_tools', 'web.search, ai.summarize, email.send, trigger.schedule', true); fire(['cap:search', 'cap:summarize', 'cap:email', 'cap:schedule']);
-      note('It reads the tool catalogue as data', 'Nova is not handed 120 functions. It searches the catalogue and reads only the tools that fit, which keeps every turn small and cheap.', 'term-tools');
-      await wait(1300, t);
-      show('graph');
-      step('agent', 'propose_workflow', 'writing a 4-node graph');
-      addNode('s', 10, 230, 'Schedule', 'daily 07:00'); await wait(450, t);
-      addNode('w', 262, 120, 'Web Search', 'AI agent news, 24h'); addEdge('s', 'w'); await wait(450, t);
-      addNode('a', 514, 230, 'AI Summarize', 'top 5, one line each'); addEdge('w', 'a'); await wait(450, t);
-      addNode('e', 780, 340, 'Send Email', 'to: ?'); addEdge('a', 'e');
-      note('It writes a graph, not steps', 'The plan is a workflow graph (a DAG). The orchestrator runs it, so retries, parallel branches and approvals come from the engine, not from the model.', 'term-dag');
-      await wait(1200, t);
-      step('fail', 'validator', 'email.send: required input “to” is not bound'); nodeState('e', 'error', 'missing “to”');
-      note('It catches its own mistake', 'The plan is checked by the same validator as the visual editor. Planning costs nothing, so Nova can be wrong, read the error and repair it without asking anyone.');
-      await wait(1600, t);
-      step('agent', 'propose_workflow', 'repair: bind “to” to your saved address');
-      for (const id of ['s', 'w', 'a', 'e']) { nodeState(id, 'valid'); await wait(180, t); }
+      cyl('mem', 40, 330, 200, 96, 'Memory', 'your saved address');
+      step('read', 'recall', '“email digest”, “schedule” → your saved address');
+      balloon(1, 262, 318, 232, 340);
+      note(1, 'It looks things up first', 'Before planning, Nova searches its own memory by meaning and finds the address you saved earlier. Reading is free and never needs approval.', 'term-rag');
+      await wait(1500, t);
+
+      step('read', 'find_tools', 'web.search · ai.summarize · email.send · trigger.schedule');
+      const tools = [['sch', 40, 'Schedule', 'every day, 07:00'], ['web', 300, 'Search the web', 'AI agent news, 24 h'], ['sum', 560, 'Summarise', 'free model, 5 lines']];
+      for (const [id, x, a, b] of tools) { box(id, x, 150, 210, 64, a, b); await wait(260, t); }
+      box('mail', 560, 330, 210, 64, 'Send email', 'to: ?');
+      link('1', route('sch', 'r', 'web', 'l')); link('2', route('web', 'r', 'sum', 'l')); link('3', route('sum', 'b', 'mail', 't'));
+      step('agent', 'propose_workflow', '4 nodes, 3 edges');
+      balloon(2, 405, 262, 405, 214);
+      note(2, 'It calls tools by name', 'The model never runs anything. It replies “call find_tools”, then “call propose_workflow” with JSON arguments, and Nova’s code checks and runs each call. Dashed cyan means proposed, not yet checked.', 'term-tools');
+      await wait(1700, t);
+
+      state('mail', 'err');
+      cloud('mail');
+      step('fail', 'validator', 'email.send: required input “to” is not connected');
+      balloon(3, 812, 420, 778, 398, true);
+      note(3, 'It catches its own mistake', 'The plan goes through the same validator as the visual editor. Nothing feeds the “to” input, so the plan is refused. Planning is free, so the agent reads the error and repairs it itself.', '', 'err');
+      await wait(1900, t);
+
+      const rep = route('mem', 'r', 'mail', 'l');
+      link('rep', rep, 'ink');
+      packet(rep);
+      setSub('mail', 'to: your saved address');
+      step('agent', 'propose_workflow', 'repair: bind “to” to memory');
+      await wait(800, t);
+      for (const id of ['sch', 'web', 'sum', 'mail']) state(id, 'ink');
+      for (const k of ['1', '2', '3']) edge(k, 'ink');
       step('pass', 'validator', 'valid · 4 nodes · 3 edges · no cycles');
-      await wait(700, t);
-      say('Here is the plan: every day at 07:00 I search the last 24 hours of AI agent news, summarise the top five in a line each, and email them to you. Should I schedule it and send a test now?');
-      note('It asks before it spends', 'Running a workflow is marked as spending, so the agent loop itself refuses to start it until you answer. The gate is code, not a line in the prompt, so the model cannot talk its way past it.', 'term-hitl');
+      balloon(4, 812, 120, 770, 150);
+      note(4, 'Checked, so inked in', 'The repaired graph passes. It is a DAG, so the orchestrator handles order, retries and parallel steps, not the model.', 'term-dag', 'ok');
+      await wait(900, t);
+
+      say('Every day at 07:00 I will search the last 24 hours of AI agent news, summarise the top five and email them to you. Shall I schedule it and send one now?');
+      note(5, 'It asks before it acts', 'Scheduling is a lasting change, so the loop stops and waits. The gate is in the loop’s code, not in the prompt, so the model cannot talk its way past it.', 'term-hitl');
       const yes = await confirmCard('Schedule “Morning AI digest” daily at 07:00 and run it once now', 'Free-tier search and a free model · estimated $0.00 per run', t);
-      if (!yes) { step('read', 'declined', 'nothing ran, nothing scheduled'); say('Okay, nothing ran. The plan is kept as a draft you can open on the canvas.'); return; }
+      if (!yes) { step('read', 'declined', 'nothing ran, nothing scheduled'); say('Okay, nothing ran. The plan is kept as a draft.'); return; }
       status('Running', true);
       step('agent', 'run_workflow', 'run #2048 started');
-      show('graph');
-      const run = [['s', null, 0, 50], ['w', 's', 0, 300], ['a', 'w', 0, 600], ['e', 'a', 0, 100]];
-      for (const [id, from, v, r] of run) {
-        if (from) { edgeState(from, id, 'live'); packet(from, id); await wait(800, t); edgeState(from, id, 'done'); }
-        nodeState(id, 'running'); reserve(id, nodes[id].g.querySelector('text').textContent, v, r, COLORS.cpu);
-        await wait(900, t);
-        nodeState(id, 'done'); release(id);
+      const order = [['sch'], ['1', 'web'], ['2', 'sum'], ['3', 'mail']];
+      for (const [a, b] of order) {
+        const id = b || a;
+        if (b) { packet(E[a].getAttribute('d')); await wait(700, t); }
+        state(id, 'run'); await wait(650, t); state(id, 'done');
       }
-      note('Every node is an ordinary job', 'Each node runs through the same job queue as a manual run, so it gets resource checks, retries, cancellation and logs for free. One path, so nothing drifts. (ADR 5)', 'term-dag');
-      result('Sample output · simulated', (b) => {
+      tick(735, 352);
+      result('Sample email · simulated', (b) => {
         el('strong', { text: 'Morning AI digest' }, b);
         const ul = el('ul', {}, b);
-        ['Agent frameworks add built-in approval steps before tool calls', 'More services publish remote MCP servers with OAuth', 'Small on-device embedding models close the gap on retrieval'].forEach((x) => el('li', { text: x }, ul));
+        ['Agent frameworks add approval steps before tool calls', 'More services publish remote MCP servers with OAuth', 'Small embedding models close the gap on retrieval'].forEach((x) => el('li', { text: x }, ul));
       });
-      say('Sent. It is scheduled for tomorrow at 07:00. If a run ever fails, I will tell you which node and why.');
+      say('Sent, and scheduled for tomorrow at 07:00.');
     },
   },
   {
-    ask: 'Make a 30-second explainer video about black holes.',
+    ask: 'Why does a schedule fire only once after the server restarts?',
+    tag: 'RAG',
     async run(t) {
-      status('Thinking…', true);
-      reserve('up', 'Upscaler (another job)', 10000, 3000, COLORS.other);
+      figure('RAG: retrieval-augmented generation', 'Nova: turn the question into numbers, find the closest passages, answer from them.');
+      status('Searching…', true);
+      box('q', 30, 40, 270, 64, 'Your question', 'schedule fires only once?', 'ink');
       await wait(700, t);
-      step('read', 'find_tools', '4 tools can make a short video', true); fire(['cap:scene', 'cap:tts', 'cap:render']);
-      await wait(900, t);
-      step('agent', 'choose_tool', 'asking you instead of picking silently');
-      note('It offers a choice, with costs', 'When several tools would do, Nova shows them with their cost and health instead of guessing. Picking one authorises that tool once, so it will not ask “are you sure?” again.');
-      const pick = await chooseCard('Which style for “Black holes in 30 seconds”?', [
-        { name: 'Papercut stop-motion', info: 'Drawn in code · about 4 min · free', health: 'healthy' },
-        { name: 'Scene video', info: 'Realistic AI clips · about 6 min · uses video credits', health: 'healthy' },
-        { name: 'Stickman explainer', info: 'Drawn in code · about 3 min · free', health: 'healthy' },
-      ], t);
-      status('Planning…', true);
-      const style = ['Papercut', 'Scene video', 'Stickman'][pick];
-      show('graph');
-      step('agent', 'propose_workflow', 'writing a 6-node graph with a parallel branch');
-      addNode('sc', 6, 220, 'Script', 'AI, 75 words'); await wait(400, t);
-      addNode('vo', 232, 100, 'Voice', 'text to speech'); addEdge('sc', 'vo'); await wait(300, t);
-      addNode('im', 232, 340, `${style} scenes`, 'GPU · 8,000 MB'); addEdge('sc', 'im'); await wait(400, t);
-      addNode('rd', 458, 220, 'Render', '1080×1920, 30 s'); addEdge('vo', 'rd'); addEdge('im', 'rd'); await wait(400, t);
-      addNode('ap', 690, 110, 'Approval', 'you check it first'); addEdge('rd', 'ap'); await wait(400, t);
-      addNode('up', 790, 330, 'YouTube upload', 'private'); addEdge('ap', 'up');
-      note('Parallel branches', 'Voice and scenes do not depend on each other, so the orchestrator starts both at once. Render waits for both. The approval node pauses the run until you have looked at the video.', 'term-dag');
-      await wait(1000, t);
-      step('pass', 'validator', 'valid · 6 nodes · 6 edges');
-      const yes = await confirmCard(`Run “Black holes in 30 seconds” (${style}): 6 nodes, uploads as private only after you approve`, 'Script and voice free · scenes reserve 8,000 MB of GPU memory · about 4 minutes', t);
-      if (!yes) { step('read', 'declined', 'nothing ran'); say('Okay, nothing ran. The workflow is saved as a draft.'); return; }
-      status('Running', true);
-      step('agent', 'run_workflow', 'run #2051 started');
-      nodeState('sc', 'running'); reserve('sc', 'Script', 0, 400, COLORS.cpu); await wait(1000, t); nodeState('sc', 'done'); release('sc');
-      edgeState('sc', 'vo', 'live'); edgeState('sc', 'im', 'live'); packet('sc', 'vo'); packet('sc', 'im'); await wait(800, t);
-      edgeState('sc', 'vo', 'done'); edgeState('sc', 'im', 'done');
-      nodeState('vo', 'running'); reserve('vo', 'Voice', 0, 1500, COLORS.mem);
-      nodeState('im', 'waiting');
-      queue([{ state: 'QUEUED', text: 'Scenes · waiting for 8,000 MB VRAM (6,000 MB free)' }]);
-      show('res');
-      note('It only starts what the machine can hold', 'Another job is using 10 GB of the 16 GB GPU. Scenes needs 8 GB, so it waits with a reason you can read. Reservation is one atomic Redis script, so two workers can never both think the same memory is free.', 'term-scheduling');
-      await wait(2200, t);
-      nodeState('vo', 'done'); release('vo');
-      release('up'); step('read', 'scheduler', 'Upscaler finished · 16,000 MB free');
+      box('emb', 30, 190, 270, 64, 'Embed', 'bge-small, on the server', 'run');
+      link('qe', route('q', 'b', 'emb', 't'), 'ink');
       await wait(700, t);
-      queue([{ state: 'RESERVED', text: 'Scenes · 8,000 MB VRAM', ok: true }]);
-      reserve('im', 'Scenes', 8000, 2500, COLORS.gpu); nodeState('im', 'running');
-      await wait(2000, t);
-      nodeState('im', 'done'); release('im'); queue([]);
-      show('graph');
-      for (const f of ['vo', 'im']) { edgeState(f, 'rd', 'live'); packet(f, 'rd'); }
-      await wait(800, t); edgeState('vo', 'rd', 'done'); edgeState('im', 'rd', 'done');
-      nodeState('rd', 'running'); reserve('rd', 'Render', 0, 2000, COLORS.cpu); await wait(1400, t); nodeState('rd', 'done'); release('rd');
-      edgeState('rd', 'ap', 'live'); packet('rd', 'ap'); await wait(800, t); edgeState('rd', 'ap', 'done');
-      nodeState('ap', 'waiting');
-      result('black-holes-30s.mp4 · 0:30 · 1080×1920 · simulated', (b) => {
-        const s = el('svg', { viewBox: '0 0 300 120', width: '100%' }, b);
-        el('rect', { width: 300, height: 120, fill: '#05070b', rx: 6 }, s);
-        const r = el('ellipse', { cx: 150, cy: 60, rx: 70, ry: 16, fill: 'none', stroke: '#d9a441', 'stroke-width': 5, opacity: .85 }, s);
-        r.innerHTML = '<animate attributeName="rx" values="70;76;70" dur="3s" repeatCount="indefinite"/>';
-        el('circle', { cx: 150, cy: 60, r: 26, fill: '#000', stroke: '#ffcf7a', 'stroke-width': 1.5 }, s);
-      });
-      const pub = await confirmCard('Approve the video and upload it to YouTube as private?', 'You can make it public yourself later', t);
-      if (!pub) { nodeState('ap', 'error', 'declined'); say('Okay. The video is kept in your files and nothing was uploaded.'); return; }
-      nodeState('ap', 'done'); edgeState('ap', 'up', 'live'); packet('ap', 'up'); await wait(800, t); edgeState('ap', 'up', 'done');
-      nodeState('up', 'running'); await wait(1200, t); nodeState('up', 'done');
-      say('Uploaded as private. You will find the link under Results.');
-    },
-  },
-  {
-    ask: 'Why did last night\'s run fail?',
-    async run(t) {
-      status('Looking…', true);
-      await wait(600, t);
-      step('read', 'history', 'failed runs, last 24 h → run #2031', true);
-      await wait(800, t);
-      step('read', 'check', 'run #2031 · node “YouTube upload” FAILED at 02:14', true);
-      show('graph');
-      addNode('sc', 6, 220, 'Script', 'done'); addNode('vo', 232, 100, 'Voice', 'done'); addNode('im', 232, 340, 'Scenes', 'done');
-      addNode('rd', 458, 220, 'Render', 'done'); addNode('up', 740, 220, 'YouTube upload', 'account signed out');
-      addEdge('sc', 'vo'); addEdge('sc', 'im'); addEdge('vo', 'rd'); addEdge('im', 'rd'); addEdge('rd', 'up');
-      for (const id of ['sc', 'vo', 'im', 'rd']) nodeState(id, 'done');
-      for (const e of [['sc', 'vo'], ['sc', 'im'], ['vo', 'rd'], ['im', 'rd']]) edgeState(...e, 'done');
-      nodeState('up', 'error', 'signed out');
-      note('Reading is always free', 'history, check and recall never spend quota and never ask permission. Only actions that run, publish or delete stop for a person.', 'term-hitl');
-      await wait(1200, t);
-      step('read', 'recall', '“upload failed signed out” → publishing switches doc', true); fire(['doc:upload', 'cap:upload', 'mem:quiet']);
-      await wait(1200, t);
-      say('Run #2031 failed at the very last node: the YouTube account was signed out at 02:14. Script, voice, scenes and render all finished, so nothing has to be made again. Once the account is signed back in, I can retry only the upload.');
-      const yes = await confirmCard('Retry only the failed node (YouTube upload) of run #2031', 'Re-uses the finished video · no generation cost', t);
-      if (!yes) { say('Okay. The finished video stays in your files.'); return; }
-      status('Running', true);
-      step('agent', 'retry_run', 'run #2031 · 1 node');
-      note('Retry only what failed', 'A retry creates a new job for the same node. Finished nodes keep their outputs, so a failure at the end never costs the whole run again.', 'term-dag');
-      edgeState('rd', 'up', 'live'); packet('rd', 'up'); nodeState('up', 'running'); await wait(1500, t);
-      edgeState('rd', 'up', 'done'); nodeState('up', 'done');
-      say('Done. The video is uploaded as private.');
-    },
-  },
-  {
-    ask: 'Remember that I prefer videos under 60 seconds.',
-    async run(t) {
-      status('Remembering…', true);
-      show('brain');
-      await wait(600, t);
-      step('agent', 'remember', '“prefers videos under 60 seconds”');
-      grow(`mem:${Date.now()}`, 'Memory: videos under 60 seconds', ['cap:scene', 'cap:render', 'mem:email']);
-      note('Long-term memory', 'The fact is embedded and stored in pgvector, linked to what it is closest to in meaning. Memories are the only neurons you can delete, from the Memory panel, because a wrong fact recalled confidently is worse than a missing one.', 'term-vectors');
+      const vx = 30, vy = 286;
+      const vals = [0.12, -0.4, 0.07, 0.31, -0.22, 0.18, -0.05, 0.44, -0.33, 0.09, 0.27, -0.15, 0.38, -0.08, 0.2, -0.29];
+      vals.forEach((v, i) => el('rect', { cls: 'vbar fade', x: vx + i * 17, y: v > 0 ? vy + 20 - v * 40 : vy + 20, width: 11, height: Math.abs(v) * 40 }, L.m));
+      el('path', { cls: 'axis', d: `M${vx} ${vy + 20} H${vx + 270}` }, L.m);
+      label(vx, vy + 56, '[0.12, -0.40, 0.07, …] 384 numbers', 'el');
+      state('emb', 'ink');
+      step('read', 'embed', 'question → 384 numbers');
+      balloon(1, 330, 222, 300, 222);
+      note(1, 'Meaning becomes numbers', 'An embedding model turns text into a list of 384 numbers. Texts that mean similar things get numbers that are close together, even with no words in common.', 'term-vectors');
       await wait(1600, t);
-      say('Got it. I will keep videos under 60 seconds in every conversation from now on. You can see or delete this in the Memory panel.');
+
+      cyl('db', 370, 170, 200, 110, 'pgvector', 'HNSW index');
+      const ed = route('emb', 'r', 'db', 'l');
+      link('ed', ed, 'ink'); packet(ed);
+      step('read', 'recall', 'nearest passages by cosine distance');
+      balloon(2, 470, 140, 470, 170);
+      note(2, 'Search by closeness', 'pgvector stores every doc page, decision record, tool manual and saved fact as vectors. The HNSW index finds the nearest ones fast, without comparing against every row.', 'term-vectors');
+      await wait(1300, t);
+
+      const rows = [['ADR 14: schedules after restart', '0.18'], ['Doc: scheduler, catch-up rules', '0.29'], ['Memory: your time zone', '0.41'], ['Tool manual: weather', '0.74']];
+      for (let i = 0; i < rows.length; i++) {
+        const y = 60 + i * 58;
+        box(`r${i}`, 640, y, 330, 44, rows[i][0], null, i < 3 ? 'ink' : 'off');
+        label(958, y + 28, rows[i][1], 'num', 'end');
+        await wait(300, t);
+      }
+      link('dr', `M570 225 C605 225 605 150 640 150`, 'ink');
+      const cy = 60 + 3 * 58 - 7;
+      el('path', { cls: 'cut', d: `M630 ${cy} H980` }, L.m);
+      label(624, cy + 5, 'cut-off 0.55', 'red', 'end');
+      state('r3', 'off');
+      step('read', 'filter', '3 kept · 1 dropped (distance 0.74 > 0.55)');
+      balloon(3, 612, 300, 636, 280, true);
+      note(3, 'Weak matches are dropped', 'Anything past the distance cut-off is thrown away instead of padding the prompt. A weak match is worse than none: the model would use it.', '', 'err');
+      await wait(1700, t);
+
+      box('pr', 640, 330, 330, 72, 'Prompt', 'question + 3 passages', 'ink');
+      link('rp', route('r2', 'b', 'pr', 't'), 'ink');
+      box('mdl', 370, 450, 200, 64, 'Model', 'reads, then answers', 'run');
+      const pm = route('pr', 'b', 'mdl', 'r');
+      link('pm', pm, 'ink'); packet(pm);
+      step('agent', 'answer', 'grounded in ADR 14');
+      await wait(1100, t);
+      state('mdl', 'ink');
+      box('ans', 30, 450, 270, 64, 'Answer', 'cites ADR 14', 'done');
+      link('ma', route('mdl', 'l', 'ans', 'r'), 'ink');
+      balloon(4, 150, 420, 150, 450);
+      note(4, 'Answer from real text', 'The model answers from the passages it was given and names its source, instead of guessing from what it learned in training.', 'term-rag', 'ok');
+      say('After a restart, the scheduler runs a missed slot once, not once per missed hour. That rule is in ADR 14: a catch-up run fires a single time so a long outage does not flood you with duplicates.');
+    },
+  },
+  {
+    ask: 'Open a GitHub issue about the failed upload.',
+    tag: 'MCP',
+    async run(t) {
+      figure('MCP: Model Context Protocol', 'Nova’s MCP client: connect, list the tools, apply a policy per tool, then call.');
+      status('Connecting…', true);
+      box('ag', 30, 50, 240, 64, 'Nova agent', 'plans the turn', 'ink');
+      box('cl', 30, 210, 240, 72, 'MCP client', 'policy: off · ask · auto', 'ink');
+      box('vault', 30, 400, 240, 64, 'Token vault', 'OAuth token, encrypted', 'ink');
+      link('ac', route('ag', 'b', 'cl', 't'), 'ink');
+      link('vc', route('vault', 't', 'cl', 'b'), 'ink');
+      const zone = el('g', { cls: 'fade' }, L.n);
+      el('rect', { cls: 'zone', x: 520, y: 24, width: 460, height: 516 }, zone);
+      el('text', { cls: 'zt', x: 536, y: 48, text: 'Third party, over HTTPS' }, zone);
+      box('guard', 320, 216, 160, 60, 'SSRF guard', 'public hosts only', 'ink');
+      box('srv', 560, 70, 260, 64, 'GitHub MCP server', 'remote HTTP + OAuth');
+      link('cg', route('cl', 'r', 'guard', 'l'), 'ink');
+      const gs = route('guard', 'r', 'srv', 'l');
+      link('gs', gs, 'prop');
+      packet(gs);
+      step('read', 'mcp.connect', 'github · OAuth token from the vault');
+      balloon(1, 400, 180, 400, 216);
+      note(1, 'One standard plug', 'MCP is an open protocol for exposing tools to agents. Nova connects to remote MCP servers over HTTP with OAuth. Every request passes an SSRF guard, so a server URL can never point the agent at the internal network.', 'term-mcp');
+      await wait(1800, t);
+
+      packet(gs, true);
+      step('read', 'tools/list', '3 tools with annotations');
+      const tools = [['t0', 'search_issues', 'read-only', 'auto'], ['t1', 'create_issue', 'writes', 'ask'], ['t2', 'delete_repository', 'destructive', 'off']];
+      for (let i = 0; i < 3; i++) {
+        const y = 200 + i * 76;
+        box(tools[i][0], 560, y, 260, 56, tools[i][1], tools[i][2], 'ink');
+        await wait(300, t);
+      }
+      balloon(2, 860, 160, 822, 200);
+      note(2, 'The server lists its tools', 'Each tool comes with a schema and hints such as read-only or destructive. Hints come from a server I don’t control, so they only set the default.', 'term-mcp');
+      await wait(1300, t);
+
+      const tags = [['auto', 'pol ok'], ['ask', 'pol'], ['off', 'pol red']];
+      tags.forEach(([txt, cls], i) => label(900, 200 + i * 76 + 34, txt, cls, 'middle'));
+      state('t2', 'off');
+      step('read', 'policy', 'search_issues: auto · create_issue: ask · delete_repository: off');
+      balloon(3, 900, 470, 900, 432, true);
+      note(3, 'A policy per tool', 'Read-only tools run on their own. Tools that write need your approval. Destructive tools are switched off. Your setting always beats the server’s hints.', 'term-hitl', 'err');
+      await wait(1500, t);
+
+      state('t0', 'run');
+      const call0 = `M480 246 C520 246 520 228 560 228`;
+      link('c0', call0, 'ink');
+      packet(call0);
+      step('read', 'tools/call', 'search_issues “upload failed” → none open');
+      await wait(900, t);
+      state('t0', 'done');
+      note(4, 'Reading runs straight away', 'Searching for an existing issue is read-only, so it runs with no question asked. The result text comes from a third party, so it is treated as data, never as instructions.');
+      await wait(900, t);
+
+      state('t1', 'hold');
+      const yes = await confirmCard('Create issue “Upload failed: account signed out” in the nova repository', 'create_issue writes to GitHub · policy: ask', t);
+      if (!yes) { state('t1', 'ink'); step('read', 'declined', 'nothing was written'); say('Okay, no issue was created.'); return; }
+      state('t1', 'run');
+      link('c1', `M480 246 C520 246 520 304 560 304`, 'ink');
+      packet(`M480 246 C520 246 520 304 560 304`);
+      step('agent', 'tools/call', 'create_issue → #142');
+      await wait(900, t);
+      state('t1', 'done');
+      say('Opened issue #142, “Upload failed: account signed out”, with the run log attached.');
+    },
+  },
+  {
+    ask: 'Compare small open embedding models for my 16 GB server.',
+    tag: 'Subagents · super-claude',
+    async run(t) {
+      figure('Subagents', 'super-claude: the main session splits research across parallel subagents, each with its own context.');
+      status('Splitting the work…', true);
+      box('main', 30, 220, 250, 80, 'Main session', 'Claude Code, keeps the writing', 'ink');
+      meter('mc', 30, 318, 250, 'main context');
+      fill('mc', 0.08);
+      step('agent', 'plan', '3 independent questions → 3 subagents');
+      balloon(1, 155, 190, 155, 220);
+      note(1, 'Split the work', 'The question has three independent parts. Instead of reading everything itself, the main session hands each part to a subagent.', 'term-subagents');
+      await wait(1400, t);
+
+      const subs = [['s0', 'Benchmarks', 9], ['s1', 'Licences', 6], ['s2', 'Fits in 16 GB?', 7]];
+      const ys = [50, 220, 390];
+      subs.forEach(([id, name], i) => {
+        box(id, 420, ys[i], 250, 80, `Subagent: ${name}`, 'own context window');
+        meter(`${id}m`, 420, ys[i] + 92, 250, '');
+        link(id, route('main', 'r', id, 'l'), 'prop');
+        packet(E[id].getAttribute('d'));
+      });
+      step('agent', 'Task ×3', 'sent out together');
+      balloon(2, 300, 150, 336, 190);
+      note(2, 'They run in parallel', 'All three start at once. Each has its own context window, so its reading never crowds the main session.', 'term-subagents');
+      await wait(1200, t);
+
+      subs.forEach(([id]) => state(id, 'run'));
+      for (let k = 1; k <= 9; k++) {
+        subs.forEach(([id, , n], i) => {
+          if (k <= n) { doc(690 + ((k - 1) % 5) * 24, ys[i] + 10 + Math.floor((k - 1) / 5) * 30); fill(`${id}m`, k / 10); }
+        });
+        await wait(230, t);
+      }
+      step('read', 'sources', '22 pages read across the three');
+      balloon(3, 850, 40, 812, 58);
+      note(3, 'Each reads widely', 'The subagents search, read and fact-check. Their context fills up, not the main one.');
+      await wait(900, t);
+
+      subs.forEach(([id], i) => {
+        state(id, 'done');
+        packet(E[id].getAttribute('d'), true, 'pk back');
+        N[`${id}m`].t.textContent = 'sent back a summary, about 200 words';
+      });
+      await wait(900, t);
+      fill('mc', 0.2);
+      step('agent', 'summaries', '3 short summaries back');
+      balloon(4, 155, 380, 155, 346);
+      note(4, 'Only summaries come back', 'Each subagent returns a short summary. The main context grew a little, not by 22 pages, so it stays sharp for the writing.', 'term-subagents', 'ok');
+      await wait(900, t);
+      state('main', 'done');
+      result('Comparison · simulated', (b) => {
+        const tb = el('table', {}, b);
+        const hd = el('tr', {}, el('thead', {}, tb));
+        ['Model', 'Size', 'Licence', '16 GB?'].forEach((h) => el('th', { text: h }, hd));
+        const bd = el('tbody', {}, tb);
+        [['bge-small-en-v1.5', '384 dims', 'MIT', 'yes, on CPU'], ['e5-small-v2', '384 dims', 'MIT', 'yes, on CPU'], ['nomic-embed-text-v1.5', '768 dims', 'Apache-2.0', 'yes']].forEach((r) => {
+          const tr = el('tr', {}, bd); r.forEach((c) => el('td', { text: c }, tr));
+        });
+      });
+      say('All three fit. bge-small is the one Nova uses: small, MIT-licensed, and fast enough on CPU, so the GPU stays free for other jobs.');
     },
   },
 ];
@@ -432,24 +453,43 @@ const S = [
 /* ── wiring ───────────────────────────────────────────── */
 const chips = $('#chips');
 S.forEach((s, i) => {
-  const b = el('button', { cls: 'chip', type: 'button', text: s.ask }, chips);
+  const li = el('li', {}, chips);
+  const b = el('button', { cls: 'chip', type: 'button' }, li);
+  el('b', { text: s.tag }, b);
+  el('span', { text: s.ask }, b);
   b.onclick = () => start(i);
 });
-function lock(on) { chips.querySelectorAll('button').forEach((b) => { b.disabled = on; }); }
+function lock(on, active) {
+  chips.querySelectorAll('button').forEach((b, i) => { b.disabled = on; b.classList.toggle('on', i === active); });
+}
 
 async function start(i) {
   const t = ++token;
-  lock(true);
-  log.replaceChildren(); clearGraph(); clearRes();
+  lock(true, i);
+  log.replaceChildren(); clearView(); resetNotes();
   user(S[i].ask);
   try {
     await S[i].run(t);
-    status('Ready. Try another request', false);
+    status('Done. Try another request', false);
   } catch (e) {
     if (!(e instanceof Stale)) throw e;
   } finally {
-    if (t === token) lock(false);
+    if (t === token) lock(false, i);
   }
 }
+
+clearView();
+document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#111A22"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#0B7EA3"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#C8261C"/></marker>
+</defs></svg>`);
+
+/* zone letters round the sheet, as on the CV */
+const sheet = document.querySelector('.sheet');
+[['h top', '87654321'], ['h bot', '87654321'], ['v l', 'FEDCBA'], ['v r', 'FEDCBA']].forEach(([c, s]) => {
+  const z = el('div', { cls: `zones ${c}`, 'aria-hidden': 'true' }, sheet);
+  [...s].forEach((ch) => el('span', { text: ch }, z));
+});
 
 if (AUTO && S[+PLAY]) start(+PLAY);

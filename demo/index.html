@@ -3,74 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Try Nova: an AI agent that plans workflows and asks before it spends — Pranav Mishra</title>
-<meta name="description" content="An interactive, no-login replay of Nova, the self-hosted AI agent platform built by Pranav Mishra. Watch the planning agent recall memory, write and validate a workflow graph, repair its own error, ask for approval, and run jobs against a GPU budget.">
+<title>Agent demo: RAG, MCP, subagents and tool calling, drawn live — Pranav Mishra</title>
+<meta name="description" content="An interactive, no-login replay of the AI agents Pranav Mishra built: watch an agent loop call tools and repair its own plan, RAG retrieve from pgvector, an MCP client apply tool policies, and parallel subagents research with their own context.">
 <link rel="canonical" href="https://pranav.zivochat.xyz/demo/">
-<meta property="og:title" content="Try Nova — an AI agent demo by Pranav Mishra">
-<meta property="og:description" content="Interactive, no login: watch an AI agent plan a workflow, fix its own mistake and ask before it spends.">
+<meta property="og:title" content="Agent demo: RAG, MCP and subagents, drawn live — Pranav Mishra">
+<meta property="og:description" content="Interactive, no login: watch an agent call tools, retrieve with RAG, use MCP safely and split research across subagents.">
 <meta property="og:image" content="https://pranav.zivochat.xyz/og.png">
-<meta name="theme-color" content="#0a0e14">
+<meta name="theme-color" content="#27323B">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="demo.css">
+<link rel="preload" href="../assets/fonts/Osifont.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="demo.css?v=20261207c">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Nova demo","applicationCategory":"DeveloperApplication","description":"Simulated replay of Nova, a self-hosted AI agent and workflow automation platform: planning agent, tool calling, RAG memory, human-in-the-loop approvals and resource-aware scheduling.","author":{"@type":"Person","name":"Pranav Mishra","url":"https://pranav.zivochat.xyz/"},"isAccessibleForFree":true,"url":"https://pranav.zivochat.xyz/demo/"}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Agent demo: RAG, MCP, subagents and tool calling","applicationCategory":"DeveloperApplication","description":"Simulated replay of AI agents built by Pranav Mishra: an agent loop with tool calling and self-repair, retrieval-augmented generation over pgvector, an MCP client with per-tool policies, and parallel subagents with separate context windows.","author":{"@type":"Person","name":"Pranav Mishra","url":"https://pranav.zivochat.xyz/"},"isAccessibleForFree":true,"url":"https://pranav.zivochat.xyz/demo/"}
 </script>
 </head>
 <body>
-<header class="top">
-  <div class="mark">
-    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#4cc9f0" stroke-width="1.6"/><circle cx="11" cy="11" r="3.4" fill="#4cc9f0"/></svg>
-    Nova
-  </div>
-  <span class="tag">Simulated replay · no login · nothing real runs</span>
-  <a class="back" href="../">Pranav Mishra's CV</a>
+<header class="register">
+  <a class="reg-name" href="../">Pranav Mishra <span>Drawing set CV-2026</span></a>
+  <p class="reg-note"><b>Sheet 1A · Agent demo.</b> A simulated replay of Nova and super-claude: no login, no model is called, nothing real runs.</p>
+  <a class="back" href="../">Back to the CV</a>
 </header>
 
-<main class="app">
-  <section class="chat" aria-label="Conversation with Nova">
-    <div class="orbwrap" id="orb">
-      <svg viewBox="0 0 54 54" aria-hidden="true">
-        <defs><radialGradient id="og" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#bff0ff"/><stop offset=".45" stop-color="#4cc9f0"/><stop offset="1" stop-color="#1d5e75" stop-opacity=".2"/></radialGradient></defs>
-        <g class="orb-ring"><circle cx="27" cy="27" r="24" fill="none" stroke="#1d5e75" stroke-width="1.2" stroke-dasharray="3 5"/><circle cx="27" cy="3" r="2" fill="#4cc9f0"/></g>
-        <circle class="orb-core" cx="27" cy="27" r="14" fill="url(#og)"/>
-      </svg>
-      <div class="who"><b>Nova</b><span id="status">Pick a request below to start</span></div>
-    </div>
-    <div class="log" id="log" aria-live="polite"></div>
-    <div class="prompts">
-      <p>Ask Nova something:</p>
-      <div class="chips" id="chips"></div>
-    </div>
-  </section>
-
-  <section class="stage" aria-label="What Nova is building">
-    <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-p="graph">Workflow<span class="pulse" data-for="graph"></span></button>
-      <button role="tab" aria-selected="false" data-p="res">Resources<span class="pulse" data-for="res"></span></button>
-      <button role="tab" aria-selected="false" data-p="brain">Memory<span class="pulse" data-for="brain"></span></button>
-    </div>
-    <div class="panel" id="p-graph">
-      <svg class="full" id="graph" aria-label="Workflow graph"></svg>
-      <div class="empty" id="graph-empty">The workflow Nova writes will be drawn here, node by node.</div>
-    </div>
-    <div class="panel" id="p-res" hidden>
-      <div class="res">
-        <div class="meter"><h3>GPU memory (VRAM) <span id="vram-l">0 / 16,000 MB</span></h3><div class="bar" id="vram"></div></div>
-        <div class="meter"><h3>RAM <span id="ram-l">0 / 12,000 MB</span></h3><div class="bar" id="ram"></div></div>
-        <div class="meter"><h3>Admission queue</h3><ul class="queue" id="queue"><li>Nothing waiting.</li></ul></div>
+<main class="sheet">
+  <div class="frame app">
+    <section class="chat" aria-label="Conversation with Nova">
+      <div class="who" id="orb">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><g class="mark-ring"><circle cx="22" cy="22" r="19" fill="none" stroke="#111A22" stroke-width="1.4" stroke-dasharray="4 3"/></g><circle cx="22" cy="22" r="9" fill="#FFF1A6" stroke="#111A22" stroke-width="1.6"/><path d="M22 0v10M22 34v10M0 22h10M34 22h10" stroke="#111A22" stroke-width="1"/></svg>
+        <div><h1>Agent demo</h1><span id="status">Pick a request to start</span></div>
       </div>
-    </div>
-    <div class="panel" id="p-brain" hidden>
-      <svg class="full" id="brain" aria-label="Nova's memory: tools, documents and remembered facts"></svg>
-    </div>
-  </section>
+      <div class="prompts">
+        <h2>Requests</h2>
+        <ol class="chips" id="chips"></ol>
+      </div>
+      <div class="log" id="log" aria-live="polite"></div>
+    </section>
 
-  <aside class="explain" aria-label="What just happened">
-    <h2>What just happened</h2>
-    <div id="notes"><div class="note"><b>This is Nova</b><p>A self-hosted AI agent I built. You ask in plain English. It plans a workflow out of 120+ tools, checks the plan, asks before anything costs money, and runs it on a scheduler that knows how much GPU memory is free.</p><p>Everything here is a faithful replay using Nova's real tool names and states. No model is called and nothing is sent anywhere.</p></div></div>
-  </aside>
+    <section class="stage" aria-label="Live diagram">
+      <div class="fig-head"><h2 id="figt">Pick a request</h2><p id="figs">Each request draws its own diagram, live.</p></div>
+      <div class="scroll"><svg id="view" viewBox="0 0 1000 560" role="img" aria-label="Live diagram of what the agent is doing"></svg>
+        <div class="empty" id="empty"><p>Pick one of the four requests on the left. You'll watch the agent work: <span class="k-prop">dashed cyan</span> while proposed, <span class="k-ink">ink</span> once checked, <span class="k-red">red</span> where something is caught, <span class="k-hi">highlighted</span> when done.</p></div>
+      </div>
+    </section>
+
+    <aside class="explain" aria-label="What just happened">
+      <h2>Notes</h2>
+      <div id="notes"><div class="note"><b>How to read this</b><p>Four requests, four ideas: the agent loop with tool calling, RAG, MCP and subagents. The first three are Nova, my self-hosted agent platform. The fourth is super-claude, my agent runtime on Claude Code.</p><p>Numbered circles on the diagram match the notes here.</p><p>The replay uses the real tool names, states and rules. No model is called and nothing is sent anywhere.</p></div></div>
+    </aside>
+
+    <div class="titleblock">
+      <span class="tb-sheet">Agent demo</span>
+      <span>Sheet 1A of 5</span>
+      <span>Simulated replay</span>
+      <a href="../pranav-mishra-cv.pdf" download>Download CV</a>
+    </div>
+  </div>
 </main>
 
-<script src="demo.js" defer></script>
+<script src="demo.js?v=20261207c" defer></script>
 </body>
 </html>

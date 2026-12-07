@@ -13,7 +13,7 @@ Contact: pranavmishra632@gmail.com · +977-9813393593 · https://github.com/Codd
 - [Nova](https://pranav.zivochat.xyz/#nova): self-hosted AI agent and workflow platform (TypeScript, NestJS, Next.js, BullMQ, PostgreSQL + pgvector), with code excerpts and design decisions
 - [super-claude](https://pranav.zivochat.xyz/#super-claude): goal-driven agent runtime on headless Claude Code (Go, SQLite, Agent Skills, subagents)
 
-- [Try Nova (interactive demo, no login)](https://pranav.zivochat.xyz/demo/): simulated replay of the planning agent, approval gate, resource scheduler and memory
+- [Agent demo (interactive, no login)](https://pranav.zivochat.xyz/demo/): simulated replay showing the agent loop with tool calling and self-repair, RAG over pgvector, an MCP client with per-tool policies, and parallel subagents
 
 ## Good fit for
 AI Engineer, AI Agent Engineer, LLM Engineer, Applied AI Engineer, Full-Stack TypeScript Engineer (Node.js / Next.js / NestJS), AI automation and developer-tools roles.
