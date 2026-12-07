@@ -179,6 +179,7 @@ async function drawTurn() {
     const m = L === WIDE ? `M${px + pw} ${py + 30} H${L.mcp[0]}` : `M${px + 110} ${py + ph} V${L.mcp[1]}`;
     drawIn(el('path', { class: 'edge', d: m, 'marker-end': 'url(#ah)' }));
     corner('mcp', 7);
+    setTimeout(() => ink('mcp'), reduceMotion ? 0 : 700);
     note(7, 'MCP', 'Posting goes through an MCP server, the standard plug between agents and outside tools. Its upload tool writes in public, so the policy is ask, not auto.');
     await wait(1100, t);
 
