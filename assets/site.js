@@ -138,3 +138,22 @@ function openFromHash() {
 }
 addEventListener('hashchange', openFromHash);
 openFromHash();
+
+/* ── Animated SVGs: honour reduced motion, pause when off screen ── */
+const svgs = document.querySelectorAll('svg.anim, svg.backdrop');
+if (reduceMotion) {
+  svgs.forEach((s) => s.pauseAnimations?.());
+} else if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? e.target.unpauseAnimations?.() : e.target.pauseAnimations?.()));
+  });
+  svgs.forEach((s) => io.observe(s));
+}
+
+/* ── Load the embedded demo only when its tab is opened ── */
+document.querySelectorAll('[role=tab]').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    panel.querySelectorAll('iframe[data-src]').forEach((f) => { f.src = f.dataset.src; f.removeAttribute('data-src'); });
+  });
+});
