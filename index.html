@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pranav Mishra — AI Agent Engineer &amp; Full-Stack TypeScript Developer</title>
-<meta name="description" content="Pranav Mishra is an AI Agent Engineer and Full-Stack TypeScript Developer in Kathmandu, Nepal, open to remote work. He builds agentic AI systems: LLM agents with tool calling, subagents, RAG with pgvector, MCP clients, Claude Code automation and human-in-the-loop guardrails. CV, demos, code and explainers.">
+<title>Pranav Mishra — AI Agent Engineer</title>
+<meta name="description" content="Pranav Mishra is an AI Agent Engineer in Kathmandu, Nepal, open to remote work, with full-stack roots. He builds agentic AI systems: LLM agents with tool calling, subagents, RAG with pgvector, MCP clients, Claude Code automation and human-in-the-loop guardrails. CV, demos, code and explainers.">
 <meta name="author" content="Pranav Mishra">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://pranav.zivochat.xyz/">
@@ -22,7 +22,7 @@
 <link rel="alternate" type="application/json" href="resume.json" title="JSON Resume">
 <link rel="preload" href="assets/fonts/HankenGrotesk-normal-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/HankenGrotesk-normal-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20261207g">
+<link rel="stylesheet" href="assets/site.css?v=20261216">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
     "@id": "https://pranav.zivochat.xyz/#pranav",
     "name": "Pranav Mishra",
     "jobTitle": "AI Agent Engineer",
-    "description": "AI Agent Engineer and Full-Stack TypeScript Developer with 4+ years of experience building agentic AI systems: LLM agents with tool calling, subagents and multi-agent orchestration, RAG with pgvector, MCP clients and servers, sandboxed Claude Code and Codex agents, and human-in-the-loop guardrails.",
+    "description": "AI Agent Engineer with full-stack roots and 4+ years of experience, building agentic AI systems: LLM agents with tool calling, subagents and multi-agent orchestration, RAG with pgvector, MCP clients and servers, sandboxed Claude Code and Codex agents, and human-in-the-loop guardrails.",
     "email": "mailto:pranavmishra632@gmail.com",
     "telephone": "+977-9813393593",
     "url": "https://pranav.zivochat.xyz/",
@@ -81,17 +81,18 @@
   <nav aria-label="Sections">
     <a href="#work">Work</a><a href="#terms">Terms</a><a href="#experience">Experience</a><a href="demo/">Agent demo</a><a href="#contact">Contact</a>
   </nav>
-  <a class="btn primary small" href="pranav-mishra-cv.pdf?v=20261207d" download>Download CV</a>
+  <a class="btn primary small" href="pranav-mishra-cv.pdf?v=20261216" download>Download CV</a>
 </header>
 
 <main id="main">
 <section class="hero grid" id="top" aria-labelledby="name">
   <div class="hero-id">
     <h1 id="name">Pranav<br>Mishra</h1>
-    <p class="role">AI Agent Engineer<br>Full-Stack TypeScript Developer</p>
+    <p class="role">AI Agent Engineer<br>Claude Code, MCP, multi-agent systems</p>
     <p class="lede">I build AI agents that do real work on their own, and stop to ask before they spend money, publish or delete anything.</p>
     <div class="actions">
-      <a class="btn primary" href="pranav-mishra-cv.pdf?v=20261207d" download>Download CV <span>PDF, one page</span></a>
+      <a class="btn primary" href="pranav-mishra-cv.pdf?v=20261216" download>Download CV <span>PDF, one page</span></a>
+      <a class="btn" href="#film">Watch the film <span>72 s</span></a>
       <a class="btn" href="mailto:pranavmishra632@gmail.com">Email me</a>
     </div>
     <dl class="facts">
@@ -112,6 +113,23 @@
     </div>
     <div class="fig-foot"><button type="button" class="link-btn" id="replay">Replay</button><a href="demo/">Try the agent demo: RAG, MCP, subagents</a></div>
   </figure>
+</section>
+
+<section class="sec grid" id="film" aria-labelledby="film-h">
+  <h2 class="hang" id="film-h">The film</h2>
+  <div class="body">
+    <figure class="film">
+      <video controls playsinline preload="metadata" poster="media/poster.jpg" width="1920" height="1080">
+        <source src="media/showreel.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>What I build, in 72 seconds.</b> Three systems, each shown as before and after: super-claude, Nova, and a Claude Code plugin I built at Proshore for a client team. The screens are the real interfaces; the film itself was made in code with my own agent skills.</figcaption>
+    </figure>
+    <ol class="clips">
+      <li><a href="media/clip-01-super-claude.mp4"><img src="media/poster-01-super-claude.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>01 super-claude</b> A goal in, scheduled work out, while I sleep.</span></a></li>
+      <li><a href="media/clip-02-nova.mp4"><img src="media/poster-02-nova.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>02 Nova</b> One sentence becomes a checked workflow.</span></a></li>
+      <li><a href="media/clip-03-plugin.mp4"><img src="media/poster-03-plugin.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>03 Client plugin</b> Slack message to reviewed PR, with one approval.</span></a></li>
+    </ol>
+  </div>
 </section>
 
 <section class="sec grid" id="work" aria-labelledby="work-h">
@@ -269,7 +287,7 @@
         <ol class="gnotes">
           <li><b>Go daemon and CLI, <code>sc</code>.</b> Fires tasks on cron or when another task finishes, with concurrency lanes, retries for interrupted runs, catch-up for missed slots and a transcript of every run.</li>
           <li><b>Tasks are files the agent writes.</b> To do something every Sunday at 04:30, the agent writes a task file and ends its session. Nothing stays open just to wait.</li>
-          <li><b>Self-improving skill store, 97 Agent Skills.</b> A skill counts as proven only with evidence: an output, a contact sheet and a score. Agents log what went wrong and rewrite their own memory.</li>
+          <li><b>Self-improving skill store.</b> A skill counts as proven only with evidence: an output, a contact sheet and a score. Agents log what went wrong and rewrite their own memory.</li>
           <li><b>Subagents for wide work.</b> Research skills hand sourcing and fact-checking to parallel subagents; the main session keeps the writing.</li>
           <li><b>Asks instead of blocking.</b> Questions go to an inbox while work continues. Goal-level policy decides what may be uploaded, published or deleted.</li>
           <li><b>Browser-automation gateway.</b> FastAPI and Playwright with OpenAI-compatible endpoints and a client generated from its live OpenAPI spec.</li>
@@ -439,7 +457,7 @@ embed(<span class="s">"weather in Pokhara"</span>) → distance 0.81   <span cla
         <div class="inner">
           <div>
             <p>Claude Code is Anthropic's agent for the terminal. It reads files, runs commands and edits code, and it can run headless, with no person typing. An Agent Skill is a folder with a SKILL.md of instructions, plus scripts and examples, that the agent loads only when a task needs it.</p>
-            <p class="used"><b>Where I used it:</b> super-claude starts a fresh headless Claude Code session for every task, backed by a store of 97 skills. Each skill keeps a LEARNINGS file the agent updates after a weak result.</p>
+            <p class="used"><b>Where I used it:</b> super-claude starts a fresh headless Claude Code session for every task, backed by a store of Agent Skills. Each skill keeps a LEARNINGS file the agent updates after a weak result.</p>
           </div>
 <pre><code>.claude/skills/footage-edit/
   SKILL.md        <span class="c">when to use it and the steps</span>
@@ -523,12 +541,17 @@ paid-model     vision ✓  json ✓  paid  → <span class="c">blocked: paid mod
   <h2 class="hang" id="exp-h">Experience</h2>
   <div class="body">
     <div class="job">
-      <p class="when">Aug 2024 to now</p>
+      <p class="when">Sep 2026 to now</p>
       <div><h3>Software Developer, AI agents <span>Proshore, Kathmandu</span></h3>
-      <ul><li>Designed an agentic AI framework of reusable skills and instructions for task execution and configurable agent behaviour, used across the team's AI tooling.</li>
-      <li>Built Upfront Designer, an AI browser extension for Chrome and Firefox: select part of a live page and generate an improved component in real time (GitHub OAuth Device Flow, Copilot HTTP API, prompt engineering).</li>
-      <li>Built an AI mockup generator that turns a selected UI component into improved HTML, with several variations and live DOM replacement.</li>
-      <li>Set up the Chrome and Azure MCP servers for our agents. Built NgRx state management and WebSocket real-time notifications in Angular.</li></ul></div>
+      <ul><li>Built a Claude Code plugin that takes a client team's work from a Slack request to a reviewed pull request: it plans across the projects a change touches, waits for one human approval, then creates the ticket with a test matrix, works in isolated git worktrees, tests on a local replica of real data, reviews its own diff and opens the PR.</li>
+      <li>Guard rails by design: hooks keep secrets out of commands and logs, a stop gate runs the tests before the agent may finish, an MCP policy limits each tool, and evals check that each skill triggers when it should.</li>
+      <li>Designed the team's agentic framework of reusable skills and instructions for task execution and configurable agent behaviour.</li>
+      <li>Built an AI browser extension for Chrome and Firefox: select part of a live page and generate an improved component in real time, with several variations and live DOM replacement (GitHub OAuth Device Flow, Copilot HTTP API, prompt templates).</li></ul></div>
+    </div>
+    <div class="job">
+      <p class="when">Aug 2024 to Sep 2026</p>
+      <div><h3>Software Developer, full-stack <span>Proshore, Kathmandu</span></h3>
+      <ul><li>Client web applications in Angular and React with Node.js services; NgRx state management and WebSocket real-time notifications, shipped inside client product teams through code review and automated tests.</li></ul></div>
     </div>
     <div class="job">
       <p class="when">Feb 2022 to Aug 2024</p>
@@ -550,7 +573,7 @@ paid-model     vision ✓  json ✓  paid  → <span class="c">blocked: paid mod
   <h2 class="hang" id="skills-h">Skills</h2>
   <div class="body">
     <dl class="skills">
-      <div><dt>Agentic AI</dt><dd>Agent loops, tool calling, subagents, multi-agent systems, MCP (servers and clients), Claude Code, Agent Skills, Codex, human-in-the-loop, agent memory, prompt engineering, structured outputs</dd></div>
+      <div><dt>Agentic AI</dt><dd>Agent loops, tool calling, subagents, multi-agent systems, MCP (servers and clients), Claude Code, Agent Skills, plugins and hooks, evals, Codex, human-in-the-loop, agent memory, prompt engineering, structured outputs</dd></div>
       <div><dt>LLMs and RAG</dt><dd>Chunking, embeddings (ONNX, bge), pgvector, HNSW, semantic search; Anthropic, OpenAI, Gemini, Groq, Cloudflare Workers AI; model routing and cost control</dd></div>
       <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, Go, SQL, Bash</dd></div>
       <div><dt>Frontend</dt><dd>React 19, Next.js 16, Angular, React Native and Expo, Tailwind, NgRx, TanStack Query, React Flow</dd></div>
@@ -558,7 +581,7 @@ paid-model     vision ✓  json ✓  paid  → <span class="c">blocked: paid mod
       <div><dt>Data</dt><dd>PostgreSQL, pgvector, Prisma, Redis, MongoDB, SQLite, S3 and MinIO</dd></div>
       <div><dt>Testing and ops</dt><dd>Vitest, pytest, ADRs, Docker, Docker Swarm, Nginx, Oracle Cloud, DigitalOcean, Cloudflare Tunnels, GitHub Actions, Prometheus and Grafana</dd></div>
       <div><dt>Certificates</dt><dd>Anthropic: Building with the Claude API (Aug 2026, credential 8oaoqg2svdiy) and Claude 101 (Aug 2026, credential 47svpf4dqa42). HackerRank Angular (Intermediate). 100xDevs Full-Stack Development</dd></div>
-      <div><dt>Education</dt><dd>BCA, Yeti International College (2023 to now). +2 Science, Baylor International Academy (2021–2022)</dd></div>
+      <div><dt>Education</dt><dd>BCA, Yeti International College (Jan 2023 to now). +2 Science, Baylor International Academy (2021–2022)</dd></div>
     </dl>
   </div>
 </section>
@@ -568,7 +591,7 @@ paid-model     vision ✓  json ✓  paid  → <span class="c">blocked: paid mod
   <div class="body">
     <p class="big">I’m looking for AI engineer, AI agent engineer and full-stack TypeScript roles, remote or in Kathmandu. I’m happy to walk you through Nova or super-claude live.</p>
     <div class="actions">
-      <a class="btn primary" href="pranav-mishra-cv.pdf?v=20261207d" download>Download CV <span>PDF, one page</span></a>
+      <a class="btn primary" href="pranav-mishra-cv.pdf?v=20261216" download>Download CV <span>PDF, one page</span></a>
       <a class="btn" href="mailto:pranavmishra632@gmail.com">pranavmishra632@gmail.com</a>
     </div>
     <dl class="facts wide">

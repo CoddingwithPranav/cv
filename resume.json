@@ -2,11 +2,11 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Pranav Mishra",
-    "label": "AI Agent Engineer | Full-Stack TypeScript Developer",
+    "label": "AI Agent Engineer · Claude Code, MCP & multi-agent systems · TypeScript / Python",
     "email": "pranavmishra632@gmail.com",
     "phone": "+977-9813393593",
     "url": "https://pranav.zivochat.xyz/",
-    "summary": "AI Engineer and Full-Stack TypeScript Developer with 4+ years of experience building agentic AI systems that run unattended: LLM agents with tool calling, subagents, RAG on pgvector, MCP clients and servers, sandboxed Claude Code and Codex agents, and human-in-the-loop guardrails.",
+    "summary": "AI Agent Engineer who started as a full-stack developer and moved into agent engineering in 2026. Builds agents that do useful work unattended and the guard rails that make them safe: tool calling, subagents, MCP clients and servers, RAG on pgvector, sandboxed Claude Code and Codex agents, evals and human-in-the-loop approval.",
     "location": {
       "city": "Kathmandu",
       "countryCode": "NP"
@@ -22,14 +22,24 @@
   "work": [
     {
       "name": "Proshore",
-      "position": "Software Developer (AI Agents)",
+      "position": "Software Developer, AI Agents",
+      "location": "Kathmandu",
+      "startDate": "2026-09",
+      "highlights": [
+        "Built a Claude Code plugin that takes a client team's work from a Slack request to a reviewed pull request: plan, one human approval, ticket with a test matrix, git worktrees, tests on a local replica, self-review, PR",
+        "Guard rails: hooks keep secrets out, a stop gate runs tests before the agent may finish, an MCP policy limits each tool, evals check skill triggering",
+        "Designed the team's agentic skill-and-instruction framework",
+        "Built an AI Chrome/Firefox extension for live DOM selection and real-time component generation (GitHub OAuth Device Flow, Copilot HTTP API)"
+      ]
+    },
+    {
+      "name": "Proshore",
+      "position": "Software Developer (Full-Stack)",
       "location": "Kathmandu",
       "startDate": "2024-08",
+      "endDate": "2026-09",
       "highlights": [
-        "Designed an agentic AI skill-and-instruction framework used across the team's AI tooling",
-        "Built Upfront Designer, an AI Chrome/Firefox extension for live DOM selection and real-time AI component generation (GitHub OAuth Device Flow, Copilot HTTP API)",
-        "Built an AI mockup generator turning UI components into improved HTML with multiple variations",
-        "Configured Chrome and Azure MCP servers; NgRx state and WebSocket notifications in Angular"
+        "Client web apps in Angular and React with Node.js services; NgRx state and WebSocket notifications"
       ]
     },
     {
@@ -90,7 +100,7 @@
       ],
       "highlights": [
         "Go daemon and CLI turn goals into plans and scheduled tasks, each run as a fresh headless Claude Code session",
-        "Self-improving store of 97 Agent Skills with evidence-based proof and LEARNINGS",
+        "Self-improving store of Agent Skills with evidence-based proof and LEARNINGS",
         "Parallel subagents for research; async inbox; goal-level policy gates public actions"
       ]
     },

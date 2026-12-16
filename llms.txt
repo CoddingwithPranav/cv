@@ -1,6 +1,6 @@
-# Pranav Mishra — AI Agent Engineer & Full-Stack TypeScript Developer
+# Pranav Mishra — AI Agent Engineer
 
-> Kathmandu, Nepal (UTC+5:45), open to remote. 4+ years of TypeScript. Builds agentic AI systems that run unattended and ask a person before they spend, publish or delete: LLM agent loops with tool calling, subagents, RAG on pgvector, MCP clients and servers, headless Claude Code automation, sandboxed coding agents. Currently Software Developer (AI agents) at Proshore.
+> Kathmandu, Nepal (UTC+5:45), open to remote. 4+ years of TypeScript. Builds agentic AI systems that run unattended and ask a person before they spend, publish or delete: LLM agent loops with tool calling, subagents, RAG on pgvector, MCP clients and servers, headless Claude Code automation, sandboxed coding agents. Started full-stack; since Sep 2026 Software Developer, AI agents at Proshore, where he built a Claude Code plugin that takes a client team from a Slack request to a reviewed pull request.
 
 Contact: pranavmishra632@gmail.com · +977-9813393593 · https://github.com/CoddingwithPranav
 
@@ -10,6 +10,7 @@ Contact: pranavmishra632@gmail.com · +977-9813393593 · https://github.com/Codd
 - [CV as PDF](https://pranav.zivochat.xyz/pranav-mishra-cv.pdf): one page, ATS-friendly
 
 ## Projects
+- [The film (72 s)](https://pranav.zivochat.xyz/#film): super-claude, Nova and the client plugin, each shown before and after
 - [Nova](https://pranav.zivochat.xyz/#nova): self-hosted AI agent and workflow platform (TypeScript, NestJS, Next.js, BullMQ, PostgreSQL + pgvector), with code excerpts and design decisions
 - [super-claude](https://pranav.zivochat.xyz/#super-claude): goal-driven agent runtime on headless Claude Code (Go, SQLite, Agent Skills, subagents)
 

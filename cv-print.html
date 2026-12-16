@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pranav Mishra — AI Agent Engineer — CV</title>
+<!-- Source of pranav-mishra-cv.pdf. Print: google-chrome --headless --no-pdf-header-footer --print-to-pdf=pranav-mishra-cv.pdf cv-print.html -->
+<style>
+  @page { size: A4; margin: 9mm 12mm 8mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 8.5pt/1.27 Arial, "Liberation Sans", Helvetica, sans-serif; color: #000; }
+  h1 { font-size: 21pt; margin: 0; line-height: 1.05; }
+  .role { font-size: 10.6pt; font-weight: 700; margin: 2px 0 3px; }
+  .contact { font-size: 8.4pt; margin-bottom: 5px; }
+  .summary { margin: 0 0 4px; }
+  h2 { font-size: 10.2pt; margin: 7px 0 3px; padding-bottom: 1px; border-bottom: 1.2px solid #000; letter-spacing: .02em; }
+  .item { margin: 0 0 3px; }
+  .head { font-weight: 700; }
+  .head i { font-weight: 400; }
+  .meta { color: #444; font-size: 8.3pt; }
+  ul { margin: 1px 0 3px; padding-left: 14px; }
+  li { margin: 0 0 1px; }
+  b { font-weight: 700; }
+</style>
+<body>
+<h1>Pranav Mishra</h1>
+<div class="role">AI Agent Engineer · Claude Code, MCP &amp; multi-agent systems · TypeScript / Python</div>
+<div class="contact">Kathmandu, Nepal (UTC+5:45, open to remote) • +977-9813393593 • pranavmishra632@gmail.com • github.com/CoddingwithPranav • pranav.zivochat.xyz</div>
+<p class="summary">AI Agent Engineer who started as a full-stack developer and moved into agent engineering in 2026. I build agents that do useful work unattended and the guard rails that make them safe to leave running: tool calling, subagents and multi-agent orchestration, MCP servers and clients, RAG with pgvector, sandboxed coding agents (Claude Code, Codex), evals and human-in-the-loop approval. 4+ years of shipping the whole stack around the agent: queues, scheduler, database, dashboard and Docker deployment, with tests and written architecture decisions.</p>
+
+<h2>EXPERIENCE</h2>
+<div class="item"><div class="head">Software Developer, AI Agents — <i>Proshore</i> (Kathmandu, hybrid) <span class="meta">• Sep 2026 – Present</span></div>
+<ul>
+<li><b>Claude Code plugin for a client team:</b> takes work from a Slack request to a reviewed pull request: plans across the projects a change touches, waits for one human approval, then creates the ticket with a test matrix, works in isolated git worktrees, tests on a local replica of real data, reviews its own diff and opens the PR.</li>
+<li><b>Guard rails:</b> hooks keep secrets out of commands and logs; a stop gate runs the tests before the agent may finish; an MCP policy limits each tool; evals check that each skill triggers when it should.</li>
+<li><b>Agent framework:</b> designed the team's agent skill-and-instruction framework (reusable skills, task execution, configurable agent behaviour).</li>
+<li><b>AI design extension:</b> Chrome/Firefox extension that selects live UI on any page and generates improved components in real time, with several variations and live DOM replacement (GitHub OAuth device flow, Copilot API, prompt templates); MCP servers connect the agents to their tools.</li>
+</ul></div>
+<div class="item"><div class="head">Software Developer (Full-Stack) — <i>Proshore</i> (Kathmandu, hybrid) <span class="meta">• Aug 2024 – Sep 2026</span></div>
+<ul><li>Client web applications in Angular and React with Node.js services; NgRx state management and real-time WebSocket notifications; shipped inside client product teams through code review and automated tests.</li></ul></div>
+<div class="item"><div class="head">Full-Stack Developer — <i>Logiclync</i> (Kathmandu) <span class="meta">• Feb 2022 – Aug 2024</span></div>
+<ul><li>Production web apps in Angular, React and Next.js from Figma designs; REST APIs and CRUD services with Node.js, Express, Prisma and PostgreSQL; real-time analytics dashboards over WebSockets.</li></ul></div>
+
+<h2>AGENTIC AI PROJECTS</h2>
+<div class="item"><div class="head">super-claude — <i>goal-driven agent runtime on Claude Code</i> (personal) <span class="meta">• Nov 2026 – Present • demo: pranav.zivochat.xyz/#super-claude</span></div>
+<div class="meta">Go, SQLite, Claude Code (headless), Agent Skills, subagents, Python/FastAPI, Playwright</div>
+<ul>
+<li><b>Use:</b> give it a goal and it runs the work by itself: content channels end to end (scripts, video, publishing, analytics), asking through an inbox only when it must.</li>
+<li><b>How:</b> a Go daemon (<i>sc</i>) turns the goal into a plan and scheduled tasks; each task wakes a fresh headless Claude Code session (cron, dependencies, concurrency lanes, retries, catch-up, transcripts, cost per run).</li>
+<li><b>Learns:</b> a store of Agent Skills, each proven only with evidence (output, contact sheet, score); agents log what fell short, fix the skill and rewrite memory; goal-level policy gates every public action.</li>
+</ul></div>
+<div class="item"><div class="head">Nova — <i>self-hosted AI agent &amp; workflow platform</i> (personal) <span class="meta">• Aug 2026 – Present • demo: pranav.zivochat.xyz/#nova</span></div>
+<div class="meta">TypeScript, Next.js 16, NestJS 11, BullMQ, Redis, PostgreSQL + pgvector, Prisma, Docker</div>
+<ul>
+<li><b>Use:</b> say what you want in plain English; Nova writes a workflow graph from a registry of 120+ tools, checks it with the editor's own validator, repairs its own errors and runs it, with approval before any spend, publish or delete.</li>
+<li><b>Agent &amp; memory:</b> streaming tool-calling loop (async generator over SSE), tested for runaway calls, mid-chain errors, declined confirmations and aborts; MCP client with per-tool off/ask/auto policies and an SSRF guard; RAG with on-server ONNX embeddings and pgvector HNSW search with a distance cut-off.</li>
+<li><b>Platform:</b> one Zod-typed definition generates each tool's form, workflow node, API and retries; DAG orchestrator with parallel branches, approvals and cron/webhook triggers; multi-provider LLM routing with a free/paid gate; Redis Lua reservation of VRAM/RAM; Claude Code and Codex in throwaway Docker sandboxes. 300 test files, 43 ADRs.</li>
+</ul></div>
+
+<h2>OTHER PROJECTS</h2>
+<ul>
+<li><b>CodeXVibe:</b> agents turn a description into a full Next.js app in E2B sandboxes (Inngest, tRPC). <b>2D Pixel Metaverse:</b> real-time multiplayer world (WebSockets, Prisma, PostgreSQL). <b>Video calling:</b> WebRTC with a custom SFU. <b>Home lab:</b> Docker Swarm, Cloudflare Tunnels, Grafana.</li>
+</ul>
+
+<h2>SKILLS</h2>
+<ul>
+<li><b>Agentic AI:</b> AI agents, tool calling, multi-agent systems, subagents, MCP (servers + clients), Claude Code, Agent Skills, plugins and hooks, evals, Codex, human-in-the-loop, agent memory, prompt engineering, structured outputs</li>
+<li><b>LLMs &amp; RAG:</b> RAG pipelines, chunking, embeddings (ONNX), pgvector, HNSW, semantic search; Anthropic, OpenAI, Gemini, Groq APIs; model routing, cost controls</li>
+<li><b>Languages &amp; frameworks:</b> TypeScript, Python, Go, SQL, Bash; React 19, Next.js 16, Angular, React Native/Expo, Node.js, NestJS, Express, tRPC, FastAPI</li>
+<li><b>Data &amp; DevOps:</b> PostgreSQL, Prisma, Redis, BullMQ, MongoDB, SQLite, S3/MinIO; Docker, Docker Swarm, Nginx, Oracle Cloud, GitHub Actions, Vitest, Playwright, WebSockets, WebRTC</li>
+</ul>
+
+<h2>EDUCATION &amp; CERTIFICATIONS</h2>
+<ul>
+<li><b>Bachelor of Computer Applications (BCA)</b> — Yeti International College, Kathmandu • Jan 2023 – Present. <b>+2 Science</b> — Baylor International Academy, Banepa • 2021 – 2022</li>
+<li><b>Anthropic:</b> Building with the Claude API (Aug 2026, ID 8oaoqg2svdiy) and Claude 101 (Aug 2026, ID 47svpf4dqa42) • HackerRank Angular (Intermediate) • 100xDevs Full-Stack Development</li>
+</ul>
+</body>
+</html>

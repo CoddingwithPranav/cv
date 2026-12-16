@@ -1,16 +1,19 @@
 # Pranav Mishra
-**AI Agent Engineer | Full-Stack TypeScript Developer**
+**AI Agent Engineer · Claude Code, MCP & multi-agent systems · TypeScript / Python**
 Kathmandu, Nepal (UTC+5:45), open to remote · +977-9813393593 · pranavmishra632@gmail.com · github.com/CoddingwithPranav · https://pranav.zivochat.xyz/
 
 ## Summary
-AI Engineer and Full-Stack TypeScript Developer with 4+ years of experience, building agentic AI systems that run unattended, 24/7: LLM agents with tool calling, multi-agent and subagent orchestration, RAG with vector memory, MCP servers and clients, sandboxed coding agents (Claude Code, Codex) and human-in-the-loop guardrails. Ships the whole stack: agent loop, queues and scheduler, Next.js dashboard, React Native app and Docker deployment, with tests and written architecture decisions (ADRs).
+AI Agent Engineer who started as a full-stack developer and moved into agent engineering in 2026. I build agents that do useful work unattended and the guard rails that make them safe to leave running: tool calling, subagents and multi-agent orchestration, MCP servers and clients, RAG with pgvector, sandboxed coding agents (Claude Code, Codex), evals and human-in-the-loop approval. 4+ years of shipping the whole stack around the agent: queues, scheduler, database, dashboard and Docker deployment, with tests and written architecture decisions.
 
 ## Experience
-### Software Developer (AI Agents) — Proshore, Kathmandu · Aug 2024 – Present
-- AI agent framework: designed an agentic skill-and-instruction framework (reusable skills, task execution, configurable agent behaviour) adopted across the team's AI tooling.
-- Upfront Designer: AI Chrome/Firefox extension for live DOM selection, context management and real-time AI component generation (GitHub OAuth Device Flow, Copilot HTTP API, prompt engineering).
-- AI mockup generator: prompt-template workflows that turn a selected UI component into improved HTML, with multiple variations and live DOM replacement.
-- MCP integration: configured Chrome and Azure Model Context Protocol (MCP) servers to extend agent capabilities; NgRx state management and WebSocket notifications in Angular.
+### Software Developer, AI Agents — Proshore, Kathmandu · Sep 2026 – Present
+- Claude Code plugin for a client team: takes work from a Slack request to a reviewed pull request: plans across the projects a change touches, waits for one human approval, then creates the ticket with a test matrix, works in isolated git worktrees, tests on a local replica of real data, reviews its own diff and opens the PR.
+- Guard rails: hooks keep secrets out of commands and logs; a stop gate runs the tests before the agent may finish; an MCP policy limits each tool; evals check that each skill triggers when it should.
+- Agent framework: designed the team's agent skill-and-instruction framework (reusable skills, task execution, configurable agent behaviour).
+- AI design extension: Chrome/Firefox extension that selects live UI on any page and generates improved components in real time, with several variations and live DOM replacement (GitHub OAuth Device Flow, Copilot HTTP API, prompt templates).
+
+### Software Developer (Full-Stack) — Proshore, Kathmandu · Aug 2024 – Sep 2026
+- Client web applications in Angular and React with Node.js services; NgRx state management and WebSocket real-time notifications; shipped inside client product teams through code review and automated tests.
 
 ### Full-Stack Developer — Logiclync, Kathmandu · Feb 2022 – Aug 2024
 - Built and tested production web apps in Angular, React and Next.js from Figma designs.
@@ -30,7 +33,7 @@ Stack: TypeScript, Next.js 16, NestJS 11, BullMQ, Redis, PostgreSQL + pgvector, 
 ### super-claude — Goal-Driven Autonomous Agent Runtime on Claude Code · Nov 2026 – Present
 Stack: Go, SQLite, Claude Code (headless), Agent Skills, subagents, Python/FastAPI, Playwright. Details: https://pranav.zivochat.xyz/#super-claude
 - Go daemon and CLI ("sc") turn a goal into a plan and scheduled tasks; each task wakes a fresh headless Claude Code session (cron, dependencies, concurrency lanes, retries, catch-up, full transcripts).
-- Self-improving store of 97 Agent Skills: a skill is proven only with evidence (output, contact sheet, score.json); agents log LEARNINGS, rewrite memory and create skills; parallel subagents for sourcing and fact-checks.
+- Self-improving store of Agent Skills: a skill is proven only with evidence (output, contact sheet, score.json); agents log LEARNINGS, rewrite memory and create skills; parallel subagents for sourcing and fact-checks.
 - Browser-automation gateway (FastAPI + Playwright) with OpenAI-compatible endpoints; async inbox for questions; goal-level policy gates every public action.
 
 ### Other projects
@@ -48,7 +51,7 @@ Stack: Go, SQLite, Claude Code (headless), Agent Skills, subagents, Python/FastA
 - Data & DevOps: PostgreSQL, Prisma, Redis, BullMQ, MongoDB, SQLite, S3/MinIO; Docker, Docker Swarm, Nginx, Oracle Cloud, DigitalOcean, GitHub Actions, Vitest, Turborepo, WebSockets, WebRTC
 
 ## Education
-- Bachelor of Computer Applications (BCA) — Yeti International College, Kathmandu · 2023 – Present
+- Bachelor of Computer Applications (BCA) — Yeti International College, Kathmandu · Jan 2023 – Present
 - +2 Science — Baylor International Academy, Banepa · 2021 – 2022
 
 ## Certifications

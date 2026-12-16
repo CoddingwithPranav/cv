@@ -198,3 +198,16 @@ pre .c{color:#6A6A66}pre .s{color:#8A2A12}pre .kw{color:var(--ink);font-weight:6
 .foot{padding-top:24px;padding-bottom:40px;border-top:1px solid var(--rule);font-size:.85rem;color:var(--grey)}
 .foot p{grid-column:1/-1}
 .board .was{display:block;margin-top:3px;font-size:.84rem;color:var(--red)}
+
+/* the film */
+.film{margin:0}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--ink);border:1px solid var(--ink)}
+.film figcaption{margin-top:12px;max-width:68ch;color:var(--grey)}
+.film figcaption b{color:var(--ink)}
+.clips{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.clips a{display:block;color:inherit;text-decoration:none}
+.clips img{display:block;width:100%;height:auto;border:1px solid var(--ink)}
+.clips span{display:block;margin-top:8px;font-size:.92rem;color:var(--grey)}
+.clips b{display:block;color:var(--ink)}
+.clips a:hover b,.clips a:focus-visible b{color:var(--red)}
+@media (max-width:900px){.clips{grid-template-columns:1fr}}
