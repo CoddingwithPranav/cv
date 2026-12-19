@@ -6,7 +6,7 @@
 <style>
   @page { size: A4; margin: 9mm 12mm 8mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 8.5pt/1.27 Arial, "Liberation Sans", Helvetica, sans-serif; color: #000; }
+  body { margin: 0; font: 8.5pt/1.25 Arial, "Liberation Sans", Helvetica, sans-serif; color: #000; }
   h1 { font-size: 21pt; margin: 0; line-height: 1.05; }
   .role { font-size: 10.6pt; font-weight: 700; margin: 2px 0 3px; }
   .contact { font-size: 8.4pt; margin-bottom: 5px; }
@@ -22,9 +22,9 @@
 </style>
 <body>
 <h1>Pranav Mishra</h1>
-<div class="role">AI Agent Engineer · Claude Code, MCP &amp; multi-agent systems · TypeScript / Python</div>
-<div class="contact">Kathmandu, Nepal (UTC+5:45, open to remote) • +977-9813393593 • pranavmishra632@gmail.com • github.com/CoddingwithPranav • pranav.zivochat.xyz</div>
-<p class="summary">AI Agent Engineer who started as a full-stack developer and moved into agent engineering in 2026. I build agents that do useful work unattended and the guard rails that make them safe to leave running: tool calling, subagents and multi-agent orchestration, MCP servers and clients, RAG with pgvector, sandboxed coding agents (Claude Code, Codex), evals and human-in-the-loop approval. 4+ years of shipping the whole stack around the agent: queues, scheduler, database, dashboard and Docker deployment, with tests and written architecture decisions.</p>
+<div class="role">AI Agent Engineer · LLM agents, MCP, RAG &amp; evals · TypeScript / Python</div>
+<div class="contact">Kathmandu, Nepal (UTC+5:45, open to remote) • +977-9813393593 • pranavmishra632@gmail.com • github.com/CoddingwithPranav • linkedin.com/in/pranav-mishra-9416a6289 • pranav.zivochat.xyz</div>
+<p class="summary">AI Agent Engineer who started as a full-stack developer and moved into agent engineering in 2026. I build agents that do useful work unattended and the guard rails that make them safe to leave running: tool calling, subagents and multi-agent orchestration, MCP servers and clients, RAG with pgvector, sandboxed coding agents (Claude Code, Codex), evals, observability and human-in-the-loop approval. 4+ years of shipping the whole stack around the agent: queues, scheduler, database, dashboard and Docker deployment, with tests and written architecture decisions.</p>
 
 <h2>EXPERIENCE</h2>
 <div class="item"><div class="head">Software Developer, AI Agents — <i>Proshore</i> (Kathmandu, hybrid) <span class="meta">• Sep 2026 – Present</span></div>
@@ -33,6 +33,7 @@
 <li><b>Guard rails:</b> hooks keep secrets out of commands and logs; a stop gate runs the tests before the agent may finish; an MCP policy limits each tool; evals check that each skill triggers when it should.</li>
 <li><b>Agent framework:</b> designed the team's agent skill-and-instruction framework (reusable skills, task execution, configurable agent behaviour).</li>
 <li><b>AI design extension:</b> Chrome/Firefox extension that selects live UI on any page and generates improved components in real time, with several variations and live DOM replacement (GitHub OAuth device flow, Copilot API, prompt templates); MCP servers connect the agents to their tools.</li>
+<li><b>Local meeting assistant (in progress):</b> joins the team's Google Meet, transcribes (Whisper), answers and presents a daily AI-news briefing on a local model (Gemma via MLX), chosen by benchmarking 5 models on tool use and latency.</li>
 </ul></div>
 <div class="item"><div class="head">Software Developer (Full-Stack) — <i>Proshore</i> (Kathmandu, hybrid) <span class="meta">• Aug 2024 – Sep 2026</span></div>
 <ul><li>Client web applications in Angular and React with Node.js services; NgRx state management and real-time WebSocket notifications; shipped inside client product teams through code review and automated tests.</li></ul></div>
@@ -57,13 +58,13 @@
 
 <h2>OTHER PROJECTS</h2>
 <ul>
-<li><b>CodeXVibe:</b> agents turn a description into a full Next.js app in E2B sandboxes (Inngest, tRPC). <b>2D Pixel Metaverse:</b> real-time multiplayer world (WebSockets, Prisma, PostgreSQL). <b>Video calling:</b> WebRTC with a custom SFU. <b>Home lab:</b> Docker Swarm, Cloudflare Tunnels, Grafana.</li>
+<li><b>CodeXVibe:</b> agents turn a description into a full Next.js app in E2B sandboxes (Inngest, tRPC). <b>2D Pixel Metaverse:</b> real-time multiplayer world (WebSockets, Prisma, PostgreSQL).</li>
 </ul>
 
 <h2>SKILLS</h2>
 <ul>
-<li><b>Agentic AI:</b> AI agents, tool calling, multi-agent systems, subagents, MCP (servers + clients), Claude Code, Agent Skills, plugins and hooks, evals, Codex, human-in-the-loop, agent memory, prompt engineering, structured outputs</li>
-<li><b>LLMs &amp; RAG:</b> RAG pipelines, chunking, embeddings (ONNX), pgvector, HNSW, semantic search; Anthropic, OpenAI, Gemini, Groq APIs; model routing, cost controls</li>
+<li><b>Agentic AI:</b> AI agents, tool calling, multi-agent systems, subagents, MCP (servers + clients), Claude Code, Agent Skills, plugins and hooks, evals, observability, Codex, human-in-the-loop, agent memory, prompt and context engineering, structured outputs</li>
+<li><b>LLMs &amp; RAG:</b> RAG pipelines, chunking, embeddings (ONNX), pgvector, HNSW, semantic search; Anthropic, OpenAI, Gemini, Groq APIs; local models (MLX, Gemma, Qwen), Whisper; model routing, benchmarking, cost controls</li>
 <li><b>Languages &amp; frameworks:</b> TypeScript, Python, Go, SQL, Bash; React 19, Next.js 16, Angular, React Native/Expo, Node.js, NestJS, Express, tRPC, FastAPI</li>
 <li><b>Data &amp; DevOps:</b> PostgreSQL, Prisma, Redis, BullMQ, MongoDB, SQLite, S3/MinIO; Docker, Docker Swarm, Nginx, Oracle Cloud, GitHub Actions, Vitest, Playwright, WebSockets, WebRTC</li>
 </ul>
@@ -71,7 +72,7 @@
 <h2>EDUCATION &amp; CERTIFICATIONS</h2>
 <ul>
 <li><b>Bachelor of Computer Applications (BCA)</b> — Yeti International College, Kathmandu • Jan 2023 – Present. <b>+2 Science</b> — Baylor International Academy, Banepa • 2021 – 2022</li>
-<li><b>Anthropic:</b> Building with the Claude API (Aug 2026, ID 8oaoqg2svdiy) and Claude 101 (Aug 2026, ID 47svpf4dqa42) • HackerRank Angular (Intermediate) • 100xDevs Full-Stack Development</li>
+<li><b>Anthropic:</b> Building with the Claude API (Aug 2026, ID 8oaoqg2svdiy) and Claude 101 (Aug 2026, ID 47svpf4dqa42)</li>
 </ul>
 </body>
 </html>

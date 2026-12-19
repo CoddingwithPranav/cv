@@ -1,9 +1,9 @@
 # Pranav Mishra
-**AI Agent Engineer · Claude Code, MCP & multi-agent systems · TypeScript / Python**
-Kathmandu, Nepal (UTC+5:45), open to remote · +977-9813393593 · pranavmishra632@gmail.com · github.com/CoddingwithPranav · https://pranav.zivochat.xyz/
+**AI Agent Engineer · LLM agents, MCP, RAG & evals · TypeScript / Python**
+Kathmandu, Nepal (UTC+5:45), open to remote · +977-9813393593 · pranavmishra632@gmail.com · github.com/CoddingwithPranav · linkedin.com/in/pranav-mishra-9416a6289 · https://pranav.zivochat.xyz/
 
 ## Summary
-AI Agent Engineer who started as a full-stack developer and moved into agent engineering in 2026. I build agents that do useful work unattended and the guard rails that make them safe to leave running: tool calling, subagents and multi-agent orchestration, MCP servers and clients, RAG with pgvector, sandboxed coding agents (Claude Code, Codex), evals and human-in-the-loop approval. 4+ years of shipping the whole stack around the agent: queues, scheduler, database, dashboard and Docker deployment, with tests and written architecture decisions.
+AI Agent Engineer who started as a full-stack developer and moved into agent engineering in 2026. I build agents that do useful work unattended and the guard rails that make them safe to leave running: tool calling, subagents and multi-agent orchestration, MCP servers and clients, RAG with pgvector, sandboxed coding agents (Claude Code, Codex), evals, observability and human-in-the-loop approval. 4+ years of shipping the whole stack around the agent: queues, scheduler, database, dashboard and Docker deployment, with tests and written architecture decisions.
 
 ## Experience
 ### Software Developer, AI Agents — Proshore, Kathmandu · Sep 2026 – Present
@@ -11,6 +11,7 @@ AI Agent Engineer who started as a full-stack developer and moved into agent eng
 - Guard rails: hooks keep secrets out of commands and logs; a stop gate runs the tests before the agent may finish; an MCP policy limits each tool; evals check that each skill triggers when it should.
 - Agent framework: designed the team's agent skill-and-instruction framework (reusable skills, task execution, configurable agent behaviour).
 - AI design extension: Chrome/Firefox extension that selects live UI on any page and generates improved components in real time, with several variations and live DOM replacement (GitHub OAuth Device Flow, Copilot HTTP API, prompt templates).
+- Stand-up meeting assistant on local models (in progress): a bot joins the team's Google Meet, transcribes with Whisper, answers questions and presents a daily AI-news briefing written by a local model (Gemma on Apple Silicon via MLX), with no paid APIs. Picked the model by benchmarking 5 small models on tool use, reasoning and latency.
 
 ### Software Developer (Full-Stack) — Proshore, Kathmandu · Aug 2024 – Sep 2026
 - Client web applications in Angular and React with Node.js services; NgRx state management and WebSocket real-time notifications; shipped inside client product teams through code review and automated tests.
@@ -44,8 +45,8 @@ Stack: Go, SQLite, Claude Code (headless), Agent Skills, subagents, Python/FastA
 - Bulk email platform: CSV/XLSX import, scheduling, delivery tracking, payments.
 
 ## Skills
-- Agentic AI: AI agents, tool/function calling, multi-agent systems, subagents, MCP (servers + clients), Claude Code, Agent Skills, Codex, human-in-the-loop, agent memory, prompt engineering, structured outputs, streaming
-- LLMs & RAG: RAG pipelines, chunking, embeddings (ONNX, Transformers.js), pgvector, HNSW, semantic search; Anthropic, OpenAI, Gemini, Groq APIs; model routing, cost controls
+- Agentic AI: AI agents, tool/function calling, multi-agent systems, subagents, MCP (servers + clients), Claude Code, Agent Skills, plugins and hooks, evals, observability, Codex, human-in-the-loop, agent memory, prompt engineering, context engineering, structured outputs, streaming
+- LLMs & RAG: RAG pipelines, chunking, embeddings (ONNX, Transformers.js), pgvector, HNSW, semantic search; Anthropic, OpenAI, Gemini, Groq APIs; local models (MLX, Gemma, Qwen), speech (Whisper, TTS); model routing, benchmarking, cost controls
 - Languages: TypeScript, JavaScript, Python, Go, SQL, Bash
 - Frameworks: React 19, Next.js 16, Angular, React Native/Expo, Node.js, NestJS, Express, tRPC, FastAPI, NgRx, Tailwind, TanStack Query, React Flow
 - Data & DevOps: PostgreSQL, Prisma, Redis, BullMQ, MongoDB, SQLite, S3/MinIO; Docker, Docker Swarm, Nginx, Oracle Cloud, DigitalOcean, GitHub Actions, Vitest, Turborepo, WebSockets, WebRTC

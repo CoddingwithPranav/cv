@@ -2,11 +2,11 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Pranav Mishra",
-    "label": "AI Agent Engineer · Claude Code, MCP & multi-agent systems · TypeScript / Python",
+    "label": "AI Agent Engineer · LLM agents, MCP, RAG & evals · TypeScript / Python",
     "email": "pranavmishra632@gmail.com",
     "phone": "+977-9813393593",
     "url": "https://pranav.zivochat.xyz/",
-    "summary": "AI Agent Engineer who started as a full-stack developer and moved into agent engineering in 2026. Builds agents that do useful work unattended and the guard rails that make them safe: tool calling, subagents, MCP clients and servers, RAG on pgvector, sandboxed Claude Code and Codex agents, evals and human-in-the-loop approval.",
+    "summary": "AI Agent Engineer who started as a full-stack developer and moved into agent engineering in 2026. Builds agents that do useful work unattended and the guard rails that make them safe: tool calling, subagents, MCP clients and servers, RAG on pgvector, sandboxed Claude Code and Codex agents, evals, observability and human-in-the-loop approval.",
     "location": {
       "city": "Kathmandu",
       "countryCode": "NP"
@@ -16,6 +16,11 @@
         "network": "GitHub",
         "username": "CoddingwithPranav",
         "url": "https://github.com/CoddingwithPranav"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "pranav-mishra-9416a6289",
+        "url": "https://www.linkedin.com/in/pranav-mishra-9416a6289"
       }
     ]
   },
@@ -29,7 +34,8 @@
         "Built a Claude Code plugin that takes a client team's work from a Slack request to a reviewed pull request: plan, one human approval, ticket with a test matrix, git worktrees, tests on a local replica, self-review, PR",
         "Guard rails: hooks keep secrets out, a stop gate runs tests before the agent may finish, an MCP policy limits each tool, evals check skill triggering",
         "Designed the team's agentic skill-and-instruction framework",
-        "Built an AI Chrome/Firefox extension for live DOM selection and real-time component generation (GitHub OAuth Device Flow, Copilot HTTP API)"
+        "Built an AI Chrome/Firefox extension for live DOM selection and real-time component generation (GitHub OAuth Device Flow, Copilot HTTP API)",
+        "Stand-up meeting assistant on local models (in progress): joins Google Meet, Whisper transcription, answers questions and presents a daily AI-news briefing via Gemma on Apple Silicon (MLX); model picked by benchmarking 5 small models on tool use, reasoning and latency"
       ]
     },
     {
@@ -166,7 +172,11 @@
         "Codex",
         "human-in-the-loop",
         "prompt engineering",
-        "structured outputs"
+        "structured outputs",
+        "plugins and hooks",
+        "evals",
+        "observability",
+        "context engineering"
       ]
     },
     {
@@ -181,7 +191,10 @@
         "OpenAI",
         "Gemini",
         "Groq",
-        "model routing"
+        "model routing",
+        "local models (MLX)",
+        "Whisper",
+        "model benchmarking"
       ]
     },
     {

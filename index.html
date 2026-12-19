@@ -28,7 +28,7 @@
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   "url": "https://pranav.zivochat.xyz/",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-19",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://pranav.zivochat.xyz/#pranav",
@@ -39,7 +39,7 @@
     "telephone": "+977-9813393593",
     "url": "https://pranav.zivochat.xyz/",
     "image": "https://pranav.zivochat.xyz/og.png",
-    "sameAs": ["https://github.com/CoddingwithPranav"],
+    "sameAs": ["https://github.com/CoddingwithPranav", "https://www.linkedin.com/in/pranav-mishra-9416a6289"],
     "address": {"@type": "PostalAddress", "addressLocality": "Kathmandu", "addressCountry": "NP"},
     "worksFor": {"@type": "Organization", "name": "Proshore"},
     "alumniOf": [
@@ -88,12 +88,13 @@
 <section class="hero grid" id="top" aria-labelledby="name">
   <div class="hero-id">
     <h1 id="name">Pranav<br>Mishra</h1>
-    <p class="role">AI Agent Engineer<br>Claude Code, MCP, multi-agent systems</p>
+    <p class="role">AI Agent Engineer<br>LLM agents, MCP, RAG, evals</p>
     <p class="lede">I build AI agents that do real work on their own, and stop to ask before they spend money, publish or delete anything.</p>
     <div class="actions">
-      <a class="btn primary" href="pranav-mishra-cv.pdf?v=20261216" download>Download CV <span>PDF, one page</span></a>
+      <a class="btn primary" href="pranav-mishra-cv.pdf?v=20261219" download>Download CV <span>PDF, one page</span></a>
       <a class="btn" href="#film">Watch the film <span>72 s</span></a>
       <a class="btn" href="mailto:pranavmishra632@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/pranav-mishra-9416a6289" rel="me">LinkedIn</a>
     </div>
     <dl class="facts">
       <div><dt>Now</dt><dd>Proshore, AI agents</dd></div>
@@ -546,7 +547,8 @@ paid-model     vision ✓  json ✓  paid  → <span class="c">blocked: paid mod
       <ul><li>Built a Claude Code plugin that takes a client team's work from a Slack request to a reviewed pull request: it plans across the projects a change touches, waits for one human approval, then creates the ticket with a test matrix, works in isolated git worktrees, tests on a local replica of real data, reviews its own diff and opens the PR.</li>
       <li>Guard rails by design: hooks keep secrets out of commands and logs, a stop gate runs the tests before the agent may finish, an MCP policy limits each tool, and evals check that each skill triggers when it should.</li>
       <li>Designed the team's agentic framework of reusable skills and instructions for task execution and configurable agent behaviour.</li>
-      <li>Built an AI browser extension for Chrome and Firefox: select part of a live page and generate an improved component in real time, with several variations and live DOM replacement (GitHub OAuth Device Flow, Copilot HTTP API, prompt templates).</li></ul></div>
+      <li>Built an AI browser extension for Chrome and Firefox: select part of a live page and generate an improved component in real time, with several variations and live DOM replacement (GitHub OAuth Device Flow, Copilot HTTP API, prompt templates).</li>
+      <li>Stand-up meeting assistant on local models (in progress): a bot joins the team's Google Meet, transcribes with Whisper, answers questions and presents a daily AI-news briefing written by a local model (Gemma on Apple Silicon via MLX), with no paid APIs. Picked the model by benchmarking 5 small models on tool use, reasoning and latency.</li></ul></div>
     </div>
     <div class="job">
       <p class="when">Aug 2024 to Sep 2026</p>
@@ -573,8 +575,8 @@ paid-model     vision ✓  json ✓  paid  → <span class="c">blocked: paid mod
   <h2 class="hang" id="skills-h">Skills</h2>
   <div class="body">
     <dl class="skills">
-      <div><dt>Agentic AI</dt><dd>Agent loops, tool calling, subagents, multi-agent systems, MCP (servers and clients), Claude Code, Agent Skills, plugins and hooks, evals, Codex, human-in-the-loop, agent memory, prompt engineering, structured outputs</dd></div>
-      <div><dt>LLMs and RAG</dt><dd>Chunking, embeddings (ONNX, bge), pgvector, HNSW, semantic search; Anthropic, OpenAI, Gemini, Groq, Cloudflare Workers AI; model routing and cost control</dd></div>
+      <div><dt>Agentic AI</dt><dd>Agent loops, tool calling, subagents, multi-agent systems, MCP (servers and clients), Claude Code, Agent Skills, plugins and hooks, evals, observability (transcripts, cost per run), Codex, human-in-the-loop, agent memory, prompt engineering, context engineering, structured outputs</dd></div>
+      <div><dt>LLMs and RAG</dt><dd>Chunking, embeddings (ONNX, bge), pgvector, HNSW, semantic search; Anthropic, OpenAI, Gemini, Groq, Cloudflare Workers AI; local models (MLX, Gemma, Qwen), speech (Whisper, TTS); model routing, benchmarking and cost control</dd></div>
       <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, Go, SQL, Bash</dd></div>
       <div><dt>Frontend</dt><dd>React 19, Next.js 16, Angular, React Native and Expo, Tailwind, NgRx, TanStack Query, React Flow</dd></div>
       <div><dt>Backend</dt><dd>Node.js, NestJS, Express, tRPC, FastAPI, BullMQ, SSE, WebSockets, WebRTC</dd></div>
@@ -591,12 +593,13 @@ paid-model     vision ✓  json ✓  paid  → <span class="c">blocked: paid mod
   <div class="body">
     <p class="big">I’m looking for AI engineer, AI agent engineer and full-stack TypeScript roles, remote or in Kathmandu. I’m happy to walk you through Nova or super-claude live.</p>
     <div class="actions">
-      <a class="btn primary" href="pranav-mishra-cv.pdf?v=20261216" download>Download CV <span>PDF, one page</span></a>
+      <a class="btn primary" href="pranav-mishra-cv.pdf?v=20261219" download>Download CV <span>PDF, one page</span></a>
       <a class="btn" href="mailto:pranavmishra632@gmail.com">pranavmishra632@gmail.com</a>
     </div>
     <dl class="facts wide">
       <div><dt>Phone</dt><dd><a href="tel:+9779813393593">+977 981 339 3593</a></dd></div>
       <div><dt>GitHub</dt><dd><a href="https://github.com/CoddingwithPranav" rel="me">CoddingwithPranav</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/pranav-mishra-9416a6289" rel="me">Pranav Mishra</a></dd></div>
       <div><dt>For AI tools</dt><dd><a href="cv.md">Markdown</a>, <a href="resume.json">JSON Resume</a>, <a href="llms.txt">llms.txt</a></dd></div>
     </dl>
   </div>
