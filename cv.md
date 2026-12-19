@@ -29,13 +29,13 @@ Stack: TypeScript, Next.js 16, NestJS 11, BullMQ, Redis, PostgreSQL + pgvector, 
 - MCP client (remote HTTP, OAuth, SSRF-guarded) with per-tool off/ask/auto permission policies; human-in-the-loop approval cards show cost before any spend, publish or delete.
 - One Zod-typed tool definition generates the form, workflow node, API and retries for 120+ tools; DAG orchestrator with parallel fan-out, approvals, webhook/cron triggers and exactly-once schedules (compare-and-swap).
 - Multi-provider LLM routing (Gemini, Groq, Cloudflare Workers AI, OpenAI-compatible) with a free/paid gate; atomic Redis Lua reservation of VRAM/RAM before jobs queue; Claude Code and Codex in throwaway Docker sandboxes with an encrypted credential vault.
-- Self-hosted, running 24/7 on Oracle Cloud (Nginx, metrics, structured logs); Vitest unit + integration tests; an ADR for each major design decision.
+- In daily use since Oct 2026: 8,000+ jobs run and 287 posts published to two platforms. Self-hosted 24/7 on Oracle Cloud (Nginx, metrics, structured logs); Vitest unit + integration tests; an ADR for each major design decision.
 
 ### super-claude — Goal-Driven Autonomous Agent Runtime on Claude Code · Nov 2026 – Present
 Stack: Go, SQLite, Claude Code (headless), Agent Skills, subagents, Python/FastAPI, Playwright. Details: https://pranav.zivochat.xyz/#super-claude
 - Go daemon and CLI ("sc") turn a goal into a plan and scheduled tasks; each task wakes a fresh headless Claude Code session (cron, dependencies, concurrency lanes, retries, catch-up, full transcripts).
 - Self-improving store of Agent Skills: a skill is proven only with evidence (output, contact sheet, score.json); agents log LEARNINGS, rewrite memory and create skills; parallel subagents for sourcing and fact-checks.
-- Browser-automation gateway (FastAPI + Playwright) with OpenAI-compatible endpoints; async inbox for questions; goal-level policy gates every public action.
+- Async inbox for questions; goal-level policy gates every public action. In daily use: 55 scheduled runs in 3 days (Dec 2026), 54 succeeded, $0.17 average cost per run.
 
 ### Other projects
 - CodeXVibe: agents turn natural language into full Next.js apps (E2B sandboxes, Inngest, tRPC, Next.js 15).

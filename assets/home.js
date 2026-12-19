@@ -25,9 +25,14 @@
   // Hero reel: no autoplay for reduced motion.
   const reel = document.getElementById('reel');
   if (reel && reduced) { reel.removeAttribute('autoplay'); reel.pause(); }
-  // The film opens on blank paper; start the muted loop where there is something to see.
-  const skipIntro = () => { if (reel.currentTime < 1) reel.currentTime = 4; };
+  // The film opens on the same title as the hero; start the muted loop at the career path instead.
+  const skipIntro = () => { if (reel.currentTime < 1) reel.currentTime = 12; };
   if (reel) reel.readyState >= 1 ? skipIntro() : reel.addEventListener('loadedmetadata', skipIntro, { once: true });
+
+  // The agent loop ticks through its four steps once, after the headline lands.
+  const steps = [...document.querySelectorAll('#loop li')];
+  if (reduced) steps.forEach((li) => li.classList.add('on'));
+  else steps.forEach((li, i) => setTimeout(() => li.classList.add('on'), 900 + i * 450));
 
   // The film, with sound, in a dialog.
   const dlg = document.getElementById('film');

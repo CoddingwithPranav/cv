@@ -44,14 +44,14 @@
 <div class="item"><div class="head">super-claude — <i>goal-driven agent runtime on Claude Code</i> (personal) <span class="meta">• Nov 2026 – Present • demo: pranav.zivochat.xyz/#super-claude</span></div>
 <div class="meta">Go, SQLite, Claude Code (headless), Agent Skills, subagents, Python/FastAPI, Playwright</div>
 <ul>
-<li><b>Use:</b> give it a goal and it runs the work by itself: content channels end to end (scripts, video, publishing, analytics), asking through an inbox only when it must.</li>
+<li><b>Use:</b> give it a goal and it runs the work by itself: content channels end to end (scripts, video, publishing, analytics), asking through an inbox only when it must. <b>Real:</b> 55 scheduled runs in 3 days, 54 succeeded, $0.17 each.</li>
 <li><b>How:</b> a Go daemon (<i>sc</i>) turns the goal into a plan and scheduled tasks; each task wakes a fresh headless Claude Code session (cron, dependencies, concurrency lanes, retries, catch-up, transcripts, cost per run).</li>
 <li><b>Learns:</b> a store of Agent Skills, each proven only with evidence (output, contact sheet, score); agents log what fell short, fix the skill and rewrite memory; goal-level policy gates every public action.</li>
 </ul></div>
 <div class="item"><div class="head">Nova — <i>self-hosted AI agent &amp; workflow platform</i> (personal) <span class="meta">• Aug 2026 – Present • demo: pranav.zivochat.xyz/#nova</span></div>
 <div class="meta">TypeScript, Next.js 16, NestJS 11, BullMQ, Redis, PostgreSQL + pgvector, Prisma, Docker</div>
 <ul>
-<li><b>Use:</b> say what you want in plain English; Nova writes a workflow graph from a registry of 120+ tools, checks it with the editor's own validator, repairs its own errors and runs it, with approval before any spend, publish or delete.</li>
+<li><b>Use:</b> <b>8,000+ jobs run and 287 posts published since Oct 2026.</b> Say what you want in plain English; Nova writes a workflow graph from a registry of 120+ tools, checks it with the editor's own validator, repairs its own errors and runs it, with approval before any spend, publish or delete.</li>
 <li><b>Agent &amp; memory:</b> streaming tool-calling loop (async generator over SSE), tested for runaway calls, mid-chain errors, declined confirmations and aborts; MCP client with per-tool off/ask/auto policies and an SSRF guard; RAG with on-server ONNX embeddings and pgvector HNSW search with a distance cut-off.</li>
 <li><b>Platform:</b> one Zod-typed definition generates each tool's form, workflow node, API and retries; DAG orchestrator with parallel branches, approvals and cron/webhook triggers; multi-provider LLM routing with a free/paid gate; Redis Lua reservation of VRAM/RAM; Claude Code and Codex in throwaway Docker sandboxes. 300 test files, 43 ADRs.</li>
 </ul></div>

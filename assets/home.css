@@ -48,19 +48,47 @@ em { font-style: normal; color: var(--red); }
 .kicker.light { color: #ff8a80; }
 .sub { max-width: 34ch; font-size: clamp(18px, 1.6vw, 21px); color: var(--ink-2); margin: 0 0 32px; }
 
-/* hero */
-.hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(28px, 5vw, 72px); align-items: center;
-  padding: clamp(40px, 8vh, 96px) var(--pad) clamp(40px, 7vh, 80px); min-height: min(calc(92vh - 60px), 820px); }
-h1 { margin: 0 0 24px; font: 800 clamp(44px, 6.6vw, 100px)/.95 var(--sans); letter-spacing: -.035em; }
+/* hero: the film's title card. Red chapter slab, poster headline, receipts. */
+.hero { display: grid; grid-template-columns: minmax(280px, 30%) 1fr; min-height: min(calc(100vh - 57px), 860px); border-bottom: 1px solid var(--line); }
+.hero-slab { background: var(--red); color: var(--paper); padding: clamp(28px, 4vw, 52px); display: flex; flex-direction: column; gap: 28px; }
+.hero-slab .name { margin: 0; font: 800 clamp(40px, 4.4vw, 64px)/.9 var(--sans); letter-spacing: -.035em; }
+.hero-slab .role { margin: -14px 0 0; font: 600 19px var(--sans); }
+.loop { margin-top: auto; }
+.loop-cap { margin: 0 0 12px; font: 600 15px var(--sans); opacity: .85; }
+.loop ol { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 2px; }
+.loop li { counter-increment: step; position: relative; padding: 11px 0 11px 34px; border-top: 1px solid rgba(251,251,249,.28);
+  font-size: 16px; line-height: 1.35; opacity: .45; transition: opacity .35s; }
+.loop li::before { content: counter(step); position: absolute; left: 0; font: 800 15px var(--sans); }
+.loop li b { font-weight: 800; margin-right: 6px; }
+.loop li.on { opacity: 1; }
+.loop li:last-child.on { background: var(--paper); color: var(--red); margin: 0 -14px; padding: 11px 14px 11px 48px; border-top-color: transparent; }
+.loop li:last-child.on::before { left: 14px; }
+.status { margin: 0; display: flex; gap: 10px; font-size: 14px; line-height: 1.45; }
+.status i { flex: none; width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 4px rgba(251,251,249,.25); }
+
+.hero-main { padding: clamp(36px, 6vw, 88px) clamp(24px, 5vw, 80px); display: flex; flex-direction: column; justify-content: center; }
+h1 { margin: 0 0 28px; font: 800 clamp(52px, 8.2vw, 132px)/.92 var(--sans); letter-spacing: -.045em; }
 h1 .ln { display: block; animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
-h1 .ln + .ln { animation-delay: .12s; }
-@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
-.hero-film { position: relative; margin: 0; animation: rise .9s .25s cubic-bezier(.2,.7,.2,1) both; }
-.hero-film video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: var(--paper-2);
-  box-shadow: 18px 18px 0 var(--red); }
-.hero-film figcaption { margin-top: 30px; font: 400 13px var(--mono); color: var(--grey); }
-.sound { position: absolute; right: 12px; top: 12px; padding: 6px 10px; border: 0; background: var(--ink); color: var(--paper);
-  font: 400 12px var(--mono); cursor: pointer; }
+h1 .ln:nth-child(2) { animation-delay: .1s; margin-bottom: .14em; } h1 .ln:nth-child(3) { animation-delay: .2s; }
+/* The film's red bar under "AI agents", drawn once. */
+h1 .mark-line { background: linear-gradient(var(--red), var(--red)) no-repeat 0 100% / 100% .1em; padding-bottom: .04em;
+  animation: draw .7s .55s cubic-bezier(.7,0,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes draw { from { background-size: 0 .1em; } }
+.hero-main .sub { max-width: 52ch; font-size: clamp(18px, 1.5vw, 21px); }
+.receipts { margin-top: clamp(32px, 5vh, 56px); border-collapse: collapse; max-width: 680px; font-size: 16px; }
+.receipts caption { text-align: left; font: 600 14px var(--sans); color: var(--grey); padding-bottom: 8px; }
+.receipts th, .receipts td { text-align: left; padding: 12px 0; border-top: 1px solid var(--line); vertical-align: baseline; }
+.receipts th { font-weight: 600; padding-right: 28px; white-space: nowrap; color: var(--ink-2); }
+.receipts td b { font: 800 24px var(--sans); letter-spacing: -.02em; margin-right: 4px; }
+
+/* the film band */
+.cinema { background: var(--ink); color: var(--paper); padding: clamp(40px, 7vh, 80px) var(--pad); }
+.cinema-frame { position: relative; max-width: 1240px; margin: 0 auto; }
+.cinema video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #1a1a1a; }
+.cinema-cap { max-width: 1240px; margin: 16px auto 0; font-size: 15px; color: #c9c9c4; }
+.cinema-cap b { color: var(--paper); }
+.sound { position: absolute; right: 16px; bottom: 16px; padding: 10px 16px; border: 0; background: var(--red); color: var(--paper); font: 600 15px var(--sans); cursor: pointer; }
 
 /* proof strip */
 .proof { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 0; background: var(--ink); color: var(--paper);
@@ -86,6 +114,7 @@ h1 .ln + .ln { animation-delay: .12s; }
 .lbl.red { color: var(--red); margin-top: 22px; }
 .before { margin: 0; font: 600 20px/1.3 var(--sans); color: var(--grey); text-decoration: line-through; text-decoration-color: rgba(209,31,23,.55); text-decoration-thickness: 2px; }
 .after { margin: 0; font: 800 clamp(21px, 1.9vw, 27px)/1.2 var(--sans); letter-spacing: -.01em; }
+.real { margin: 14px 0 0; font: 400 13px var(--mono); color: var(--red); }
 .chips, .toolkit { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 22px 0 0; }
 .chips li { font: 400 12px var(--mono); padding: 5px 9px; border: 1px solid var(--line); background: var(--paper-2); }
 .links { display: flex; flex-wrap: wrap; gap: 18px; margin: 20px 0 0; font-weight: 600; }
@@ -152,6 +181,7 @@ dialog form { text-align: right; margin-top: 10px; }
 /* small screens */
 @media (max-width: 980px) {
   .hero, .ask { grid-template-columns: 1fr; min-height: 0; }
+  .hero-slab { gap: 20px; } .loop { margin-top: 4px; }
   .frame { grid-template-columns: 1fr; }
   .slab { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
   .num { font-size: 60px; } .slab h3 { margin: 0; } .pitch { margin: 8px 0 0; width: 100%; }
@@ -164,7 +194,7 @@ dialog form { text-align: right; margin-top: 10px; }
   body { font-size: 17px; }
   .bar nav a:not(.btn) { display: none; }
   .proof { justify-content: flex-start; } .proof span { border-left: 0; padding: 0 18px 0 0; width: 100%; }
-  .hero-film video { box-shadow: 10px 10px 0 var(--red); }
+  .receipts th { display: block; padding: 12px 0 0; } .receipts td { display: block; border-top: 0; padding-top: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; }

@@ -81,6 +81,7 @@
         "TypeScript"
       ],
       "highlights": [
+        "In daily use since Oct 2026: 8,000+ jobs run and 287 posts published to two platforms",
         "Planning agent that turns plain-English requests into validated workflow graphs and repairs its own errors",
         "Streaming tool-calling agent loop as a pure async generator, tested for runaway calls, tool errors and aborts",
         "RAG memory with on-device embeddings and pgvector HNSW search",
@@ -105,6 +106,7 @@
         "Playwright"
       ],
       "highlights": [
+        "In daily use: 55 scheduled runs in 3 days (Dec 2026), 54 succeeded, $0.17 average cost per run",
         "Go daemon and CLI turn goals into plans and scheduled tasks, each run as a fresh headless Claude Code session",
         "Self-improving store of Agent Skills with evidence-based proof and LEARNINGS",
         "Parallel subagents for research; async inbox; goal-level policy gates public actions"

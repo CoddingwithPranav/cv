@@ -23,7 +23,7 @@
 <link rel="preload" href="assets/fonts/HankenGrotesk-normal-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/HankenGrotesk-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/home.css?v=20261219">
+<link rel="stylesheet" href="assets/home.css?v=20261219b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -80,29 +80,51 @@
 <main id="main">
 
 <section class="hero" id="top" aria-labelledby="h1">
-  <div class="hero-copy">
-    <p class="kicker">AI Agent Engineer · Kathmandu · Remote</p>
-    <h1 id="h1"><span class="ln">I build AI agents</span> <span class="ln">that do <em>real&nbsp;work.</em></span></h1>
-    <p class="sub">They plan, act, check their own work, and ask before anything costly. Backed by 4+ years of shipping full-stack.</p>
-    <div class="actions">
-      <button class="btn ink" type="button" data-film>▶&nbsp; Watch the film <span>72 s</span></button>
-      <a class="btn" href="pranav-mishra-cv.pdf?v=20261219" download>Download CV</a>
-      <a class="btn ghost" href="mailto:pranavmishra632@gmail.com">Email me</a>
+  <aside class="hero-slab" aria-label="About Pranav">
+    <p class="name">Pranav<br>Mishra</p>
+    <p class="role">AI Agent Engineer</p>
+    <div class="loop">
+      <p class="loop-cap">Every agent I build:</p>
+      <ol id="loop">
+        <li><b>Plans</b> the work from a goal</li>
+        <li><b>Acts</b> with real tools</li>
+        <li><b>Checks</b> its own result</li>
+        <li><b>Asks</b> before anything costly</li>
+      </ol>
     </div>
+    <p class="status"><i aria-hidden="true"></i>Open to remote roles. Based in Kathmandu (UTC+5:45), with US and EU overlap.</p>
+  </aside>
+  <div class="hero-main">
+    <h1 id="h1" aria-label="I build AI agents that do real work."><span class="ln" aria-hidden="true">I build</span><span class="ln" aria-hidden="true"><span class="mark-line">AI agents</span></span><span class="ln" aria-hidden="true">that do real work.</span></h1>
+    <p class="sub">They run on their own and stop to ask before they spend, publish or delete. I spent four years shipping full-stack before I built them, which is why they hold up in production.</p>
+    <div class="actions">
+      <button class="btn red" type="button" data-film>▶&nbsp; Watch the film <span>72 s</span></button>
+      <a class="btn ink" href="pranav-mishra-cv.pdf?v=20261219" download>Download CV</a>
+      <a class="btn ghost" href="#ask">Ask my CV with AI</a>
+    </div>
+    <table class="receipts">
+      <caption>From the run logs</caption>
+      <tbody>
+        <tr><th scope="row">Nova</th><td><b>8,000+</b> jobs run since October, 287 posts published</td></tr>
+        <tr><th scope="row">super-claude</th><td><b>$0.17</b> per unattended run, 54 of 55 runs succeeded</td></tr>
+        <tr><th scope="row">Client plugin</th><td><b>1</b> human approval from Slack request to reviewed PR</td></tr>
+      </tbody>
+    </table>
   </div>
-  <figure class="hero-film">
+</section>
+
+<section class="cinema" aria-label="The film">
+  <div class="cinema-frame">
     <video id="reel" src="media/showreel.mp4" poster="media/poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Showreel, playing muted"></video>
-    <button class="sound" type="button" data-film aria-label="Watch the film with sound">Sound on ↗</button>
-    <figcaption>Three agents I built, before and after. 72 seconds.</figcaption>
-  </figure>
+    <button class="sound" type="button" data-film aria-label="Watch the film with sound">▶ Watch with sound</button>
+  </div>
+  <p class="cinema-cap"><b>The film.</b> Three agents I built, each before and after. 72 seconds, made in code with my own agent skills.</p>
 </section>
 
 <div class="proof" role="list" aria-label="Proof">
+  <span role="listitem"><b>287</b> posts published by my agents</span>
+  <span role="listitem"><b>55</b> scheduled runs in 3 days, 54 succeeded</span>
   <span role="listitem"><b>4+</b> years shipping</span>
-  <span role="listitem"><b>1</b> approval: Slack → reviewed PR</span>
-  <span role="listitem"><b>120+</b> tools, one agent</span>
-  <span role="listitem"><b>300</b> test files</span>
-  <span role="listitem"><b>43</b> written design decisions</span>
   <span role="listitem"><b>Anthropic</b> certified</span>
 </div>
 
@@ -114,6 +136,7 @@
     <div class="story">
       <p class="lbl">Before</p><p class="before">A content channel that needs someone every single day.</p>
       <p class="lbl red">After</p><p class="after">Give it a goal. It plans, schedules, makes, publishes and learns, and asks only when it must.</p>
+      <p class="real">Real: 55 scheduled runs in 3 days, 54 succeeded, $0.17 each.</p>
       <ul class="chips"><li>Headless Claude Code</li><li>Agent Skills</li><li>Subagents</li><li>Scheduler</li></ul>
       <p class="links" data-links="super-claude"><a href="deep-dive/#super-claude">How it works →</a></p>
     </div>
@@ -125,6 +148,7 @@
     <div class="story">
       <p class="lbl">Before</p><p class="before">Automations wired by hand, node by node.</p>
       <p class="lbl red">After</p><p class="after">One sentence becomes a checked, self-repaired workflow that stops for approval before it spends or publishes.</p>
+      <p class="real">Real: 8,000+ jobs since October, 287 posts published.</p>
       <ul class="chips"><li>Agent loop</li><li>RAG · pgvector</li><li>MCP client</li><li>NestJS · Next.js</li></ul>
       <p class="links" data-links="nova"><a href="deep-dive/#nova">How it works →</a></p>
     </div>
@@ -205,6 +229,6 @@
   <form method="dialog"><button class="btn paper sm" aria-label="Close the film">Close ✕</button></form>
 </dialog>
 
-<script src="assets/home.js?v=20261219" defer></script>
+<script src="assets/home.js?v=20261219b" defer></script>
 </body>
 </html>
