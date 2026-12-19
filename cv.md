@@ -47,7 +47,7 @@ Stack: Go, SQLite, Claude Code (headless), Agent Skills, subagents, Python/FastA
 ## Skills
 - Agentic AI: AI agents, tool/function calling, multi-agent systems, subagents, MCP (servers + clients), Claude Code, Agent Skills, plugins and hooks, evals, observability, Codex, human-in-the-loop, agent memory, prompt engineering, context engineering, structured outputs, streaming
 - LLMs & RAG: RAG pipelines, chunking, embeddings (ONNX, Transformers.js), pgvector, HNSW, semantic search; Anthropic, OpenAI, Gemini, Groq APIs; local models (MLX, Gemma, Qwen), speech (Whisper, TTS); model routing, benchmarking, cost controls
-- Languages: TypeScript, JavaScript, Python, Go, SQL, Bash
+- Languages: TypeScript, JavaScript, Python, SQL, Bash
 - Frameworks: React 19, Next.js 16, Angular, React Native/Expo, Node.js, NestJS, Express, tRPC, FastAPI, NgRx, Tailwind, TanStack Query, React Flow
 - Data & DevOps: PostgreSQL, Prisma, Redis, BullMQ, MongoDB, SQLite, S3/MinIO; Docker, Docker Swarm, Nginx, Oracle Cloud, DigitalOcean, GitHub Actions, Vitest, Turborepo, WebSockets, WebRTC
 

@@ -11,10 +11,11 @@ Contact: pranavmishra632@gmail.com · +977-9813393593 · https://github.com/Codd
 
 ## Projects
 - [The film (72 s)](https://pranav.zivochat.xyz/#film): super-claude, Nova and the client plugin, each shown before and after
-- [Nova](https://pranav.zivochat.xyz/#nova): self-hosted AI agent and workflow platform (TypeScript, NestJS, Next.js, BullMQ, PostgreSQL + pgvector), with code excerpts and design decisions
-- [super-claude](https://pranav.zivochat.xyz/#super-claude): goal-driven agent runtime on headless Claude Code (Go, SQLite, Agent Skills, subagents)
+- [Nova](https://pranav.zivochat.xyz/deep-dive/#nova): self-hosted AI agent and workflow platform (TypeScript, NestJS, Next.js, BullMQ, PostgreSQL + pgvector), with code excerpts and design decisions
+- [super-claude](https://pranav.zivochat.xyz/deep-dive/#super-claude): goal-driven agent runtime on headless Claude Code (Go, SQLite, Agent Skills, subagents)
 
-- [Agent demo (interactive, no login)](https://pranav.zivochat.xyz/demo/): simulated replay showing the agent loop with tool calling and self-repair, RAG over pgvector, an MCP client with per-tool policies, and parallel subagents
+- [Ask my CV (MCP server)](https://pranav.zivochat.xyz/mcp): read-only Model Context Protocol server over Streamable HTTP. Tools: get_profile, get_experience, get_projects, get_skills, search_cv, match_role (compare a job description with the CV, with evidence), get_contact. Source: https://github.com/CoddingwithPranav/cv-mcp
+- [Deep dive](https://pranav.zivochat.xyz/deep-dive/): architecture, code excerpts and design decisions for Nova and super-claude
 
 ## Good fit for
 AI Engineer, AI Agent Engineer, Agent Engineer, LLM Engineer, Applied AI Engineer, Forward Deployed Engineer, Full-Stack TypeScript Engineer (Node.js / Next.js / NestJS), AI automation and developer-tools roles.
