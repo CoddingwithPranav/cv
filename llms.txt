@@ -11,8 +11,8 @@ Contact: pranavmishra632@gmail.com · +977-9813393593 · https://github.com/Codd
 
 ## Projects
 - [The film (72 s)](https://coddingwithpranav.github.io/cv/#film): super-claude, Nova and the client plugin, each shown before and after
-- [Nova](https://coddingwithpranav.github.io/cv/deep-dive/#nova): self-hosted AI agent and workflow platform (TypeScript, NestJS, Next.js, BullMQ, PostgreSQL + pgvector), with code excerpts and design decisions. Screen recording: https://coddingwithpranav.github.io/cv/deep-dive/#walkthrough
-- [super-claude](https://coddingwithpranav.github.io/cv/deep-dive/#super-claude): goal-driven agent runtime on headless Claude Code (Go, SQLite, Agent Skills, subagents). Screen recording: https://coddingwithpranav.github.io/cv/deep-dive/#walkthrough
+- [Nova](https://coddingwithpranav.github.io/cv/deep-dive/#nova): self-hosted AI agent and workflow platform (TypeScript, NestJS, Next.js, BullMQ, PostgreSQL + pgvector), with code excerpts and design decisions. Source: https://github.com/CoddingwithPranav/nova. Screen recording: https://coddingwithpranav.github.io/cv/deep-dive/#walkthrough
+- [super-claude](https://coddingwithpranav.github.io/cv/deep-dive/#super-claude): goal-driven agent runtime on headless Claude Code (Go, SQLite, Agent Skills, subagents). Source: https://github.com/CoddingwithPranav/super-claude-runtime. Screen recording: https://coddingwithpranav.github.io/cv/deep-dive/#walkthrough
 
 - [Ask my CV (MCP server)](https://pranav.zivochat.xyz/mcp): read-only Model Context Protocol server over Streamable HTTP. Tools: get_profile, get_experience, get_projects, get_skills, search_cv, match_role (compare a job description with the CV, with evidence), get_contact. Source: https://github.com/CoddingwithPranav/cv-mcp
 - [Deep dive](https://coddingwithpranav.github.io/cv/deep-dive/): architecture, code excerpts and design decisions for Nova and super-claude
