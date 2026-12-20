@@ -7,12 +7,12 @@
 <meta name="description" content="Pranav Mishra is an AI Agent Engineer in Kathmandu, Nepal, open to remote work, with full-stack roots. He builds agentic AI systems: LLM agents with tool calling, subagents, RAG with pgvector, MCP clients, Claude Code automation and human-in-the-loop guardrails. CV, demos, code and explainers.">
 <meta name="author" content="Pranav Mishra">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<link rel="canonical" href="https://pranav.zivochat.xyz/deep-dive/">
+<link rel="canonical" href="https://coddingwithpranav.github.io/cv/deep-dive/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Pranav Mishra — AI Agent Engineer">
 <meta property="og:description" content="Agentic AI systems that run unattended and ask before they spend: LLM agents, RAG, MCP, subagents, Claude Code. CV, demos and code.">
-<meta property="og:url" content="https://pranav.zivochat.xyz/">
-<meta property="og:image" content="https://pranav.zivochat.xyz/og.png">
+<meta property="og:url" content="https://coddingwithpranav.github.io/cv/">
+<meta property="og:image" content="https://coddingwithpranav.github.io/cv/og.png">
 <meta property="profile:first_name" content="Pranav">
 <meta property="profile:last_name" content="Mishra">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
 <link rel="alternate" type="application/json" href="../resume.json" title="JSON Resume">
 <link rel="preload" href="../assets/fonts/HankenGrotesk-normal-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/HankenGrotesk-normal-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261216">
+<link rel="stylesheet" href="../assets/site.css?v=20261220">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -85,6 +85,31 @@
       <li><a href="../media/clip-02-nova.mp4"><img src="../media/poster-02-nova.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>02 Nova</b> One sentence becomes a checked workflow.</span></a></li>
       <li><a href="../media/clip-03-plugin.mp4"><img src="../media/poster-03-plugin.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>03 Client plugin</b> Slack message to reviewed PR, with one approval.</span></a></li>
     </ol>
+    <figure class="film" id="walkthrough">
+      <video controls playsinline preload="metadata" poster="../media/walkthrough-poster.jpg" width="1600" height="900">
+        <source src="../media/walkthrough.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>The real thing, screen-recorded (2 min 15 s).</b> Nova and super-claude running on my server on 20 December 2026, recorded in one take with sample data: sign-in, the tool catalog, a workflow built and run, its history and outputs, a step waiting for human approval, then super-claude’s schedule, runs, goals, inbox and skills. Pick a moment:</figcaption>
+      <ol class="chapters">
+        <li><a href="#walkthrough" data-t="0"><time>0:00</time> <b>Nova</b> sign in to the demo</a></li>
+        <li><a href="#walkthrough" data-t="9"><time>0:09</time> <b>Nova</b> onboarding tour</a></li>
+        <li><a href="#walkthrough" data-t="24"><time>0:24</time> <b>Nova</b> ask Nova (agent home)</a></li>
+        <li><a href="#walkthrough" data-t="29"><time>0:29</time> <b>Nova</b> tool catalog</a></li>
+        <li><a href="#walkthrough" data-t="40"><time>0:40</time> <b>Nova</b> workflows</a></li>
+        <li><a href="#walkthrough" data-t="48"><time>0:48</time> <b>Nova</b> workflow editor</a></li>
+        <li><a href="#walkthrough" data-t="60"><time>1:00</time> <b>Nova</b> run a workflow</a></li>
+        <li><a href="#walkthrough" data-t="73"><time>1:13</time> <b>Nova</b> run history</a></li>
+        <li><a href="#walkthrough" data-t="78"><time>1:18</time> <b>Nova</b> run detail and outputs</a></li>
+        <li><a href="#walkthrough" data-t="93"><time>1:33</time> <b>Nova</b> human approval</a></li>
+        <li><a href="#walkthrough" data-t="99"><time>1:39</time> <b>super-claude</b> what is happening now</a></li>
+        <li><a href="#walkthrough" data-t="106"><time>1:46</time> <b>super-claude</b> schedule</a></li>
+        <li><a href="#walkthrough" data-t="109"><time>1:49</time> <b>super-claude</b> runs</a></li>
+        <li><a href="#walkthrough" data-t="117"><time>1:57</time> <b>super-claude</b> goals</a></li>
+        <li><a href="#walkthrough" data-t="120"><time>2:00</time> <b>super-claude</b> inbox</a></li>
+        <li><a href="#walkthrough" data-t="124"><time>2:04</time> <b>super-claude</b> skills</a></li>
+        <li><a href="#walkthrough" data-t="131"><time>2:11</time> <b>super-claude</b> channels</a></li>
+      </ol>
+    </figure>
   </div>
 </section>
 
@@ -95,8 +120,8 @@
       <header class="p-head">
         <h3 id="nova-h">Nova</h3>
         <p class="p-sub">Self-hosted AI agent and workflow platform</p>
-        <p class="p-meta"><a href="https://nova-demo.zivochat.xyz" rel="noopener">Try the live demo ↗</a> (shared demo account, sample data, resets nightly)</p>
-        <p class="p-meta">Aug 2026 to now. Self-hosted on Oracle Cloud. Built with Claude Code as a pair: I designed the architecture and wrote the decision records, and I can walk through every part.</p>
+        <p class="p-meta"><a href="#walkthrough" data-t="0">Watch it running ↗</a> (screen recording, 1 min 40 s, with timestamps)</p>
+        <p class="p-meta">Aug 2026 to now. Self-hosted on Oracle Cloud until December 2026. Built with Claude Code as a pair: I designed the architecture and wrote the decision records, and I can walk through every part.</p>
       </header>
       <div class="p-cols">
         <ol class="gnotes">
@@ -234,7 +259,7 @@
       <header class="p-head">
         <h3 id="sc-h">super-claude</h3>
         <p class="p-sub">Goal-driven agent runtime on Claude Code</p>
-        <p class="p-meta"><a href="https://super-claude.zivochat.xyz" rel="noopener">See the live dashboard ↗</a> (view-only, sample data)</p>
+        <p class="p-meta"><a href="#walkthrough" data-t="99">Watch it running ↗</a> (screen recording, 40 s, with timestamps)</p>
         <p class="p-meta">Nov 2026 to now. Runs unattended on my laptop. You give it a goal; it writes a plan, schedules its own tasks, and each task wakes a fresh Claude Code session that does the work, writes down what it learned, and exits.</p>
       </header>
       <div class="p-cols">
@@ -560,6 +585,19 @@ paid-model     vision ✓  json ✓  paid  → <span class="c">blocked: paid mod
 </main>
 <footer class="foot grid"><p>Pranav Mishra, Kathmandu. Built by hand; the agent run in Figure 1 is a simulated illustration.</p></footer>
 
+<script>
+/* Timestamp links: jump the screen recording to a moment and play it. */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-t]');
+  const v = document.querySelector('#walkthrough video');
+  if (!a || !v) return;
+  e.preventDefault();
+  document.getElementById('walkthrough').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const seek = () => { v.currentTime = Number(a.dataset.t); v.play().catch(() => {}); };
+  if (v.readyState >= 1) seek();
+  else { v.addEventListener('loadedmetadata', seek, { once: true }); v.load(); }
+});
+</script>
 <script src="../assets/site.js?v=20261207g" defer></script>
 </body>
 </html>

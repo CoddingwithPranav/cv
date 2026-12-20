@@ -5,7 +5,7 @@
     "label": "AI Agent Engineer · LLM agents, MCP, RAG & evals · TypeScript / Python",
     "email": "pranavmishra632@gmail.com",
     "phone": "+977-9813393593",
-    "url": "https://pranav.zivochat.xyz/",
+    "url": "https://coddingwithpranav.github.io/cv/",
     "summary": "AI Agent Engineer who started as a full-stack developer and moved into agent engineering in 2026. Builds agents that do useful work unattended and the guard rails that make them safe: tool calling, subagents, MCP clients and servers, RAG on pgvector, sandboxed Claude Code and Codex agents, evals, observability and human-in-the-loop approval.",
     "location": {
       "city": "Kathmandu",
@@ -65,7 +65,7 @@
       "name": "Nova",
       "description": "Self-hosted AI agent and workflow automation platform",
       "startDate": "2026-08",
-      "url": "https://pranav.zivochat.xyz/#nova",
+      "url": "https://coddingwithpranav.github.io/cv/#nova",
       "keywords": [
         "AI agents",
         "tool calling",
@@ -94,7 +94,7 @@
       "name": "super-claude",
       "description": "Goal-driven autonomous agent runtime on headless Claude Code",
       "startDate": "2026-11",
-      "url": "https://pranav.zivochat.xyz/#super-claude",
+      "url": "https://coddingwithpranav.github.io/cv/#super-claude",
       "keywords": [
         "Claude Code",
         "Agent Skills",
@@ -240,7 +240,7 @@
     }
   ],
   "meta": {
-    "canonical": "https://pranav.zivochat.xyz/resume.json",
+    "canonical": "https://coddingwithpranav.github.io/cv/resume.json",
     "lastModified": "2026-12-07"
   }
 }
